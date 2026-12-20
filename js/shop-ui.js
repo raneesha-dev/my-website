@@ -17,13 +17,14 @@
   const unitPrice = (p) => p.salePrice ?? p.price;                       // price the customer really pays
   const inBudget = (p, id) => { const b = S.budgets.find((x) => x.id === id); const v = unitPrice(p); return !b || (v >= b.min && v <= b.max); };
   const discountEligible = (p) => inBudget(p, S.discount.budgetId);      // Low Budget products only
-  const tiers = [...S.discount.tiers].sort((a, b) => a.qty - b.qty);
-  const percentFor = (p, q) => { let pct = 0; if (discountEligible(p)) tiers.forEach((t) => { if (q >= t.qty) pct = t.percent; }); return pct; };
+  const minQty = S.discount.minQty || 2;
+  const perItemAmount = S.discount.perItemAmount || 100;
+  const discountFor = (p, q) => (discountEligible(p) && q >= minQty ? q * perItemAmount : 0);
 
   /* One product line: product price x qty -> discount -> (delivery added by the caller) */
   const line = (p, q) => {
-    const unit = unitPrice(p), sub = unit * q, pct = percentFor(p, q), disc = Math.round((sub * pct) / 100);
-    return { unit, qty: q, sub, pct, disc, delivery: Number(p.delivery) || 0, total: sub - disc + (Number(p.delivery) || 0) };
+    const unit = unitPrice(p), sub = unit * q, disc = discountFor(p, q);
+    return { unit, qty: q, sub, disc, delivery: Number(p.delivery) || 0, total: sub - disc + (Number(p.delivery) || 0) };
   };
   /* A whole bag: items = [{ p: product, q: quantity }] */
   const bag = (items) => {
@@ -33,10 +34,10 @@
     const delivery = !dels.length ? 0 : S.delivery && S.delivery.bagRule === "sum" ? dels.reduce((a, b) => a + b, 0) : Math.max(...dels);
     return { lines, sub, disc, delivery, total: sub - disc + delivery };
   };
-  const tierText = () => tiers.map((t) => `Buy ${t.qty}+: ${t.percent}% off`).join(" · ");
+  const tierText = () => `Buy 2: Save ${money(2 * perItemAmount)} · Buy 3: Save ${money(3 * perItemAmount)}`;
 
   window.SITE_UI = {
-    money, icon, esc, inBudget, unitPrice, discountEligible, percentFor, line, bag, tierText,
+    money, icon, esc, inBudget, unitPrice, discountEligible, discountFor, line, bag, tierText,
     catName: (id) => (S.categories.find((c) => c.id === id) || { name: id }).name,
     url: (p) => p.url || `#p-${p.id}`,
     priceHtml: (p) => (p.salePrice != null ? `<s class="price-old">${money(p.price)}</s> <span class="price-now">${money(p.salePrice)}</span>` : money(p.price))
@@ -75,7 +76,7 @@
   document.querySelectorAll('[data-render="category-links"]').forEach((b) => { b.innerHTML = cats.map((c) => `<a href="#shop" data-filter="${esc(c.id)}">${esc(c.name)}</a>`).join(""); });
   const n = (id) => all.filter((p) => p.category === id).length;
   const grid = $("categoryGrid");
-  if (grid) grid.innerHTML = cats.map((c) => `<button type="button" class="category-card" data-filter="${esc(c.id)}"><span class="cat-ico">${c.image ? `<img src="${esc(c.image)}" alt="">` : icon(c.icon)}</span><span class="cat-name">${esc(c.name)}</span><span class="cat-count">${n(c.id) ? n(c.id) + " products" : "Coming soon"}</span></button>`).join("");
+  if (grid) grid.innerHTML = cats.map((c) => `<button type="button" class="category-card" data-filter="${esc(c.id)}"><span class="cat-ico">${c.image ? `<img src="${esc(c.image)}" alt="">` : icon(c.icon)}</span><span class="cat-name">${esc(c.name)}</span>${c.note ? `<span class="cat-note">${esc(c.note)}</span>` : ""}<span class="cat-count">${n(c.id) ? n(c.id) + " products" : "Coming soon"}</span></button>`).join("");
   const pills = $("filterPills");
   if (pills) pills.innerHTML = `<button type="button" class="pill active" data-category="all">All (${all.length})</button>` + cats.map((c) => `<button type="button" class="pill" data-category="${esc(c.id)}">${esc(c.name)}</button>`).join("");
 

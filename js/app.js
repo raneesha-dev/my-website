@@ -101,7 +101,6 @@
           <div class="product-bottom">
             <span class="product-price">${U.priceHtml(p)}</span>
             <button type="button" class="add-btn" data-add-id="${esc(p.id)}">Add to Bag</button>
-            <button type="button" class="buy-btn" data-buy-id="${esc(p.id)}">Buy Now</button>
           </div>
         </div>`;
       fragment.appendChild(card);
@@ -115,13 +114,13 @@
     try { localStorage.setItem("nr_cart", JSON.stringify(state.cart)); } catch (e) { /* private mode: ignore */ }
     renderCart();
   };
-  const addToCart = (id) => {
+  const addToCart = (id, qty = 1) => {
     const product = byId(id);
     if (!product) return;
     const existing = state.cart.find((item) => item.id === id);
-    if (existing) existing.qty += 1; else state.cart.push({ id, qty: 1 });
+    if (existing) existing.qty += qty; else state.cart.push({ id, qty });
     saveCart();
-    showToast(`Added "${product.name}" to bag`);
+    showToast(`Added "${product.name}" · Buy 2 get exclusive offer, save Rs. 200!`);
   };
   const updateQty = (id, delta) => {
     const item = state.cart.find((i) => i.id === id);
@@ -283,4 +282,50 @@
   renderProducts();
   renderCart();
   loadProductsFromSupabase();
+})();
+
+/* ---------- Product Detail Page Modal (#p-<id>) ---------- */
+(() => {
+  const U = window.SITE_UI;
+  if (!U) return;
+  const overlay = document.createElement("div");
+  overlay.className = "product-detail-overlay";
+  overlay.hidden = true;
+  overlay.innerHTML = `<div class="product-detail-card" role="dialog" aria-modal="true"><button type="button" class="product-detail-close" aria-label="Close">&times;</button><div class="product-detail-media"></div><div class="product-detail-body"></div></div>`;
+  document.body.appendChild(overlay);
+
+  const close = () => {
+    overlay.hidden = true;
+    if (location.hash.startsWith("#p-")) history.replaceState(null, "", "#shop");
+  };
+  overlay.querySelector(".product-detail-close").addEventListener("click", close);
+  overlay.addEventListener("click", (e) => { if (e.target === overlay) close(); });
+
+  const openFromHash = () => {
+    if (!location.hash.startsWith("#p-")) return;
+    const id = location.hash.slice(3);
+    const p = (window.PRODUCTS || []).find((x) => x.id === id);
+    if (!p) return;
+    const media = overlay.querySelector(".product-detail-media");
+    const body = overlay.querySelector(".product-detail-body");
+    media.innerHTML = p.image
+      ? `<img src="${U.esc(p.image)}" alt="${U.esc(p.name)}" />`
+      : `<div class="product-placeholder-bottle"><span>${U.esc(p.brand)}</span></div>`;
+    body.innerHTML = `
+      <span class="product-brand">${U.esc(p.brand)} &middot; ${U.esc(U.catName(p.category))}</span>
+      <h2 style="margin:0.35rem 0 0.5rem;">${U.esc(p.name)}</h2>
+      <p style="color:var(--muted); margin:0 0 0.75rem;">${U.esc(p.description)}</p>
+      <div class="product-price" style="font-size:1.25rem; font-weight:700;">${U.priceHtml(p)}</div>
+      ${U.discountEligible(p) ? `<div class="product-detail-offer">Buy 2 get exclusive offer — save Rs. 200 (Buy 3 save Rs. 300)</div>` : ""}
+      <div style="display:flex; gap:0.75rem; align-items:center; margin-top:1rem;">
+        <button type="button" class="add-btn" id="pdAddBtn">Add to Bag</button>
+      </div>`;
+    body.querySelector("#pdAddBtn").addEventListener("click", () => {
+      const btn = document.querySelector(`[data-add-id="${p.id}"]`);
+      if (btn) btn.click();
+    });
+    overlay.hidden = false;
+  };
+  window.addEventListener("hashchange", openFromHash);
+  if (location.hash.startsWith("#p-")) openFromHash();
 })();

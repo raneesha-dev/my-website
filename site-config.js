@@ -72,18 +72,18 @@ window.SITE = {
   /* 5. CATEGORIES — id is used by products below; name is what customers see.
         Add image:"assets/categories/serum.jpg" to use a picture instead of an icon. */
   categories: [
-    { id: "bath-body",  name: "Bath & Body Care",     icon: "bath",     image: "" },
-    { id: "body-wash",  name: "Body Wash",            icon: "pump",     image: "" },
-    { id: "cleanser",   name: "Cleanser / Face Wash", icon: "face",     image: "" },
-    { id: "daily",      name: "Daily Skincare",       icon: "clock",    image: "" },
-    { id: "toner",      name: "Toner",                icon: "spray",    image: "" },
-    { id: "serum",      name: "Serum",                icon: "dropper",  image: "" },
-    { id: "peeling",    name: "Peeling Solution",     icon: "sparkles", image: "" },
-    { id: "hair",       name: "Hair Care",            icon: "waves",    image: "" },
-    { id: "lip",        name: "Lip Balm",             icon: "lips",     image: "" },
-    { id: "moisturiser",name: "Moisturiser",          icon: "jar",      image: "" },
-    { id: "sunscreen",  name: "Sunscreen",            icon: "sun",      image: "" },
-    { id: "wellness",   name: "Wellness",             icon: "heart",    image: "" }
+    { id: "bath-body",  name: "Bath & Body Care",     note: "Soaps, scrubs & body lotions",   icon: "bath",     image: "" },
+    { id: "body-wash",  name: "Body Wash",            note: "Gentle daily shower gels",       icon: "pump",     image: "" },
+    { id: "cleanser",   name: "Cleanser / Face Wash", note: "Deep pore & acne cleansers",     icon: "face",     image: "" },
+    { id: "daily",      name: "Daily Skincare",       note: "Everyday hydration & care",      icon: "clock",    image: "" },
+    { id: "toner",      name: "Toner",                note: "Pore-tightening & pH balance",   icon: "spray",    image: "" },
+    { id: "serum",      name: "Serum",                note: "Targeted active treatments",     icon: "dropper",  image: "" },
+    { id: "peeling",    name: "Peeling Solution",     note: "AHA/BHA chemical exfoliants",    icon: "sparkles", image: "" },
+    { id: "hair",       name: "Hair Care",            note: "Oils, serums & scalp care",      icon: "waves",    image: "" },
+    { id: "lip",        name: "Lip Balm",             note: "Nourishing lip hydration",       icon: "lips",     image: "" },
+    { id: "moisturiser",name: "Moisturiser",          note: "Barrier-repair creams & gels",   icon: "jar",      image: "" },
+    { id: "sunscreen",  name: "Sunscreen",            note: "Broad-spectrum UV protection",   icon: "sun",      image: "" },
+    { id: "wellness",   name: "Wellness",             note: "Supplements & self-care",        icon: "heart",    image: "" }
   ],
 
   /* 6. BUDGET FILTERS — a product belongs to a budget when its price (the sale price if it has one)
@@ -103,7 +103,8 @@ window.SITE = {
   discount: {
     budgetId: "low",
     maxQuantity: 10,
-    tiers: [ { qty: 2, percent: 10 }, { qty: 3, percent: 10 } ]
+    minQty: 2,
+    perItemAmount: 100
   },
 
   /* 8. DELIVERY — each product has its own delivery number (see products below).
@@ -218,7 +219,11 @@ window.SITE = {
     { id: "nr-44", brand: "Olay", name: "Olay Night Cream", category: "daily", price: 2300, salePrice: null, delivery: 250, badge: "Night Care", description: "Restorative night cream for overnight skin renewal.", image: "", url: "" },
     { id: "nr-45", brand: "Bare Anatomy", name: "Bare Anatomy Hair Growth Serum", category: "hair", price: 3750, salePrice: null, delivery: 450, badge: "Hair Care", description: "Concentrated scalp serum to reduce hair fall and boost density.", image: "", url: "" },
     { id: "nr-46", brand: "Minimalist", name: "Minimalist Lip Balm", category: "lip", price: 2150, salePrice: null, delivery: 250, badge: "", description: "Lip balm from Minimalist.", image: "", url: "" },
-    { id: "nr-47", brand: "The Derma Co", name: "The Derma Co Lip Balm", category: "lip", price: 2300, salePrice: null, delivery: 250, badge: "", description: "Lip balm from The Derma Co.", image: "", url: "" }
+    { id: "nr-47", brand: "The Derma Co", name: "The Derma Co Lip Balm", category: "lip", price: 2300, salePrice: null, delivery: 250, badge: "", description: "Lip balm from The Derma Co.", image: "", url: "" },
+    { id: "nr-48", brand: "Nature's Secret", name: "Nature's Secret Aloe Vera Gel", category: "daily", price: 1450, salePrice: null, delivery: 250, badge: "Natural", description: "Soothing herbal aloe vera gel for daily hydration.", image: "", url: "" },
+    { id: "nr-49", brand: "Nature's Secret", name: "Nature's Secret Carrot Face Wash", category: "cleanser", price: 1250, salePrice: null, delivery: 250, badge: "Herbal", description: "Gentle brightening carrot & herbal face wash.", image: "", url: "" },
+    { id: "nr-50", brand: "Dr. Rashel", name: "Dr. Rashel Vitamin C Face Serum", category: "serum", price: 2450, salePrice: null, delivery: 250, badge: "Bestseller", description: "Brightening Vitamin C serum for radiant, even-toned skin.", image: "", url: "" },
+    { id: "nr-51", brand: "Dr. Rashel", name: "Dr. Rashel Hyaluronic Acid Serum", category: "serum", price: 2450, salePrice: null, delivery: 250, badge: "Hydrating", description: "Deep-hydrating hyaluronic acid serum for plump skin.", image: "", url: "" }
   ]
 };
 
