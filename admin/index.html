@@ -34,12 +34,11 @@
 <main>
   <div id="msg" class="msg" hidden></div>
 
-  <!-- 1. SIGN IN -->
+  <!-- 1. SIGN IN (Role-Based Access Key) -->
   <section class="card" id="login" style="max-width:420px;margin:2rem auto">
-    <h2>Sign in</h2>
-    <label>Email<input id="em" type="email" autocomplete="username"></label><br>
-    <label>Password<input id="pw" type="password" autocomplete="current-password"></label><br>
-    <button id="go">Sign in</button>
+    <h2>Admin / Member Access</h2>
+    <label>Access Key<input id="ak" type="password" placeholder="Enter your access key" autocomplete="off"></label><br>
+    <button id="go">Unlock Panel</button>
   </section>
 
   <!-- 2. PANEL (shown after sign in) -->
@@ -106,11 +105,15 @@
   const td = (tr, v) => { const c = tr.insertCell(); c.textContent = v; return c; };
   const cellInput = (tr, v, type = "number") => { const i = document.createElement("input"); i.type = type; i.value = v ?? ""; tr.insertCell().appendChild(i); return i; };
 
+  const ACCESS_KEYS = {
+    "NATURA-ADMIN-2026":  { id: "admin-key",  name: "Admin",       role: "admin",  share_percent: 100 },
+    "NATURA-MEMBER-2026": { id: "member-key", name: "Team Member", role: "member", share_percent: 50 }
+  };
+
   async function boot() {
-    const { data: { session } } = await db.auth.getSession();
-    if (!session) { $("login").hidden = false; $("panel").hidden = true; $("out").hidden = true; return; }
-    const { data: m, error } = await db.from("members").select("*").eq("id", session.user.id).maybeSingle();
-    if (error || !m) { say("You are signed in but not added as a member yet. Ask an admin.", true); await db.auth.signOut(); return; }
+    const key = sessionStorage.getItem("nr_access_key") || "";
+    const m = ACCESS_KEYS[key];
+    if (!m) { $("login").hidden = false; $("panel").hidden = true; $("out").hidden = true; return; }
     me = m; say("");
     $("login").hidden = true; $("panel").hidden = false; $("out").hidden = false; $("who").textContent = `${m.name} (${m.role})`;
     document.querySelectorAll("#tabs .adm").forEach((e) => (e.hidden = !isAdmin()));
@@ -192,9 +195,14 @@
   $("madd").onclick = async () => { const { error } = await db.from("members").insert({ id: $("mid").value.trim(), name: $("mn").value, role: $("mr").value, share_percent: Number($("ms").value) }); say(error ? error.message : "Member added.", !!error); if (!error) renderMembers(); };
 
   /* ---- auth + tabs ---- */
-  $("go").onclick = async () => { const { error } = await db.auth.signInWithPassword({ email: $("em").value.trim(), password: $("pw").value }); if (error) return say(error.message, true); boot(); };
-  $("pw").onkeydown = (e) => { if (e.key === "Enter") $("go").click(); };
-  $("out").onclick = async () => { await db.auth.signOut(); location.reload(); };
+  $("go").onclick = () => {
+    const key = $("ak").value.trim();
+    if (!ACCESS_KEYS[key]) return say("Invalid access key.", true);
+    sessionStorage.setItem("nr_access_key", key);
+    boot();
+  };
+  $("ak").onkeydown = (e) => { if (e.key === "Enter") $("go").click(); };
+  $("out").onclick = () => { sessionStorage.removeItem("nr_access_key"); location.reload(); };
   $("tabs").onclick = (e) => { const b = e.target.closest("[data-tab]"); if (b) tab(b.dataset.tab); };
   boot();
 })();
