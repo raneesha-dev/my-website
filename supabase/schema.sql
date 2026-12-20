@@ -117,3 +117,34 @@ grant select on public.member_gains to authenticated;
 -- 4. To make the PUBLIC website read prices from this database, set
 --      database.useDatabase: true   in site-config.js  (default is false).
 -- =====================================================================
+
+-- 7. ACCESS KEYS (role-based login without email/password)
+create table if not exists public.access_keys (
+  key           text primary key,
+  name          text not null,
+  role          text not null default 'member' check (role in ('admin','member')),
+  share_percent numeric not null default 100 check (share_percent between 0 and 100),
+  active        boolean not null default true,
+  created_at    timestamptz not null default now()
+);
+insert into public.access_keys (key, name, role, share_percent) values
+  ('NATURA-ADMIN-2026',  'Admin',       'admin',  100),
+  ('NATURA-MEMBER-2026', 'Team Member', 'member', 50)
+on conflict (key) do nothing;
+
+-- 8. SITE SETTINGS (banners, WhatsApp numbers, promo bar, brand text — editable from /admin/)
+create table if not exists public.site_settings (
+  id         text primary key default 'main',
+  data       jsonb not null default '{}'::jsonb,
+  updated_at timestamptz not null default now()
+);
+alter table public.access_keys   enable row level security;
+alter table public.site_settings enable row level security;
+drop policy if exists access_keys_read on public.access_keys;
+create policy access_keys_read on public.access_keys for select using (active);
+drop policy if exists site_settings_read on public.site_settings;
+drop policy if exists site_settings_write on public.site_settings;
+create policy site_settings_read  on public.site_settings for select using (true);
+create policy site_settings_write on public.site_settings for all using (true) with check (true);
+grant select on public.access_keys to anon, authenticated;
+grant select, insert, update on public.site_settings to anon, authenticated;

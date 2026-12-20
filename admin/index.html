@@ -47,6 +47,7 @@
       <button data-tab="gains" aria-pressed="true">My gains</button>
       <button data-tab="sale" aria-pressed="false">Record a sale</button>
       <button data-tab="products" aria-pressed="false" class="adm">Products &amp; prices</button>
+      <button data-tab="settings" aria-pressed="false" class="adm">Site Settings &amp; Banners</button>
       <button data-tab="members" aria-pressed="false" class="adm">Members</button>
     </nav>
 
@@ -74,11 +75,33 @@
     </section>
 
     <section class="card adm" id="t-products" hidden>
+      <h2>Add New Product</h2>
+      <div class="row" style="margin-bottom:1rem;flex-wrap:wrap">
+        <label>ID <input id="np-id" placeholder="nr-52" style="width:80px"></label>
+        <label>Brand <input id="np-brand" placeholder="Dr. Rashel"></label>
+        <label>Name <input id="np-name" placeholder="Product name"></label>
+        <label>Category <input id="np-cat" placeholder="serum" style="width:100px"></label>
+        <label>Price <input id="np-price" type="number" placeholder="2500" style="width:90px"></label>
+        <label>Delivery <input id="np-del" type="number" value="250" style="width:80px"></label>
+        <label>Photo URL <input id="np-img" placeholder="https://... or assets/..."></label>
+        <button id="np-add" type="button">Add Product</button>
+      </div>
       <h2>Products &amp; prices</h2>
       <p><button class="ghost" id="imp">Import products from site-config.js</button>
          <button class="ghost" id="exp">Copy lines for site-config.js</button></p>
       <table><thead><tr><th>ID</th><th>Name</th><th>Price</th><th>Sale price</th><th>Delivery</th><th>Cost</th><th>Active</th><th></th></tr></thead><tbody id="pbody"></tbody></table>
       <p><small>The public site reads <b>site-config.js</b> unless <code>useDatabase</code> is true. "Copy lines" gives you the product lines to paste into site-config.js after editing here.</small></p>
+    </section>
+
+    <section class="card adm" id="t-settings" hidden>
+      <h2>Site Settings &amp; Banners</h2>
+      <p><small>Edit website WhatsApp numbers, banners, and brand text without touching code. Click Save when done.</small></p>
+      <label>WhatsApp Group URL<input id="st-wagroup" type="url" style="width:100%"></label><br>
+      <label>WhatsApp Order Numbers (one per line: <code>Label | 947XXXXXXXX</code>)<textarea id="st-wanums" rows="3" style="width:100%"></textarea></label><br>
+      <label>Brand Name<input id="st-bname" type="text" style="width:100%"></label><br>
+      <label>Brand Statement<input id="st-bstat" type="text" style="width:100%"></label><br>
+      <label>Hero Banners (JSON array of <code>{"title","subtitle","image"}</code>)<textarea id="st-banners" rows="6" style="width:100%;font-family:monospace"></textarea></label><br>
+      <button id="st-save" type="button">Save Site Settings</button>
     </section>
 
     <section class="card adm" id="t-members" hidden>
@@ -112,7 +135,12 @@
 
   async function boot() {
     const key = sessionStorage.getItem("nr_access_key") || "";
-    const m = ACCESS_KEYS[key];
+    if (!key) { $("login").hidden = false; $("panel").hidden = true; $("out").hidden = true; return; }
+    let m = ACCESS_KEYS[key];
+    try {
+      const { data } = await db.from("access_keys").select("*").eq("key", key).eq("active", true).maybeSingle();
+      if (data) m = { id: data.key, name: data.name, role: data.role, share_percent: data.share_percent };
+    } catch (_) {}
     if (!m) { $("login").hidden = false; $("panel").hidden = true; $("out").hidden = true; return; }
     me = m; say("");
     $("login").hidden = true; $("panel").hidden = false; $("out").hidden = false; $("who").textContent = `${m.name} (${m.role})`;
@@ -121,7 +149,7 @@
   }
   function tab(t) {
     document.querySelectorAll("#tabs button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.tab === t));
-    ["gains", "sale", "products", "members"].forEach((x) => { $("t-" + x).hidden = x !== t || (["products", "members"].includes(x) && !isAdmin()); });
+    ["gains", "sale", "products", "settings", "members"].forEach((x) => { $("t-" + x).hidden = x !== t || (["products", "settings", "members"].includes(x) && !isAdmin()); });
   }
   async function loadAll() {
     const [p, c] = await Promise.all([db.from("products").select("*").order("id"), isAdmin() ? db.from("product_costs").select("*") : { data: [] }]);
@@ -195,11 +223,37 @@
   $("madd").onclick = async () => { const { error } = await db.from("members").insert({ id: $("mid").value.trim(), name: $("mn").value, role: $("mr").value, share_percent: Number($("ms").value) }); say(error ? error.message : "Member added.", !!error); if (!error) renderMembers(); };
 
   /* ---- auth + tabs ---- */
-  $("go").onclick = () => {
+  $("go").onclick = async () => {
     const key = $("ak").value.trim();
-    if (!ACCESS_KEYS[key]) return say("Invalid access key.", true);
+    let valid = !!ACCESS_KEYS[key];
+    if (!valid) {
+      try {
+        const { data } = await db.from("access_keys").select("key").eq("key", key).eq("active", true).maybeSingle();
+        if (data) valid = true;
+      } catch (_) {}
+    }
+    if (!valid) return say("Invalid access key.", true);
     sessionStorage.setItem("nr_access_key", key);
     boot();
+  };
+  $("np-add").onclick = async () => {
+    const id = $("np-id").value.trim() || ("nr-" + Date.now().toString().slice(-4));
+    const row = { id, brand: $("np-brand").value.trim(), name: $("np-name").value.trim(), category: $("np-cat").value.trim() || "daily", price: Number($("np-price").value) || 0, delivery: Number($("np-del").value) || 250, image: $("np-img").value.trim(), active: true };
+    if (!row.name) return say("Product name is required.", true);
+    const { error } = await db.from("products").upsert(row);
+    say(error ? error.message : `Added ${row.name}`, !!error);
+    if (!error) loadAll();
+  };
+  $("st-save").onclick = async () => {
+    let banners = [];
+    try { banners = JSON.parse($("st-banners").value || "[]"); } catch (e) { return say("Invalid Banners JSON: " + e.message, true); }
+    const orderNumbers = ($("st-wanums").value || "").split("\n").map((l) => l.trim()).filter(Boolean).map((l) => {
+      const [label, number] = l.split("|").map((x) => x.trim());
+      return { label: label || number, number: number || label };
+    });
+    const data = { whatsappGroupUrl: $("st-wagroup").value.trim(), orderNumbers, brandName: $("st-bname").value.trim(), brandStatement: $("st-bstat").value.trim(), heroBanners: banners };
+    const { error } = await db.from("site_settings").upsert({ id: "main", data });
+    say(error ? error.message : "Site settings saved!", !!error);
   };
   $("ak").onkeydown = (e) => { if (e.key === "Enter") $("go").click(); };
   $("out").onclick = () => { sessionStorage.removeItem("nr_access_key"); location.reload(); };
