@@ -329,3 +329,23 @@
   window.addEventListener("hashchange", openFromHash);
   if (location.hash.startsWith("#p-")) openFromHash();
 })();
+
+/* ---------- Sync site_settings from Supabase when useDatabase is true ---------- */
+(() => {
+  const S = window.SITE;
+  if (!S || !S.database || !S.database.useDatabase || !S.database.supabaseUrl || !S.database.supabaseAnonKey) return;
+  fetch(`${S.database.supabaseUrl}/rest/v1/site_settings?id=eq.main&select=data`, {
+    headers: { apikey: S.database.supabaseAnonKey, Authorization: `Bearer ${S.database.supabaseAnonKey}` }
+  })
+    .then((r) => (r.ok ? r.json() : []))
+    .then((rows) => {
+      const d = rows && rows[0] && rows[0].data;
+      if (!d || typeof d !== "object") return;
+      if (Array.isArray(d.orderNumbers) && d.orderNumbers.length) S.whatsapp.orderNumbers = d.orderNumbers;
+      if (d.whatsappGroupUrl) S.whatsapp.groupUrl = d.whatsappGroupUrl;
+      if (Array.isArray(d.heroBanners) && d.heroBanners.length) S.heroBanners = d.heroBanners;
+      if (d.brandName) S.brand.name = d.brandName;
+      if (d.brandStatement) S.brand.statement = d.brandStatement;
+    })
+    .catch(() => { /* safe fallback to site-config.js */ });
+})();

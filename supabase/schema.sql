@@ -140,11 +140,10 @@ create table if not exists public.site_settings (
 );
 alter table public.access_keys   enable row level security;
 alter table public.site_settings enable row level security;
+-- access_keys has NO public/anon select policy: only service_role (Edge Function) can read it.
 drop policy if exists access_keys_read on public.access_keys;
-create policy access_keys_read on public.access_keys for select using (active);
 drop policy if exists site_settings_read on public.site_settings;
 drop policy if exists site_settings_write on public.site_settings;
 create policy site_settings_read  on public.site_settings for select using (true);
-create policy site_settings_write on public.site_settings for all using (true) with check (true);
-grant select on public.access_keys to anon, authenticated;
-grant select, insert, update on public.site_settings to anon, authenticated;
+-- site_settings writes are restricted to service_role (Edge Function) only.
+grant select on public.site_settings to anon, authenticated;

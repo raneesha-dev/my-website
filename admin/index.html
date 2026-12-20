@@ -128,24 +128,31 @@
   const td = (tr, v) => { const c = tr.insertCell(); c.textContent = v; return c; };
   const cellInput = (tr, v, type = "number") => { const i = document.createElement("input"); i.type = type; i.value = v ?? ""; tr.insertCell().appendChild(i); return i; };
 
-  const ACCESS_KEYS = {
-    "NATURA-ADMIN-2026":  { id: "admin-key",  name: "Admin",       role: "admin",  share_percent: 100 },
-    "NATURA-MEMBER-2026": { id: "member-key", name: "Team Member", role: "member", share_percent: 50 }
+  const api = async (action, payload = {}) => {
+    const key = sessionStorage.getItem("nr_access_key") || "";
+    const res = await fetch(`${SITE.database.supabaseUrl}/functions/v1/admin-api`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "apikey": SITE.database.supabaseAnonKey, "x-access-key": key },
+      body: JSON.stringify({ action, payload })
+    });
+    const json = await res.json();
+    if (!res.ok) throw new Error(json.error || "Request failed");
+    return json;
   };
 
   async function boot() {
     const key = sessionStorage.getItem("nr_access_key") || "";
     if (!key) { $("login").hidden = false; $("panel").hidden = true; $("out").hidden = true; return; }
-    let m = ACCESS_KEYS[key];
     try {
-      const { data } = await db.from("access_keys").select("*").eq("key", key).eq("active", true).maybeSingle();
-      if (data) m = { id: data.key, name: data.name, role: data.role, share_percent: data.share_percent };
-    } catch (_) {}
-    if (!m) { $("login").hidden = false; $("panel").hidden = true; $("out").hidden = true; return; }
-    me = m; say("");
-    $("login").hidden = true; $("panel").hidden = false; $("out").hidden = false; $("who").textContent = `${m.name} (${m.role})`;
-    document.querySelectorAll("#tabs .adm").forEach((e) => (e.hidden = !isAdmin()));
-    await loadAll(); tab("gains");
+      const { user } = await api("login");
+      me = user; say("");
+      $("login").hidden = true; $("panel").hidden = false; $("out").hidden = false; $("who").textContent = `${me.name} (${me.role})`;
+      document.querySelectorAll("#tabs .adm").forEach((e) => (e.hidden = !isAdmin()));
+      await loadAll(); tab("gains");
+    } catch (e) {
+      sessionStorage.removeItem("nr_access_key");
+      $("login").hidden = false; $("panel").hidden = true; $("out").hidden = true;
+    }
   }
   function tab(t) {
     document.querySelectorAll("#tabs button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.tab === t));
@@ -225,24 +232,25 @@
   /* ---- auth + tabs ---- */
   $("go").onclick = async () => {
     const key = $("ak").value.trim();
-    let valid = !!ACCESS_KEYS[key];
-    if (!valid) {
-      try {
-        const { data } = await db.from("access_keys").select("key").eq("key", key).eq("active", true).maybeSingle();
-        if (data) valid = true;
-      } catch (_) {}
-    }
-    if (!valid) return say("Invalid access key.", true);
+    if (!key) return say("Please enter an access key.", true);
     sessionStorage.setItem("nr_access_key", key);
-    boot();
+    try {
+      await api("login");
+      boot();
+    } catch (e) {
+      sessionStorage.removeItem("nr_access_key");
+      say(e.message || "Invalid access key.", true);
+    }
   };
   $("np-add").onclick = async () => {
     const id = $("np-id").value.trim() || ("nr-" + Date.now().toString().slice(-4));
     const row = { id, brand: $("np-brand").value.trim(), name: $("np-name").value.trim(), category: $("np-cat").value.trim() || "daily", price: Number($("np-price").value) || 0, delivery: Number($("np-del").value) || 250, image: $("np-img").value.trim(), active: true };
     if (!row.name) return say("Product name is required.", true);
-    const { error } = await db.from("products").upsert(row);
-    say(error ? error.message : `Added ${row.name}`, !!error);
-    if (!error) loadAll();
+    try {
+      await api("upsert_product", row);
+      say(`Added ${row.name}`);
+      loadAll();
+    } catch (e) { say(e.message, true); }
   };
   $("st-save").onclick = async () => {
     let banners = [];
@@ -252,8 +260,10 @@
       return { label: label || number, number: number || label };
     });
     const data = { whatsappGroupUrl: $("st-wagroup").value.trim(), orderNumbers, brandName: $("st-bname").value.trim(), brandStatement: $("st-bstat").value.trim(), heroBanners: banners };
-    const { error } = await db.from("site_settings").upsert({ id: "main", data });
-    say(error ? error.message : "Site settings saved!", !!error);
+    try {
+      await api("save_settings", data);
+      say("Site settings saved!");
+    } catch (e) { say(e.message, true); }
   };
   $("ak").onkeydown = (e) => { if (e.key === "Enter") $("go").click(); };
   $("out").onclick = () => { sessionStorage.removeItem("nr_access_key"); location.reload(); };
