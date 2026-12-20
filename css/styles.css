@@ -1443,10 +1443,9 @@ a.social-icon:hover{background:var(--forest);color:#fff}
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}
 
 /* =====================================================================
-   v3 — promo banner redesign, clickable cards, bag totals, Tamil/Sinhala fonts
+   v3 — promo banner redesign, clickable cards, bag totals
    ===================================================================== */
-:root { --font-sans: "Plus Jakarta Sans", "Noto Sans Tamil", "Noto Sans Sinhala", -apple-system, BlinkMacSystemFont, sans-serif; }
-[lang="ta"], .ta { font-family: "Noto Sans Tamil", "Plus Jakarta Sans", sans-serif; }
+:root { --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif; }
 
 /* promo banner: gold hairline, icon chip, dots + 5s progress line */
 .announcement-bar.promo-bar { position: relative; background: linear-gradient(100deg, #12281a 0%, #2a5f37 50%, #12281a 100%); border-bottom: 1px solid rgba(232,201,143,.35); }

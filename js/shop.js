@@ -6,25 +6,24 @@
    You normally never edit this file. Loaded AFTER app.js.
    ===================================================================== */
 (() => {
-  const S = window.SITE, U = window.SITE_UI, NR = window.NR, T = S.tamil, $ = (i) => document.getElementById(i);
+  const S = window.SITE, U = window.SITE_UI, NR = window.NR, $ = (i) => document.getElementById(i);
   const P = (id) => window.PRODUCTS.find((p) => p.id === id), esc = U.esc, money = U.money;
   const wa = (t) => `https://wa.me/${S.whatsapp.orderNumbers[0].number}?text=${encodeURIComponent(t)}`;
-  const ta = (txt) => `<span lang="ta">${txt}</span>`;
 
-  /* ---------- Buy Now pop-up ---------- */
+  /* ---------- Quick Order pop-up ---------- */
   const dlg = document.createElement("div"); dlg.className = "order-modal"; dlg.hidden = true;
   dlg.innerHTML = `<div class="order-box" role="dialog" aria-modal="true" aria-labelledby="ordTitle">
     <button type="button" class="order-close" aria-label="Close">&times;</button>
     <h3 id="ordTitle">Quick Order</h3>
     <label>Product<input id="ordName" readonly></label>
-    <label>Price each · ${ta(T.price)}<input id="ordPrice" readonly></label>
-    <label>Quantity · ${ta(T.quantity)}<select id="ordQty"></select></label>
-    <label>Product total · ${ta(T.productTotal)}<input id="ordSub" readonly></label>
-    <label id="ordDiscRow">Discount · ${ta(T.discount)}<input id="ordDisc" readonly></label>
+    <label>Price each<input id="ordPrice" readonly></label>
+    <label>Quantity<select id="ordQty"></select></label>
+    <label>Product total<input id="ordSub" readonly></label>
+    <label id="ordDiscRow">Discount<input id="ordDisc" readonly></label>
     <p class="order-hint" id="ordHint"></p>
-    <label>Delivery (added separately) · ${ta(T.delivery)}<input id="ordDel" readonly></label>
-    <p class="order-total">Total · ${ta(T.total)}: <strong id="ordTotal"></strong></p>
-    <a class="btn btn-primary btn-full" id="ordGo" target="_blank" rel="noopener">Order on WhatsApp · ${ta(T.orderWhatsApp)}</a></div>`;
+    <label>Delivery (added separately)<input id="ordDel" readonly></label>
+    <p class="order-total">Total: <strong id="ordTotal"></strong></p>
+    <a class="btn btn-primary btn-full" id="ordGo" target="_blank" rel="noopener">Order on WhatsApp</a></div>`;
   document.body.appendChild(dlg);
 
   let cur = null;
@@ -33,12 +32,12 @@
     $("ordPrice").value = money(c.unit);
     $("ordSub").value = money(c.sub);
     $("ordDiscRow").hidden = !elig; $("ordHint").hidden = !elig;           // High Budget: no discount bar at all
-    $("ordDisc").value = c.pct ? `${c.pct}% off  (− ${money(c.disc)})` : "No discount yet";
+    $("ordDisc").value = c.disc ? `− ${money(c.disc)}` : "No discount yet";
     $("ordDel").value = money(c.delivery);
     $("ordTotal").textContent = money(c.total);
     $("ordGo").href = wa(
       `Hello NaturaChem! I’d like to order:\nProduct: ${cur.name}\nQuantity: ${q}\nPrice each: ${money(c.unit)}\nProduct total: ${money(c.sub)}` +
-      (c.pct ? `\nDiscount: ${c.pct}% (− ${money(c.disc)})` : "") + `\nDelivery: ${money(c.delivery)}\nTotal: ${money(c.total)}`);
+      (c.disc ? `\nDiscount: − ${money(c.disc)}` : "") + `\nDelivery: ${money(c.delivery)}\nTotal: ${money(c.total)}`);
   };
   const openOrder = (id) => {
     cur = P(id); if (!cur) return;
@@ -60,15 +59,39 @@
       <span class="eyebrow">${esc(p.brand)} · ${esc(U.catName(p.category))}</span><h1>${esc(p.name)}</h1>
       <p class="pv-price">${U.priceHtml(p)}</p><p class="pv-delivery">Delivery: ${money(p.delivery)} (added separately at checkout)</p>
       ${U.discountEligible(p) ? `<p class="pv-save">${esc(U.tierText())}</p>` : ""}
-      <div class="pv-actions"><button type="button" class="btn btn-primary" data-buy-id="${esc(p.id)}">Buy Now <span lang="ta">· ${T.buyNow}</span></button><button type="button" class="btn btn-secondary" id="pvAdd">Add to Bag <span lang="ta">· ${T.addToBag}</span></button></div>
-      <h2 class="pv-h">Description <span lang="ta">· ${T.description}</span></h2><p>${esc(p.description)}</p></div></div></div>`;
+      <div class="pv-actions"><button type="button" class="btn btn-primary" data-buy-id="${esc(p.id)}">Buy Now</button><button type="button" class="btn btn-secondary" id="pvAdd">Add to Bag</button></div>
+      <h2 class="pv-h">Description</h2><p>${esc(p.description)}</p></div></div></div>`;
     $("pvAdd").onclick = () => { NR.addToCart(p.id); NR.setCartOpen(true); };
   };
   const route = () => {
     const m = location.hash.match(/^#p-(.+)$/), p = m && P(decodeURIComponent(m[1]));
     [...main.children].forEach((c) => { if (c !== page) c.hidden = !!p; });
     page.hidden = !p;
-    if (p) { render(p); document.title = `${p.name} — ${S.brand.name}`; window.scrollTo(0, 0); return; }
+    if (p) {
+      render(p);
+      document.title = `${p.name} — ${S.brand.name}`;
+      let ld = document.getElementById("productJsonLd");
+      if (!ld) { ld = document.createElement("script"); ld.id = "productJsonLd"; ld.type = "application/ld+json"; document.head.appendChild(ld); }
+      const imgUrl = p.image ? (p.image.startsWith("http") ? p.image : `https://naturachem.lk/${p.image}`) : "https://naturachem.lk/assets/logo.jpg";
+      ld.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Product",
+        name: p.name,
+        brand: { "@type": "Brand", name: p.brand },
+        description: p.description,
+        image: imgUrl,
+        offers: {
+          "@type": "Offer",
+          priceCurrency: "LKR",
+          price: String(U.unitPrice(p)),
+          availability: "https://schema.org/InStock",
+          url: `https://naturachem.lk/#p-${p.id}`
+        }
+      });
+      window.scrollTo(0, 0);
+      return;
+    }
+    const oldLd = document.getElementById("productJsonLd"); if (oldLd) oldLd.remove();
     document.title = baseTitle;
     try { const t = location.hash.length > 1 && document.querySelector(location.hash); if (t) t.scrollIntoView(); } catch (e) { /* ignore */ }
   };

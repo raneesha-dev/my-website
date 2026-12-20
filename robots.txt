@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /admin/
-Sitemap: https://raneesha-dev.github.io/my-website/sitemap.xml
+Sitemap: https://naturachem.lk/sitemap.xml

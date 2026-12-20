@@ -15,8 +15,7 @@
      7. discount ..... quantity discount rules (Low Budget items only)
      8. delivery ..... how delivery is charged when the bag has several products
      9. curated ...... "Curated Authenticity" cards (icons + text)
-    10. tamil ........ every Tamil word used on product pages and the pop-up
-    11. products ..... EVERY product: name, price, sale price, delivery, category, link
+    10. products ..... EVERY product: name, price, sale price, delivery, category, link
    ===================================================================== */
 window.SITE = {
   currency: "Rs.",
@@ -124,21 +123,6 @@ window.SITE = {
     { icon: "award",   image: "", title: "Quality-Focused Skincare",       text: "Picked for quality, with honest claims and no miracles." }
   ],
 
-  /* 10. TAMIL WORDS (product page + Buy Now pop-up + bag). Edit the Tamil text inside the quotes.
-         description = விளக்கம் (the correct spelling is already set — do not retype it). */
-  tamil: {
-    description: "விளக்கம்",
-    buyNow: "இப்போதே வாங்கவும்",
-    addToBag: "பையில் சேர்க்கவும்",
-    quantity: "எண்ணிக்கை",
-    discount: "தள்ளுபடி",
-    delivery: "டெலிவரி கட்டணம்",
-    productTotal: "பொருட்களின் தொகை",
-    total: "மொத்தத் தொகை",
-    price: "விலை",
-    orderWhatsApp: "WhatsApp மூலம் ஆர்டர் செய்யுங்கள்"
-  },
-
   /* Homepage banner slides — product = a product id from the list below. image:"" = plain green. */
   heroBanners: [
     { product: "nr-17", image: "" },
@@ -147,12 +131,12 @@ window.SITE = {
     { product: "nr-38", image: "" }
   ],
 
-  /* About page text (English / Sinhala / Tamil) — fill in later */
+  /* About page text (English) */
   about: {
-    story: { en: "", si: "", ta: "" },
+    story: { en: "" },
     founders: [
-      { name: "", role: { en: "Founder", si: "", ta: "" }, bio: { en: "", si: "", ta: "" }, photo: "" },
-      { name: "", role: { en: "Co-Founder", si: "", ta: "" }, bio: { en: "", si: "", ta: "" }, photo: "" }
+      { name: "", role: { en: "Founder" }, bio: { en: "" }, photo: "" },
+      { name: "", role: { en: "Co-Founder" }, bio: { en: "" }, photo: "" }
     ]
   },
 
