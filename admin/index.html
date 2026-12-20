@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex,nofollow" />
+<title>NaturaChem Team Panel</title>
+<!--
+  TEAM PANEL  (open  yoursite.com/admin/ ). It is NOT linked from the public website.
+  - Needs the database from supabase/schema.sql and your supabaseUrl / key in ../site-config.js
+  - Sign in with the email + password you created in Supabase -> Authentication -> Users.
+  - Admins: edit products, record costs, manage members, see everyone's gains.
+  - Members: record their own sales and see their own gains.
+  Security is enforced by the database (Row Level Security), not by this page.
+-->
+<style>
+  :root{--bg:#f3f6f1;--card:#fff;--ink:#1a291e;--muted:#526356;--line:#d1dcd0;--forest:#1f3b26;--accent:#3d7a47;--bad:#a33}
+  *{box-sizing:border-box} body{margin:0;font:15px/1.5 system-ui,"Noto Sans Tamil","Noto Sans Sinhala",sans-serif;background:var(--bg);color:var(--ink)}
+  header{background:var(--forest);color:#fff;padding:.8rem 1rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+  header h1{font-size:1.05rem;margin:0;flex:1} main{max-width:1100px;margin:0 auto;padding:1rem}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem;margin-bottom:1rem;overflow-x:auto}
+  nav{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1rem}
+  button,input,select{font:inherit} button{cursor:pointer;border:1px solid var(--forest);background:var(--forest);color:#fff;border-radius:999px;padding:.45rem 1rem;min-height:40px}
+  button.ghost{background:#fff;color:var(--forest)} nav button[aria-pressed=true]{background:var(--accent);border-color:var(--accent)}
+  input,select{padding:.5rem;border:1px solid var(--line);border-radius:8px;width:100%;min-height:40px}
+  table{border-collapse:collapse;width:100%;min-width:760px} th,td{padding:.35rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle} td input{min-width:70px}
+  .grid{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))} label{font-weight:600;font-size:.85rem;display:block}
+  .msg{padding:.6rem .8rem;border-radius:8px;background:#e7ede4;margin:.5rem 0} .msg.err{background:#f7dede;color:var(--bad)}
+  .big{font-size:1.5rem;font-weight:700} [hidden]{display:none!important} small{color:var(--muted)}
+</style>
+</head>
+<body>
+<header><h1>NaturaChem · Team Panel</h1><span id="who"></span><button class="ghost" id="out" hidden>Sign out</button></header>
+<main>
+  <div id="msg" class="msg" hidden></div>
+
+  <!-- 1. SIGN IN -->
+  <section class="card" id="login" style="max-width:420px;margin:2rem auto">
+    <h2>Sign in</h2>
+    <label>Email<input id="em" type="email" autocomplete="username"></label><br>
+    <label>Password<input id="pw" type="password" autocomplete="current-password"></label><br>
+    <button id="go">Sign in</button>
+  </section>
+
+  <!-- 2. PANEL (shown after sign in) -->
+  <div id="panel" hidden>
+    <nav id="tabs">
+      <button data-tab="gains" aria-pressed="true">My gains</button>
+      <button data-tab="sale" aria-pressed="false">Record a sale</button>
+      <button data-tab="products" aria-pressed="false" class="adm">Products &amp; prices</button>
+      <button data-tab="members" aria-pressed="false" class="adm">Members</button>
+    </nav>
+
+    <section class="card" id="t-gains">
+      <h2 id="gt">Gains</h2>
+      <div class="grid" id="gtot"></div><br>
+      <table><thead><tr><th>Member</th><th>Sales</th><th>Revenue</th><th>Cost</th><th>Profit</th><th>Gain</th></tr></thead><tbody id="gbody"></tbody></table>
+      <p><small>Revenue = price × qty − discount. Delivery is not counted (it is passed on). Gain = profit × the member's share %.</small></p>
+      <h3>Recent sales</h3>
+      <table><thead><tr><th>Date</th><th>Product</th><th>Qty</th><th>Revenue</th><th>Profit</th><th>Member</th></tr></thead><tbody id="sbody"></tbody></table>
+    </section>
+
+    <section class="card" id="t-sale" hidden>
+      <h2>Record a sale</h2>
+      <div class="grid">
+        <label>Product<select id="sp"></select></label>
+        <label>Quantity<input id="sq" type="number" min="1" value="1"></label>
+        <label>Price each (Rs.)<input id="su" type="number" min="0"></label>
+        <label>Discount on products (Rs.)<input id="sd" type="number" min="0" value="0"></label>
+        <label>Delivery charged (Rs.)<input id="sv" type="number" min="0" value="0"></label>
+        <label>Cost of these items (Rs.)<input id="sc" type="number" min="0" value="0"></label>
+        <label>Note<input id="sn" placeholder="customer / order ref"></label>
+      </div><br><button id="sadd">Save sale</button>
+      <p><small>Price and cost fill in automatically from the product; change them if this sale was different.</small></p>
+    </section>
+
+    <section class="card adm" id="t-products" hidden>
+      <h2>Products &amp; prices</h2>
+      <p><button class="ghost" id="imp">Import products from site-config.js</button>
+         <button class="ghost" id="exp">Copy lines for site-config.js</button></p>
+      <table><thead><tr><th>ID</th><th>Name</th><th>Price</th><th>Sale price</th><th>Delivery</th><th>Cost</th><th>Active</th><th></th></tr></thead><tbody id="pbody"></tbody></table>
+      <p><small>The public site reads <b>site-config.js</b> unless <code>useDatabase</code> is true. "Copy lines" gives you the product lines to paste into site-config.js after editing here.</small></p>
+    </section>
+
+    <section class="card adm" id="t-members" hidden>
+      <h2>Members</h2>
+      <table><thead><tr><th>Name</th><th>Role</th><th>Share %</th><th>User id</th><th></th></tr></thead><tbody id="mbody"></tbody></table>
+      <h3>Add a member</h3>
+      <p><small>First create their login in Supabase → Authentication → Users, copy the user id, paste it here.</small></p>
+      <div class="grid"><label>User id<input id="mid"></label><label>Name<input id="mn"></label>
+        <label>Role<select id="mr"><option>member</option><option>admin</option></select></label>
+        <label>Share %<input id="ms" type="number" min="0" max="100" value="100"></label></div><br><button id="madd">Add member</button>
+    </section>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="../site-config.js"></script>
+<script>
+(() => {
+  const $ = (i) => document.getElementById(i), S = window.SITE, rs = (n) => "Rs. " + Number(n || 0).toLocaleString("en-US");
+  const say = (t, err) => { const m = $("msg"); m.textContent = t; m.className = "msg" + (err ? " err" : ""); m.hidden = !t; };
+  const db = window.supabase.createClient(S.database.supabaseUrl, S.database.supabaseAnonKey);
+  let me = null, products = [], costs = {};
+  const isAdmin = () => me && me.role === "admin";
+  const td = (tr, v) => { const c = tr.insertCell(); c.textContent = v; return c; };
+  const cellInput = (tr, v, type = "number") => { const i = document.createElement("input"); i.type = type; i.value = v ?? ""; tr.insertCell().appendChild(i); return i; };
+
+  async function boot() {
+    const { data: { session } } = await db.auth.getSession();
+    if (!session) { $("login").hidden = false; $("panel").hidden = true; $("out").hidden = true; return; }
+    const { data: m, error } = await db.from("members").select("*").eq("id", session.user.id).maybeSingle();
+    if (error || !m) { say("You are signed in but not added as a member yet. Ask an admin.", true); await db.auth.signOut(); return; }
+    me = m; say("");
+    $("login").hidden = true; $("panel").hidden = false; $("out").hidden = false; $("who").textContent = `${m.name} (${m.role})`;
+    document.querySelectorAll("#tabs .adm").forEach((e) => (e.hidden = !isAdmin()));
+    await loadAll(); tab("gains");
+  }
+  function tab(t) {
+    document.querySelectorAll("#tabs button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.tab === t));
+    ["gains", "sale", "products", "members"].forEach((x) => { $("t-" + x).hidden = x !== t || (["products", "members"].includes(x) && !isAdmin()); });
+  }
+  async function loadAll() {
+    const [p, c] = await Promise.all([db.from("products").select("*").order("id"), isAdmin() ? db.from("product_costs").select("*") : { data: [] }]);
+    products = p.data || []; costs = {}; (c.data || []).forEach((r) => (costs[r.product_id] = r.cost_price));
+    fillSaleForm(); renderProducts(); await renderGains(); if (isAdmin()) await renderMembers();
+  }
+
+  /* ---- gains ---- */
+  async function renderGains() {
+    const [g, s] = await Promise.all([db.from("member_gains").select("*").order("gain", { ascending: false }), db.from("sales").select("*, members(name)").order("sold_at", { ascending: false }).limit(30)]);
+    if (g.error) return say("Could not load gains: " + g.error.message, true);
+    const rows = g.data || [], tot = (k) => rows.reduce((a, r) => a + Number(r[k]), 0);
+    $("gt").textContent = isAdmin() ? "Gains — whole team" : "My gains";
+    $("gtot").innerHTML = ""; [["Revenue", tot("revenue")], ["Profit", tot("profit")], ["Gain", tot("gain")]].forEach(([l, v]) => { const d = document.createElement("div"); d.innerHTML = `<small>${l}</small><div class="big"></div>`; d.lastChild.textContent = rs(v); $("gtot").appendChild(d); });
+    const b = $("gbody"); b.textContent = "";
+    rows.forEach((r) => { const tr = b.insertRow(); td(tr, r.name); td(tr, r.sales_count); td(tr, rs(r.revenue)); td(tr, rs(r.cost)); td(tr, rs(r.profit)); td(tr, rs(r.gain)).style.fontWeight = 700; });
+    const sb = $("sbody"); sb.textContent = "";
+    (s.data || []).forEach((r) => { const tr = sb.insertRow(); td(tr, new Date(r.sold_at).toLocaleDateString()); td(tr, r.product); td(tr, r.qty); const rev = r.qty * r.unit_price - r.discount; td(tr, rs(rev)); td(tr, rs(rev - r.cost_total)); td(tr, r.members ? r.members.name : ""); });
+  }
+
+  /* ---- record a sale ---- */
+  function fillSaleForm() {
+    const sel = $("sp"); sel.textContent = "";
+    products.filter((p) => p.active).forEach((p) => { const o = document.createElement("option"); o.value = p.id; o.textContent = p.name; sel.appendChild(o); });
+    sel.onchange = pick; pick();
+  }
+  function pick() { const p = products.find((x) => x.id === $("sp").value); if (!p) return; $("su").value = p.sale_price ?? p.price; $("sv").value = p.delivery; $("sc").value = costs[p.id] ?? 0; }
+  $("sadd").onclick = async () => {
+    const p = products.find((x) => x.id === $("sp").value); if (!p) return say("Choose a product.", true);
+    const q = Number($("sq").value);
+    const { error } = await db.from("sales").insert({ member_id: me.id, product_id: p.id, product: p.name, qty: q, unit_price: Number($("su").value), discount: Number($("sd").value), delivery: Number($("sv").value), cost_total: Number($("sc").value) * q, note: $("sn").value });
+    if (error) return say(error.message, true);
+    say("Sale saved."); $("sq").value = 1; $("sd").value = 0; $("sn").value = ""; renderGains(); tab("gains");
+  };
+
+  /* ---- products (admin) ---- */
+  function renderProducts() {
+    const b = $("pbody"); b.textContent = ""; if (!isAdmin()) return;
+    products.forEach((p) => {
+      const tr = b.insertRow(); td(tr, p.id); const n = cellInput(tr, p.name, "text"), pr = cellInput(tr, p.price), sp = cellInput(tr, p.sale_price), dl = cellInput(tr, p.delivery), co = cellInput(tr, costs[p.id] ?? 0);
+      const ac = document.createElement("input"); ac.type = "checkbox"; ac.checked = p.active; tr.insertCell().appendChild(ac);
+      const sv = document.createElement("button"); sv.textContent = "Save"; tr.insertCell().appendChild(sv);
+      sv.onclick = async () => {
+        const row = { id: p.id, name: n.value, price: Number(pr.value), sale_price: sp.value === "" ? null : Number(sp.value), delivery: Number(dl.value), active: ac.checked, updated_at: new Date().toISOString() };
+        let e = (await db.from("products").update(row).eq("id", p.id)).error;
+        if (!e) e = (await db.from("product_costs").upsert({ product_id: p.id, cost_price: Number(co.value) })).error;
+        say(e ? e.message : "Saved " + p.id, !!e); if (!e) loadAll();
+      };
+    });
+  }
+  $("imp").onclick = async () => {
+    const rows = S.products.map((p) => ({ id: p.id, brand: p.brand, name: p.name, category: p.category, price: p.price, sale_price: p.salePrice, delivery: p.delivery, badge: p.badge, description: p.description, image: p.image, url: p.url }));
+    const { error } = await db.from("products").upsert(rows, { onConflict: "id", ignoreDuplicates: true });   // never overwrites rows you already edited
+    say(error ? error.message : `Imported (existing rows kept). ${rows.length} products in config.`, !!error); if (!error) loadAll();
+  };
+  $("exp").onclick = async () => {
+    const q = (v) => JSON.stringify(v ?? "");
+    const txt = products.map((p) => `    { id: ${q(p.id)}, brand: ${q(p.brand)}, name: ${q(p.name)}, category: ${q(p.category)}, price: ${p.price}, salePrice: ${p.sale_price ?? "null"}, delivery: ${p.delivery}, badge: ${q(p.badge)}, description: ${q(p.description)}, image: ${q(p.image)}, url: ${q(p.url)} }`).join(",\n");
+    try { await navigator.clipboard.writeText(txt); say("Copied. Paste over the product lines in site-config.js."); } catch (e) { say("Copy failed — your browser blocked the clipboard.", true); }
+  };
+
+  /* ---- members (admin) ---- */
+  async function renderMembers() {
+    const { data } = await db.from("members").select("*").order("name"); const b = $("mbody"); b.textContent = "";
+    (data || []).forEach((m) => {
+      const tr = b.insertRow(); const n = cellInput(tr, m.name, "text"); const r = document.createElement("select"); ["member", "admin"].forEach((x) => { const o = document.createElement("option"); o.textContent = x; o.selected = x === m.role; r.appendChild(o); }); tr.insertCell().appendChild(r);
+      const sh = cellInput(tr, m.share_percent); td(tr, m.id.slice(0, 8) + "…"); const sv = document.createElement("button"); sv.textContent = "Save"; tr.insertCell().appendChild(sv);
+      sv.onclick = async () => { const { error } = await db.from("members").update({ name: n.value, role: r.value, share_percent: Number(sh.value) }).eq("id", m.id); say(error ? error.message : "Saved", !!error); renderGains(); };
+    });
+  }
+  $("madd").onclick = async () => { const { error } = await db.from("members").insert({ id: $("mid").value.trim(), name: $("mn").value, role: $("mr").value, share_percent: Number($("ms").value) }); say(error ? error.message : "Member added.", !!error); if (!error) renderMembers(); };
+
+  /* ---- auth + tabs ---- */
+  $("go").onclick = async () => { const { error } = await db.auth.signInWithPassword({ email: $("em").value.trim(), password: $("pw").value }); if (error) return say(error.message, true); boot(); };
+  $("pw").onkeydown = (e) => { if (e.key === "Enter") $("go").click(); };
+  $("out").onclick = async () => { await db.auth.signOut(); location.reload(); };
+  $("tabs").onclick = (e) => { const b = e.target.closest("[data-tab]"); if (b) tab(b.dataset.tab); };
+  boot();
+})();
+</script>
+</body>
+</html>

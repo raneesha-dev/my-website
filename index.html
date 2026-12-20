@@ -2,24 +2,19 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NatureChem — Botanical &amp; Clinical Skincare</title>
-  <meta name="description" content="NatureChem (@natu_rachem) — Clean, aesthetic skincare, body care, and hair care essentials. Order directly via WhatsApp." />
-  <link rel="icon" type="image/jpeg" href="assets/naturachem-logo.jpg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>NaturaChem — Skincare &amp; Cosmetics</title>
+  <meta name="claude:search" content="Preview of the NaturaChem skincare shop homepage: rotating promo banner, large product banner, 12 product categories, Low and High budget filters, individual product pages with Buy Now pop-up, trilingual skin routine guide, brand statement Science-Based Skincare Inspired by Chemistry, Curated Authenticity cards and social icons. Green beauty store." />
+  <meta name="description" content="NaturaChem (@natu_rachem) — Clean, aesthetic skincare, body care, and hair care essentials. Order directly via WhatsApp." />
+  <link rel="icon" type="image/jpeg" href="assets/favicon.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
   <!-- Announcement Bar -->
-  <div class="announcement-bar">
-    <p>
-      Welcome to <strong>NatureChem</strong> &middot;
-      <a href="https://chat.whatsapp.com/IQQZy2FXBxwIiaoILegsLw" target="_blank" rel="noopener">Join our WhatsApp Community</a>
-      for new arrivals &amp; exclusive offers
-    </p>
-  </div>
+  <div class="announcement-bar promo-bar" id="promoBar"></div>
 
   <!-- Sticky Header -->
   <header class="site-header" id="siteHeader">
@@ -33,7 +28,7 @@
       </button>
 
       <a href="#top" class="brand-logo">
-        <img src="assets/naturachem-logo.jpg" alt="NatureChem Logo" class="brand-logo-img" width="44" height="44" />
+        <img src="assets/logo.jpg" alt="NaturaChem Logo" class="brand-logo-img" width="44" height="44" />
         <div class="brand-text">
           <span class="brand-name">NaturaChem.</span>
           <span class="brand-sub">Cosmetics &amp; Skincare</span>
@@ -42,11 +37,8 @@
 
       <nav class="desktop-nav" aria-label="Main navigation">
         <a href="#shop" data-filter="all">Shop All</a>
-        <a href="#shop" data-filter="Face">Face</a>
-        <a href="#shop" data-filter="Sunscreen">Sunscreen</a>
-        <a href="#shop" data-filter="Body">Body</a>
-        <a href="#shop" data-filter="Hair">Hair</a>
-        <a href="#shop" data-filter="Wellness">Wellness</a>
+        <a href="#categories">Categories</a>
+        <a href="#guide">Skin Guide</a>
         <a href="#about">About</a>
       </nav>
 
@@ -55,13 +47,6 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
             <circle cx="11" cy="11" r="7" />
             <line x1="16.5" y1="16.5" x2="21" y2="21" />
-          </svg>
-        </button>
-
-        <button class="icon-btn" id="accountBtn" aria-label="Account">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-            <circle cx="12" cy="7" r="4" />
           </svg>
         </button>
 
@@ -89,18 +74,15 @@
     <div class="mobile-nav-panel">
       <div class="mobile-nav-top">
         <div class="brand-logo">
-          <img src="assets/naturachem-logo.jpg" alt="NatureChem Logo" class="brand-logo-img" width="38" height="38" />
+          <img src="assets/logo.jpg" alt="NaturaChem Logo" class="brand-logo-img" width="38" height="38" />
           <span class="brand-name">NaturaChem.</span>
         </div>
         <button class="icon-btn" id="closeMobileMenuBtn" aria-label="Close menu">&times;</button>
       </div>
       <nav class="mobile-nav-links">
         <a href="#shop" data-filter="all">Shop All</a>
-        <a href="#shop" data-filter="Face">Face Care</a>
-        <a href="#shop" data-filter="Sunscreen">Sunscreen</a>
-        <a href="#shop" data-filter="Body">Body Care</a>
-        <a href="#shop" data-filter="Hair">Hair Care</a>
-        <a href="#shop" data-filter="Wellness">Wellness</a>
+        <span data-render="category-links" style="display:contents"></span>
+        <a href="#guide">Skin Guide</a>
         <a href="#about">Our Story</a>
         <a href="#connect">Connect With Us</a>
       </nav>
@@ -108,86 +90,50 @@
   </div>
 
   <main id="top">
+    <section class="product-page" id="productPage" hidden></section>
     <!-- Hero Section -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <span class="eyebrow">Where Nature Meets Chemistry</span>
-          <h1>Thoughtful skincare for an effortless, everyday glow.</h1>
-          <p class="hero-lead">
-            Curated face, body, and hair essentials designed to nourish your skin barrier with clean botanicals and proven actives.
-          </p>
-          <div class="hero-ctas">
-            <a href="#shop" class="btn btn-primary">Explore Collection</a>
-            <a href="https://chat.whatsapp.com/IQQZy2FXBxwIiaoILegsLw" target="_blank" rel="noopener" class="btn btn-secondary">
-              Join WhatsApp Group
-            </a>
-          </div>
-          <div class="hero-trust">
-            <span>Curated Originals</span>
-            <span>&bull;</span>
-            <span>Islandwide Delivery</span>
-            <span>&bull;</span>
-            <span>Direct WhatsApp Ordering</span>
-          </div>
+    <section class="hero hero-banner-wrap">
+      <div class="container">
+        <section class="nr-banner nr-banner-hero" id="bannerSlider" aria-label="Featured products"><div class="nr-slides" id="slides"></div><div class="nr-dots" id="dots"></div></section>
+        <div class="hero-ctas hero-ctas-center">
+          <a href="#shop" class="btn btn-primary">Explore Collection</a>
+          <a href="#" data-wa-group target="_blank" rel="noopener" class="btn btn-secondary">Join WhatsApp Group</a>
         </div>
-
-        <div class="hero-visual">
-          <div class="hero-card">
-            <div class="hero-crest-wrap">
-              <div class="hero-logo-ring">
-                <img src="assets/naturachem-logo.jpg" alt="NaturaChem — Cosmetics and Skincare" class="hero-logo-img" />
-              </div>
-              <div class="hero-chem-pills">
-                <span class="chem-badge">Niacinamide</span>
-                <span class="chem-badge">Salicylic Acid</span>
-                <span class="chem-badge">Bio-Botanicals</span>
-              </div>
-            </div>
-            <div class="hero-floating-tag">
-              <span class="tag-dot"></span>
-              45+ Lab-Curated Formulas &middot; In Stock
-            </div>
-          </div>
-        </div>
+        <p class="hero-tagline"><strong>NaturaChem</strong> — Inspired by <strong>Chemistry</strong></p>
       </div>
     </section>
 
     <!-- Category Highlight Blocks -->
-    <section class="categories-section">
+    <section class="categories-section" id="categories">
       <div class="container">
         <div class="section-header">
           <span class="eyebrow">Curated Routines</span>
           <h2>Shop by Category</h2>
         </div>
-        <div class="category-grid">
-          <button class="category-card" data-filter="Face">
-            <span class="cat-label">01</span>
-            <h3>Face</h3>
-            <p>Glow starts here &mdash; serums, cleansers &amp; daily hydration.</p>
-            <span class="cat-link">Shop Face &rarr;</span>
-          </button>
-          <button class="category-card" data-filter="Body">
-            <span class="cat-label">02</span>
-            <h3>Body</h3>
-            <p>Radiant skin, all over &mdash; lotions, scrubs &amp; gentle washes.</p>
-            <span class="cat-link">Shop Body &rarr;</span>
-          </button>
-          <button class="category-card" data-filter="Hair">
-            <span class="cat-label">03</span>
-            <h3>Hair</h3>
-            <p>Healthy scalp, stronger hair &mdash; oils, masks &amp; shampoos.</p>
-            <span class="cat-link">Shop Hair &rarr;</span>
-          </button>
-          <button class="category-card category-card-accent" data-filter="Sunscreen">
-            <span class="cat-label">04</span>
-            <h3>Sunscreen</h3>
-            <p>Daily UV defense &mdash; SPF 50 &amp; SPF 60 with zero white cast.</p>
-            <span class="cat-link">Shop Sunscreen &rarr;</span>
-          </button>
-        </div>
+        <div class="category-grid" id="categoryGrid"></div>
       </div>
     </section>
+
+    <section class="concern-section" id="concerns"><div class="container">
+      <div class="section-header"><span class="eyebrow">Find What Fits</span><h2>Shop by <strong>Concern</strong></h2></div>
+      <div class="tile-row" id="concernTiles"></div>
+    </div></section>
+
+    <section class="brand-section" id="brands"><div class="container">
+      <div class="section-header"><span class="eyebrow">Authentic Brands</span><h2>Shop by <strong>Brand</strong></h2></div>
+      <div class="tile-row" id="brandTiles"></div>
+      <p class="brand-note">Independent retailer. Brand names belong to their owners.</p>
+    </div></section>
+
+    <section class="guide-section" id="guide"><div class="container">
+      <div class="section-header"><span class="eyebrow">Skin Guide</span><h2>Build your <strong>routine</strong></h2></div>
+      <div class="g-chips" id="g-l"></div>
+      <div class="g-card"><h3 id="g-h1"></h3><div class="g-chips" id="g-s"></div></div>
+      <div class="g-card"><h3 id="g-h2"></h3><div class="g-chips" id="g-c"></div><p id="g-ol"></p><input type="text" id="g-o" maxlength="200" aria-labelledby="g-ol"><button type="button" class="btn btn-secondary" id="g-ob"></button><p><label><input type="checkbox" id="g-pg"> <span id="g-pl"></span></label></p></div>
+      <div class="g-card" id="g-r" aria-live="polite"></div>
+      <p><a class="btn btn-secondary" id="g-dm" target="_blank" rel="noopener"></a></p>
+      <small id="g-d" class="ph"></small>
+    </div></section>
 
     <!-- Shop Catalog Section -->
     <section class="shop-section" id="shop">
@@ -211,14 +157,8 @@
           </div>
         </div>
 
-        <div class="filter-pills" role="tablist" aria-label="Product categories">
-          <button class="pill active" data-category="all">All (45)</button>
-          <button class="pill" data-category="Face">Face</button>
-          <button class="pill" data-category="Sunscreen">Sunscreen</button>
-          <button class="pill" data-category="Body">Body</button>
-          <button class="pill" data-category="Hair">Hair</button>
-          <button class="pill" data-category="Wellness">Wellness</button>
-        </div>
+        <div class="filter-pills" role="tablist" aria-label="Product categories" id="filterPills"></div>
+        <div class="budget-bar" id="budgetBar"></div>
 
         <div class="product-grid" id="productGrid">
           <!-- Rendered by app.js -->
@@ -231,15 +171,22 @@
       </div>
     </section>
 
+    <section class="identity" id="brandIdentity"><div class="container" id="identityBox"></div></section>
+
+    <section class="curated" id="curated"><div class="container">
+      <div class="section-header"><span class="eyebrow">Our Promise</span><h2>Curated <strong>Authenticity</strong></h2></div>
+      <div class="curated-grid" id="curatedGrid"></div>
+    </div></section>
+
     <!-- Brand Ethos Section -->
     <section class="ethos-section" id="about">
       <div class="container">
         <div class="ethos-grid">
           <div class="ethos-intro">
             <span class="eyebrow">Our Philosophy</span>
-            <h2>Clean formulas, honest care.</h2>
+            <h2><strong>Honest care</strong>, explained by chemistry.</h2>
             <p>
-              At <strong>NatureChem</strong>, we bring together gentle botanical care and effective skincare science so you can build a routine that feels effortless and works for your skin.
+              At <strong>NaturaChem</strong>, we bring you authentic skincare from trusted brands, with <strong>clear ingredients and honest claims</strong>, so you can build a routine that works for your skin.
             </p>
           </div>
           <div class="ethos-pillars">
@@ -260,25 +207,22 @@
       </div>
     </section>
 
+    <section class="about-more" id="about-more"><div class="container">
+      <div class="g-chips" id="ab-l"></div>
+      <div class="chem-box"><h3>Why we believe in <strong>chemistry</strong></h3><div id="chemQA"></div></div>
+      <div id="storyBox"></div>
+      <div class="founder-grid" id="founderGrid"></div>
+    </div></section>
+
     <!-- Community & Socials Section -->
     <section class="connect-section" id="connect">
       <div class="container connect-card">
         <div>
           <span class="eyebrow">Stay Connected</span>
-          <h2>Follow NatureChem</h2>
+          <h2>Follow NaturaChem</h2>
           <p>Join our growing community for skincare tips, restock alerts, and exclusive follower updates.</p>
         </div>
-        <div class="connect-links">
-          <a href="https://www.instagram.com/natu_rachem/" target="_blank" rel="noopener" class="social-pill">
-            Instagram &middot; @natu_rachem
-          </a>
-          <a href="https://www.facebook.com/share/1QqJv4KTM7/" target="_blank" rel="noopener" class="social-pill">
-            Facebook Page
-          </a>
-          <a href="https://chat.whatsapp.com/IQQZy2FXBxwIiaoILegsLw" target="_blank" rel="noopener" class="social-pill social-pill-wa">
-            WhatsApp Community
-          </a>
-        </div>
+        <div class="connect-links social-icons" data-social></div>
       </div>
     </section>
   </main>
@@ -287,18 +231,13 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-note">
-        Botanical &amp; Clinical Skincare &middot; @natu_rachem &middot;
-        Orders: <a href="https://wa.me/94781526479" target="_blank" rel="noopener">+94 78 152 6479</a> /
-        <a href="https://wa.me/94728851032" target="_blank" rel="noopener">+94 72 885 1032</a> &middot;
-        Web by <a href="https://wa.me/94767282653" target="_blank" rel="noopener">+94 76 728 2653</a>
+        Authentic Skincare &amp; Cosmetics &middot; @natu_rachem &middot;
+        Orders: <span data-order-numbers></span>
       </div>
       <div class="footer-links">
         <a href="#shop">Shop</a>
         <a href="#about">About</a>
-        <a href="https://www.instagram.com/natu_rachem/" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://www.facebook.com/share/1QqJv4KTM7/" target="_blank" rel="noopener">Facebook</a>
-        <a href="https://chat.whatsapp.com/IQQZy2FXBxwIiaoILegsLw" target="_blank" rel="noopener">WhatsApp</a>
-        <button type="button" class="text-btn footer-manage-btn" id="openPhotoManagerBtn">Admin Access</button>
+        <span class="social-icons" data-social></span>
       </div>
     </div>
   </footer>
@@ -319,15 +258,10 @@
       <div class="customer-fields">
         <input type="text" id="customerName" placeholder="Your Name" aria-label="Your Name" />
         <input type="text" id="customerAddress" placeholder="Delivery City / Address" aria-label="Delivery Address" />
-        <select id="whatsappSelect" aria-label="Select WhatsApp Number">
-          <option value="94781526479">Send to: +94 78 152 6479</option>
-          <option value="94728851032">Send to: +94 72 885 1032</option>
-        </select>
+        <select id="whatsappSelect" aria-label="Select WhatsApp Number"><!-- filled from site-config.js --></select>
       </div>
-      <div class="subtotal-row">
-        <span>Subtotal</span>
-        <strong id="cartSubtotal">Rs. 0</strong>
-      </div>
+      <!-- Bag totals: products -> discount (on products only) -> delivery (separate) -> total -->
+      <div class="bag-sum" id="bagSum"></div>
       <button class="btn btn-primary btn-full" id="whatsappOrderBtn">
         Order via WhatsApp
       </button>
@@ -337,107 +271,14 @@
     </div>
   </aside>
 
-  <!-- Account Modal (Inspired by loveandlab.com/account/) -->
-  <div class="modal-backdrop" id="accountModal" hidden>
-    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle">
-      <div class="modal-header">
-        <div>
-          <span class="eyebrow">Member Space</span>
-          <h2 id="accountModalTitle">Your Account</h2>
-        </div>
-        <button class="icon-btn" id="closeAccountModal" aria-label="Close account modal">&times;</button>
-      </div>
-
-      <div class="account-tabs">
-        <button class="account-tab active" data-tab="login">Sign In</button>
-        <button class="account-tab" data-tab="register">Register</button>
-        <button class="account-tab" data-tab="admin">Admin Key</button>
-      </div>
-
-      <form class="account-form" id="loginForm">
-        <label>
-          <span>Email Address</span>
-          <input type="email" id="loginEmail" required placeholder="you@example.com" />
-        </label>
-        <label>
-          <span>Password</span>
-          <input type="password" id="loginPassword" required placeholder="••••••••" />
-        </label>
-        <button type="submit" class="btn btn-primary btn-full">Sign In</button>
-        <p class="form-feedback" id="loginFeedback"></p>
-      </form>
-
-      <form class="account-form" id="registerForm" hidden>
-        <label>
-          <span>Full Name</span>
-          <input type="text" id="regName" required placeholder="Your name" />
-        </label>
-        <label>
-          <span>Email Address</span>
-          <input type="email" id="regEmail" required placeholder="you@example.com" />
-        </label>
-        <label>
-          <span>Password</span>
-          <input type="password" id="regPassword" required placeholder="Create a password" />
-        </label>
-        <button type="submit" class="btn btn-primary btn-full">Create Account</button>
-        <p class="form-feedback" id="registerFeedback"></p>
-      </form>
-
-      <form class="account-form" id="adminKeyForm" hidden>
-        <label>
-          <span>Special Admin Key</span>
-          <input type="password" id="adminKeyInput" required placeholder="NR-ADM-XXXX-XXX" autocomplete="off" />
-        </label>
-        <button type="submit" class="btn btn-primary btn-full">Unlock Admin Access</button>
-        <p class="form-feedback form-error" id="adminFeedback"></p>
-      </form>
-
-      <div class="account-profile" id="accountProfile" hidden>
-        <span class="role-badge" id="profileRoleBadge">Customer</span>
-        <p class="profile-greeting">Welcome back, <strong id="profileName"></strong></p>
-        <p class="profile-email" id="profileEmail"></p>
-        <div class="profile-saved-note" id="profileSavedNote">
-          Your name is saved for faster WhatsApp checkout.
-        </div>
-        <button class="btn btn-primary btn-full" id="adminOpenManagerBtn" style="margin-bottom: 0.6rem;" hidden>
-          Open Store Manager (Photos &amp; Prices)
-        </button>
-        <button class="btn btn-secondary btn-full" id="logoutBtn">Sign Out</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Photo Manager Modal (Store Owner Access) -->
-  <div class="modal-backdrop" id="photoManagerModal" hidden>
-    <div class="modal-card modal-card-wide" role="dialog" aria-modal="true" aria-labelledby="photoManagerTitle">
-      <div class="modal-header">
-        <div>
-          <span class="eyebrow" id="managerRoleEyebrow">Admin Access</span>
-          <h2 id="photoManagerTitle">Manage Photos &amp; Prices</h2>
-        </div>
-        <button class="icon-btn" id="closePhotoManagerBtn" aria-label="Close photo manager">&times;</button>
-      </div>
-
-      <p class="manager-hint">
-        Update any product&rsquo;s photo, name, or LKR price. Click <strong>Download products.js</strong> when done and replace the file in your website folder to publish permanently.
-      </p>
-
-      <div class="manager-toolbar">
-        <input type="search" id="managerSearch" placeholder="Filter 45 products..." aria-label="Filter products in photo manager" />
-        <button type="button" class="btn btn-primary" id="downloadProductsJsBtn">Download products.js</button>
-      </div>
-
-      <div class="manager-list" id="managerList">
-        <!-- Rendered by app.js -->
-      </div>
-    </div>
-  </div>
-
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="products.js"></script>
-  <script src="app.js"></script>
+  <script src="site-config.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/shop-ui.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/guide.js"></script>
+  <script src="js/shop.js"></script>
 </body>
 </html>
