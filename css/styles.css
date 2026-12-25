@@ -1568,7 +1568,7 @@ body.no-scroll{overflow:hidden}
 .btn-whatsapp{background:#25D366;color:#0b3d1e;border:0;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font-weight:700}
 .btn-whatsapp .ic{stroke:#0b3d1e;width:20px;height:20px}
 .btn-whatsapp.btn-full{width:100%;margin-top:.8rem}
-.wa-float{position:fixed;right:16px;bottom:16px;z-index:150;display:flex;align-items:center;gap:.5rem;padding:.75rem 1.1rem;border-radius:999px;background:#25D366;color:#fff;font-weight:700;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.28);animation:waPulse 2.4s infinite}
+.wa-float{position:fixed;right:16px;bottom:72px;z-index:150;display:flex;align-items:center;gap:.5rem;padding:.75rem 1.1rem;border-radius:999px;background:#25D366;color:#fff;font-weight:700;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.28);animation:waPulse 2.4s infinite}
 .wa-float .ic{stroke:#fff;width:26px;height:26px}
 @keyframes waPulse{0%{box-shadow:0 8px 24px rgba(0,0,0,.28),0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 8px 24px rgba(0,0,0,.28),0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 8px 24px rgba(0,0,0,.28),0 0 0 0 rgba(37,211,102,0)}}
 @media(max-width:520px){.wa-float{padding:0;width:58px;height:58px;justify-content:center}.wa-float span{display:none}}
