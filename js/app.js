@@ -1,81 +1,115 @@
-/* =====================================================================
-   APP — the shop engine: product grid, search, category + budget filters,
-   sorting, the shopping bag and the WhatsApp bag order.
-   Products, prices, delivery and discounts all come from site-config.js
-   (through window.PRODUCTS and SITE_UI). You normally never edit this file.
-   Loaded AFTER shop-ui.js.
-   ===================================================================== */
 (() => {
   const config = window.STORE_CONFIG;
   const products = window.PRODUCTS || [];
-  const U = window.SITE_UI;
+  const productOverrides = JSON.parse(localStorage.getItem("nr_product_overrides") || "{}");
 
-  /* ---------- helpers ---------- */
-  const esc = U.esc;
-  const formatPrice = U.money;
+  // Apply saved local overrides (photos, names, prices) on load
+  products.forEach((p) => {
+    const ov = productOverrides[p.id];
+    if (ov) {
+      if (typeof ov.image === "string") p.image = ov.image;
+      if (typeof ov.name === "string" && ov.name) p.name = ov.name;
+      if (typeof ov.price === "number" && !Number.isNaN(ov.price)) p.price = ov.price;
+    }
+  });
+
+  const esc = (v) =>
+    String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const safeImg = (u) =>
     /^(https:\/\/|assets\/|images\/|data:image\/(jpeg|png|webp);base64,)/.test(String(u || "")) ? String(u) : "";
-  const byId = (id) => products.find((p) => p.id === id);
+  const loadSavedUser = () => {
+    try {
+      const admin = JSON.parse(sessionStorage.getItem("nr_admin") || "null");
+      if (admin && admin.role === "admin" && admin.adminKey) return admin;
+      const saved = JSON.parse(localStorage.getItem("nr_user") || "null");
+      return saved && saved.role === "customer" ? saved : null;
+    } catch {
+      return null;
+    }
+  };
 
-  /* ---------- state (the bag keeps only product id + quantity, so prices are always read fresh from the config) ---------- */
-  let savedCart = [];
-  try { savedCart = JSON.parse(localStorage.getItem("nr_cart") || "[]"); } catch (e) { savedCart = []; }
   const state = {
     category: "all",
     budget: "",
     search: "",
     sort: "featured",
-    cart: savedCart.filter((i) => i && i.id && i.qty > 0).map((i) => ({ id: i.id, qty: Number(i.qty) }))
+    cart: JSON.parse(localStorage.getItem("nr_cart") || "[]"),
+    user: loadSavedUser()
   };
 
-  /* ---------- elements ---------- */
-  const $ = (id) => document.getElementById(id);
-  const productGrid = $("productGrid"), emptyState = $("emptyState"), emptyText = emptyState.querySelector("p");
-  const catalogSearch = $("catalogSearch"), headerSearchInput = $("headerSearchInput"), sortSelect = $("sortSelect");
+  // Elements
+  const productGrid = document.getElementById("productGrid");
+  const emptyState = document.getElementById("emptyState");
+  const catalogSearch = document.getElementById("catalogSearch");
+  const headerSearchInput = document.getElementById("headerSearchInput");
+  const sortSelect = document.getElementById("sortSelect");
   const filterPills = document.querySelectorAll(".pill");
-  const cartCountEl = $("cartCount"), cartDrawer = $("cartDrawer"), cartBackdrop = $("cartBackdrop");
-  const cartItemsContainer = $("cartItemsContainer"), cartFooter = $("cartFooter"), bagSum = $("bagSum");
-  const customerNameInput = $("customerName"), customerAddressInput = $("customerAddress");
-  const whatsappSelect = $("whatsappSelect"), whatsappOrderBtn = $("whatsappOrderBtn"), toastEl = $("toast");
+  const cartCountEl = document.getElementById("cartCount");
+  const cartDrawer = document.getElementById("cartDrawer");
+  const cartBackdrop = document.getElementById("cartBackdrop");
+  const cartItemsContainer = document.getElementById("cartItemsContainer");
+  const cartSubtotalEl = document.getElementById("cartSubtotal");
+  const cartFooter = document.getElementById("cartFooter");
+  const customerNameInput = document.getElementById("customerName");
+  const customerAddressInput = document.getElementById("customerAddress");
+  const whatsappSelect = document.getElementById("whatsappSelect");
+  const whatsappOrderBtn = document.getElementById("whatsappOrderBtn");
+  const whatsappNote = document.getElementById("whatsappNote");
+  const toastEl = document.getElementById("toast");
 
-  /* ---------- toast ---------- */
+  // Format currency
+  const formatPrice = (amount) =>
+    `${config.currency} ${Number(amount).toLocaleString("en-US")}`;
+
+  // Show toast
   let toastTimer;
   const showToast = (msg) => {
     toastEl.textContent = msg;
     toastEl.hidden = false;
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => { toastEl.hidden = true; }, 2400);
+    toastTimer = setTimeout(() => {
+      toastEl.hidden = true;
+    }, 2400);
   };
 
-  /* ---------- filter + sort ---------- */
+  // Save cart
+  const saveCart = () => {
+    localStorage.setItem("nr_cart", JSON.stringify(state.cart));
+    renderCart();
+    document.dispatchEvent(new CustomEvent("nr:cart", { detail: { count: state.cart.reduce((s, i) => s + i.qty, 0) } }));
+  };
+
+  // Filter + Sort products
   const getFilteredProducts = () => {
     const q = state.search.trim().toLowerCase();
     let list = products.filter((p) => {
-      const matchesCategory = state.category === "all" || p.category === state.category;
+      const matchesCategory =
+        state.category === "all" || p.category === state.category;
       const matchesQuery =
         !q ||
         p.name.toLowerCase().includes(q) ||
         p.brand.toLowerCase().includes(q) ||
         p.description.toLowerCase().includes(q) ||
-        p.category.toLowerCase().includes(q) ||
-        U.catName(p.category).toLowerCase().includes(q);
-      return matchesCategory && matchesQuery && (!state.budget || U.inBudget(p, state.budget));
+        p.category.toLowerCase().includes(q);
+      return matchesCategory && matchesQuery && (!state.budget || SITE_UI.inBudget(p, state.budget));
     });
-    if (state.sort === "price-asc") list = [...list].sort((a, b) => U.unitPrice(a) - U.unitPrice(b));
-    else if (state.sort === "price-desc") list = [...list].sort((a, b) => U.unitPrice(b) - U.unitPrice(a));
-    else if (state.sort === "name-asc") list = [...list].sort((a, b) => a.name.localeCompare(b.name));
+
+    if (state.sort === "price-asc") {
+      list = [...list].sort((a, b) => a.price - b.price);
+    } else if (state.sort === "price-desc") {
+      list = [...list].sort((a, b) => b.price - a.price);
+    } else if (state.sort === "name-asc") {
+      list = [...list].sort((a, b) => a.name.localeCompare(b.name));
+    }
     return list;
   };
 
-  /* ---------- product grid ---------- */
+  // Render products using DocumentFragment for lag-free mobile rendering
   const renderProducts = () => {
     const list = getFilteredProducts();
+
     if (!list.length) {
       productGrid.innerHTML = "";
-      const cat = state.category !== "all" && !products.some((p) => p.category === state.category);
-      emptyText.textContent = cat
-        ? `Products for “${U.catName(state.category)}” are coming soon. Message us on WhatsApp if you need something from this category.`
-        : "No products matched your search. Try another keyword or clear filters.";
       emptyState.hidden = false;
       return;
     }
@@ -88,116 +122,134 @@
       const mediaHtml = safeImg(p.image)
         ? `<img src="${esc(safeImg(p.image))}" alt="${esc(p.name)}" loading="lazy" decoding="async" />`
         : `<div class="product-placeholder-bottle"><span>${esc(p.brand)}</span></div>`;
-      /* The photo, the name and the empty part of the card all open THIS product's own page (its url in site-config.js) */
+
       card.innerHTML = `
-        <a class="product-media" href="${esc(U.url(p))}" aria-label="${esc(p.name)}">
+        <a class="product-media" href="${esc(SITE_UI.url(p))}">
           ${p.badge ? `<span class="product-badge">${esc(p.badge)}</span>` : ""}
           ${mediaHtml}
         </a>
         <div class="product-info">
-          <span class="product-brand">${esc(p.brand)} &middot; ${esc(U.catName(p.category))}</span>
-          <h3 class="product-title"><a href="${esc(U.url(p))}">${esc(p.name)}</a></h3>
+          <span class="product-brand">${esc(p.brand)} &middot; ${esc(SITE_UI.catName(p.category))}</span>
+          <h3 class="product-title"><a href="${esc(SITE_UI.url(p))}">${esc(p.name)}</a></h3>
           <p class="product-desc">${esc(p.description)}</p>
           <div class="product-bottom">
-            <span class="product-price">${U.priceHtml(p)}</span>
-            <button type="button" class="add-btn" data-add-id="${esc(p.id)}">Add to Bag</button>
+            <span class="product-price">${SITE_UI.priceHtml(p)}</span>
           </div>
-        </div>`;
+          <div class="buy-row">
+            ${SITE_UI.qtyHtml()}
+            <button class="add-btn add-icon" data-add-id="${esc(p.id)}" aria-label="Add to bag" title="Add to Bag">${SITE_UI.icon("cart")}</button>
+            <button class="buy-btn" data-buy-id="${esc(p.id)}">Buy Now</button>
+          </div>
+        </div>
+      `;
       fragment.appendChild(card);
     });
+
     productGrid.innerHTML = "";
     productGrid.appendChild(fragment);
   };
 
-  /* ---------- shopping bag ---------- */
-  const saveCart = () => {
-    try { localStorage.setItem("nr_cart", JSON.stringify(state.cart)); } catch (e) { /* private mode: ignore */ }
-    renderCart();
-  };
+  // Add to cart
   const addToCart = (id, qty = 1) => {
-    const product = byId(id);
+    const product = products.find((p) => p.id === id);
     if (!product) return;
+    qty = Math.max(1, Math.min(99, Number(qty) || 1));
     const existing = state.cart.find((item) => item.id === id);
-    if (existing) existing.qty += qty; else state.cart.push({ id, qty });
+    if (existing) {
+      existing.qty += qty;
+    } else {
+      state.cart.push({ id: product.id, name: product.name, price: product.price, qty });
+    }
     saveCart();
-    showToast(`Added "${product.name}" · Buy 2 get exclusive offer, save Rs. 200!`);
+    showToast(`Added ${qty > 1 ? qty + " x " : ""}"${product.name}" to bag`);
   };
+
+  // Update cart item qty
   const updateQty = (id, delta) => {
     const item = state.cart.find((i) => i.id === id);
     if (!item) return;
     item.qty += delta;
-    if (item.qty <= 0) state.cart = state.cart.filter((i) => i.id !== id);
+    if (item.qty <= 0) {
+      state.cart = state.cart.filter((i) => i.id !== id);
+    }
     saveCart();
   };
-  const bagItems = () => state.cart.filter((i) => byId(i.id)).map((i) => ({ p: byId(i.id), q: i.qty }));
 
+  // Render cart
   const renderCart = () => {
-    const items = bagItems();
-    cartCountEl.textContent = items.reduce((s, i) => s + i.q, 0);
-    if (!items.length) {
+    const totalCount = state.cart.reduce((sum, item) => sum + item.qty, 0);
+    const subtotal = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+    cartCountEl.textContent = totalCount;
+    cartSubtotalEl.textContent = formatPrice(subtotal);
+    const fn = document.getElementById("cartFreeNote");
+    if (fn) fn.textContent = SITE_UI.freeNote(totalCount);
+
+    if (!state.cart.length) {
       cartItemsContainer.innerHTML = `<p style="color: var(--muted); text-align:center; margin-top: 2rem;">Your shopping bag is empty.</p>`;
       cartFooter.hidden = true;
       return;
     }
+
     cartFooter.hidden = false;
-    const b = U.bag(items);
-    cartItemsContainer.innerHTML = b.lines.map((l) => `
+    cartItemsContainer.innerHTML = state.cart
+      .map(
+        (item) => `
       <div class="cart-item">
         <div>
-          <div class="cart-item-title"><a href="${esc(U.url(l.p))}" data-close-bag>${esc(l.p.name)}</a></div>
-          <div class="cart-item-meta">${U.priceHtml(l.p)} each${l.pct ? ` · <span class="cart-save">${l.pct}% off</span>` : ""}</div>
+          <div class="cart-item-title">${esc(item.name)}</div>
+          <div class="cart-item-meta">${formatPrice(item.price)} each</div>
         </div>
         <div class="qty-controls">
-          <button type="button" data-qty-id="${esc(l.p.id)}" data-delta="-1" aria-label="Decrease quantity">&minus;</button>
-          <span>${l.qty}</span>
-          <button type="button" data-qty-id="${esc(l.p.id)}" data-delta="1" aria-label="Increase quantity">+</button>
+          <button type="button" data-qty-id="${esc(item.id)}" data-delta="-1" aria-label="Decrease quantity">&minus;</button>
+          <span>${item.qty}</span>
+          <button type="button" data-qty-id="${esc(item.id)}" data-delta="1" aria-label="Increase quantity">+</button>
         </div>
-      </div>`).join("");
-    /* products -> discount (products only) -> delivery (separate) -> total */
-    bagSum.innerHTML =
-      `<div class="sum-row"><span>Products</span><span>${formatPrice(b.sub)}</span></div>` +
-      (b.disc ? `<div class="sum-row sum-disc"><span>Discount</span><span>− ${formatPrice(b.disc)}</span></div>` : "") +
-      `<div class="sum-row"><span>Delivery</span><span>${formatPrice(b.delivery)}</span></div>` +
-      `<div class="sum-row sum-total"><strong>Total</strong><strong>${formatPrice(b.total)}</strong></div>`;
+      </div>
+    `
+      )
+      .join("");
   };
 
-  const setCartOpen = (open) => { cartDrawer.hidden = !open; cartBackdrop.hidden = !open; };
+  // Open / close cart
+  const setCartOpen = (open) => {
+    cartDrawer.hidden = !open;
+    cartBackdrop.hidden = !open;
+  };
 
-  /* ---------- filters ---------- */
+  // Set category filter and sync UI
   const setCategory = (category) => {
     state.category = category;
     if (category === "all" && state.budget) {
       state.budget = "";
       document.querySelectorAll(".budget-chip").forEach((x) => x.setAttribute("aria-pressed", x.dataset.budget === ""));
     }
-    filterPills.forEach((pill) => pill.classList.toggle("active", pill.dataset.category === category));
+    filterPills.forEach((pill) => {
+      pill.classList.toggle("active", pill.dataset.category === category);
+    });
     renderProducts();
   };
-  const setBudget = (b) => { state.budget = b; renderProducts(); };
 
-  /* ---------- events ---------- */
+  // Event listeners
   productGrid.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-add-id]");
-    if (btn) { addToCart(btn.dataset.addId); return; }
-    /* click anywhere else on a card (not a button/link) = open that product's page */
-    const card = e.target.closest(".product-card");
-    if (card && !e.target.closest("a, button")) { const a = card.querySelector(".product-title a"); if (a) a.click(); }
+    if (btn) { const qi = btn.closest(".product-card").querySelector(".qty input"); addToCart(btn.dataset.addId, qi ? Number(qi.value) : 1); }
   });
 
   cartItemsContainer.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-qty-id]");
     if (btn) updateQty(btn.dataset.qtyId, Number(btn.dataset.delta));
-    else if (e.target.closest("[data-close-bag]")) setCartOpen(false);
   });
 
-  filterPills.forEach((pill) => pill.addEventListener("click", () => setCategory(pill.dataset.category)));
+  filterPills.forEach((pill) => {
+    pill.addEventListener("click", () => setCategory(pill.dataset.category));
+  });
 
   document.querySelectorAll("[data-filter]").forEach((el) => {
     el.addEventListener("click", () => {
       setCategory(el.dataset.filter);
-      if (location.hash.startsWith("#p-")) location.hash = "#shop";           // leave a product page first
-      $("shop").scrollIntoView({ behavior: "smooth" });
-      $("mobileNavDrawer").hidden = true;
+      document.getElementById("shop").scrollIntoView({ behavior: "smooth" });
+      document.getElementById("mobileNavDrawer").hidden = true;
     });
   });
 
@@ -209,143 +261,441 @@
     clearTimeout(searchTimer);
     searchTimer = setTimeout(renderProducts, 100);
   };
+
   catalogSearch.addEventListener("input", (e) => handleSearchInput(e.target.value));
   headerSearchInput.addEventListener("input", (e) => handleSearchInput(e.target.value));
-  sortSelect.addEventListener("change", (e) => { state.sort = e.target.value; renderProducts(); });
-  $("resetFiltersBtn").addEventListener("click", () => {
+
+  sortSelect.addEventListener("change", (e) => {
+    state.sort = e.target.value;
+    renderProducts();
+  });
+
+  document.getElementById("resetFiltersBtn").addEventListener("click", () => {
     handleSearchInput("");
-    state.budget = "";
-    document.querySelectorAll(".budget-chip").forEach((x) => x.setAttribute("aria-pressed", x.dataset.budget === ""));
     setCategory("all");
   });
 
-  $("cartOpenBtn").addEventListener("click", () => setCartOpen(true));
-  $("cartCloseBtn").addEventListener("click", () => setCartOpen(false));
+  // Cart drawer toggles
+  document.getElementById("cartOpenBtn").addEventListener("click", () => setCartOpen(true));
+  document.getElementById("cartCloseBtn").addEventListener("click", () => setCartOpen(false));
   cartBackdrop.addEventListener("click", () => setCartOpen(false));
 
-  const headerSearchBar = $("headerSearchBar");
-  $("searchToggleBtn").addEventListener("click", () => {
+  // Header search toggle
+  const headerSearchBar = document.getElementById("headerSearchBar");
+  document.getElementById("searchToggleBtn").addEventListener("click", () => {
     headerSearchBar.hidden = !headerSearchBar.hidden;
     if (!headerSearchBar.hidden) headerSearchInput.focus();
   });
-  $("closeSearchBtn").addEventListener("click", () => { headerSearchBar.hidden = true; });
-
-  const mobileNavDrawer = $("mobileNavDrawer");
-  $("mobileMenuBtn").addEventListener("click", () => { mobileNavDrawer.hidden = false; });
-  $("closeMobileMenuBtn").addEventListener("click", () => { mobileNavDrawer.hidden = true; });
-  mobileNavDrawer.addEventListener("click", (e) => { if (e.target === mobileNavDrawer || e.target.closest("a")) mobileNavDrawer.hidden = true; });
-
-  /* ---------- WhatsApp order from the bag ---------- */
-  whatsappOrderBtn.addEventListener("click", () => {
-    const items = bagItems();
-    if (!items.length) return;
-    const targetNumber = (whatsappSelect && whatsappSelect.value) || config.whatsappNumber;
-    const b = U.bag(items);
-    const lines = b.lines.map((l, idx) =>
-      `${idx + 1}. ${l.p.name} x${l.qty} — ${formatPrice(l.sub)}` + (l.pct ? ` (${l.pct}% off: − ${formatPrice(l.disc)})` : ""));
-    const message = [
-      `Hello ${config.brandName}! I'd like to place an order:`, "",
-      ...lines, "",
-      `Products: ${formatPrice(b.sub)}`,
-      ...(b.disc ? [`Discount: − ${formatPrice(b.disc)}`] : []),
-      `Delivery: ${formatPrice(b.delivery)}`,
-      `Total: ${formatPrice(b.total)}`, "",
-      `Name: ${customerNameInput.value.trim() || "Customer"}`,
-      `Delivery address: ${customerAddressInput.value.trim() || "Not provided"}`
-    ].join("\n");
-    window.open(`https://wa.me/${targetNumber}?text=${encodeURIComponent(message)}`, "_blank", "noopener");
+  document.getElementById("closeSearchBtn").addEventListener("click", () => {
+    headerSearchBar.hidden = true;
   });
 
-  /* ---------- optional database (OFF by default: useDatabase:false in site-config.js) ---------- */
-  const loadProductsFromSupabase = async () => {
-    if (!config.useDatabase || !config.supabaseUrl || !config.supabaseAnonKey) return;
+  // Mobile menu
+  const mobileNavDrawer = document.getElementById("mobileNavDrawer");
+  document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+    mobileNavDrawer.hidden = false;
+  });
+  document.getElementById("closeMobileMenuBtn").addEventListener("click", () => {
+    mobileNavDrawer.hidden = true;
+  });
+  mobileNavDrawer.addEventListener("click", (e) => {
+    if (e.target === mobileNavDrawer) mobileNavDrawer.hidden = true;
+  });
+
+  // WhatsApp Order Checkout
+  whatsappOrderBtn.addEventListener("click", () => {
+    if (!state.cart.length) return;
+    const targetNumber = (whatsappSelect && whatsappSelect.value) || config.whatsappNumber;
+    if (!targetNumber) {
+      showToast("Please add your WhatsApp number in products.js first.");
+      return;
+    }
+
+    const lines = state.cart.map(
+      (item, idx) =>
+        `${idx + 1}. ${item.name} x${item.qty} — ${formatPrice(item.price * item.qty)}`
+    );
+    const total = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+    const name = customerNameInput.value.trim() || "Customer";
+    const address = customerAddressInput.value.trim() || "Not provided";
+
+    const message = [
+      `Hello ${config.brandName}! I'd like to place an order:`,
+      "",
+      ...lines,
+      "",
+      `Total: ${formatPrice(total)}`,
+      `Delivery charge: ${SITE_UI.freeNote(state.cart.reduce((s, i) => s + i.qty, 0), true)}`,
+      `Name: ${name}`,
+      `Delivery: ${address}`
+    ].join("\n");
+
+    const url = `https://wa.me/${targetNumber}?text=${encodeURIComponent(message)}`;
+    window.open(url, "_blank", "noopener");
+  });
+
+  // Account & Role-Based Admin Modal
+  const accountModal = document.getElementById("accountModal");
+  const accountTabs = document.querySelectorAll(".account-tab");
+  const loginForm = document.getElementById("loginForm");
+  const registerForm = document.getElementById("registerForm");
+  const adminKeyForm = document.getElementById("adminKeyForm");
+  const adminFeedback = document.getElementById("adminFeedback");
+  const accountProfile = document.getElementById("accountProfile");
+  const profileRoleBadge = document.getElementById("profileRoleBadge");
+  const profileSavedNote = document.getElementById("profileSavedNote");
+  const adminOpenManagerBtn = document.getElementById("adminOpenManagerBtn");
+
+  const isAdmin = () => state.user && state.user.role === "admin";
+
+  const setAccountTab = (tabName) => {
+    accountTabs.forEach((t) => t.classList.toggle("active", t.dataset.tab === tabName));
+    loginForm.hidden = tabName !== "login";
+    registerForm.hidden = tabName !== "register";
+    adminKeyForm.hidden = tabName !== "admin";
+    adminFeedback.textContent = "";
+  };
+
+  const syncAccountUI = () => {
+    if (state.user) {
+      document.querySelector(".account-tabs").hidden = true;
+      loginForm.hidden = true;
+      registerForm.hidden = true;
+      adminKeyForm.hidden = true;
+      accountProfile.hidden = false;
+      document.getElementById("profileName").textContent = state.user.name;
+      document.getElementById("profileEmail").textContent = state.user.role === "admin" ? state.user.email : "Saved on this device only";
+
+      if (isAdmin()) {
+        profileRoleBadge.textContent = `Admin · ${state.user.adminRole}`;
+        profileSavedNote.textContent = "You have admin access to update product photos, names, and prices.";
+        adminOpenManagerBtn.hidden = false;
+      } else {
+        profileRoleBadge.textContent = "Customer";
+        profileSavedNote.textContent = "Your name is saved for faster WhatsApp checkout.";
+        adminOpenManagerBtn.hidden = true;
+        if (!customerNameInput.value) customerNameInput.value = state.user.name;
+      }
+    } else {
+      document.querySelector(".account-tabs").hidden = false;
+      accountProfile.hidden = true;
+      setAccountTab("login");
+    }
+  };
+
+  document.getElementById("accountBtn").addEventListener("click", () => {
+    syncAccountUI();
+    accountModal.hidden = false;
+  });
+  document.getElementById("closeAccountModal").addEventListener("click", () => {
+    accountModal.hidden = true;
+  });
+  accountModal.addEventListener("click", (e) => {
+    if (e.target === accountModal) accountModal.hidden = true;
+  });
+
+  accountTabs.forEach((tab) => {
+    tab.addEventListener("click", () => setAccountTab(tab.dataset.tab));
+  });
+
+  loginForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const email = document.getElementById("loginEmail").value.trim();
+    state.user = { role: "customer", name: email.split("@")[0], email };
+    localStorage.setItem("nr_user", JSON.stringify(state.user));
+    syncAccountUI();
+    showToast("Name saved");
+  });
+
+  registerForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.getElementById("regName").value.trim();
+    const email = document.getElementById("regEmail").value.trim();
+    state.user = { role: "customer", name, email };
+    localStorage.setItem("nr_user", JSON.stringify(state.user));
+    syncAccountUI();
+    showToast("Customer account created");
+  });
+
+  const checkAdminKey = async (rawKey) => {
+    if (!hasSupabase() || rawKey.length < 10) return null;
     try {
-      const headers = { apikey: config.supabaseAnonKey };
-      if (!config.supabaseAnonKey.startsWith("sb_publishable_")) headers.Authorization = `Bearer ${config.supabaseAnonKey}`;
-      const res = await fetch(`${config.supabaseUrl.replace(/\/$/, "")}/rest/v1/products?select=*&order=id.asc`, { headers });
+      const res = await fetch(
+        `${config.supabaseUrl.replace(/\/$/, "")}/rest/v1/rpc/admin_check_key`,
+        { method: "POST", headers: getSupabaseHeaders(true), body: JSON.stringify({ p_key: rawKey }) }
+      );
+      if (!res.ok) return null;
+      const rows = await res.json();
+      return Array.isArray(rows) && rows.length ? rows[0] : null;
+    } catch {
+      return null;
+    }
+  };
+
+  adminKeyForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const rawKey = document.getElementById("adminKeyInput").value.trim();
+    adminFeedback.textContent = "Checking key...";
+    const info = await checkAdminKey(rawKey);
+    if (!info) {
+      adminFeedback.textContent = "Invalid Admin Key. Access denied.";
+      return;
+    }
+    state.user = {
+      role: "admin",
+      adminRole: info.staff_role,
+      adminKey: rawKey,
+      name: info.staff_role,
+      email: "Admin Session Active"
+    };
+    sessionStorage.setItem("nr_admin", JSON.stringify(state.user));
+    adminFeedback.textContent = "";
+    document.getElementById("adminKeyInput").value = "";
+    syncAccountUI();
+    showToast(`Unlocked Admin (${info.staff_role})`);
+  });
+
+  document.getElementById("logoutBtn").addEventListener("click", () => {
+    state.user = null;
+    localStorage.removeItem("nr_user");
+    sessionStorage.removeItem("nr_admin");
+    syncAccountUI();
+    showToast("Signed out");
+  });
+
+  // Store Manager (Admin-Only)
+  const photoManagerModal = document.getElementById("photoManagerModal");
+  const managerList = document.getElementById("managerList");
+  const managerSearch = document.getElementById("managerSearch");
+  const managerRoleEyebrow = document.getElementById("managerRoleEyebrow");
+
+  const openStoreManager = () => {
+    if (!isAdmin()) {
+      syncAccountUI();
+      if (!state.user) setAccountTab("admin");
+      accountModal.hidden = false;
+      showToast("Enter an Admin Key to unlock Store Manager");
+      return;
+    }
+    managerRoleEyebrow.textContent = `Admin Access · ${state.user.adminRole}`;
+    renderManagerList();
+    photoManagerModal.hidden = false;
+  };
+
+  const hasSupabase = () =>
+    Boolean(config.supabaseUrl && config.supabaseAnonKey);
+
+  const getSupabaseHeaders = (includeJson = false) => {
+    const headers = { apikey: config.supabaseAnonKey };
+    if (!config.supabaseAnonKey.startsWith("sb_publishable_")) {
+      headers.Authorization = `Bearer ${config.supabaseAnonKey}`;
+    }
+    if (includeJson) headers["Content-Type"] = "application/json";
+    return headers;
+  };
+
+  const loadProductsFromSupabase = async () => {
+    if (!hasSupabase() || !config.useDatabase) return;
+    try {
+      const res = await fetch(
+        `${config.supabaseUrl.replace(/\/$/, "")}/rest/v1/products?select=*&order=id.asc`,
+        { headers: getSupabaseHeaders(false) }
+      );
       if (!res.ok) return;
       const rows = await res.json();
       if (Array.isArray(rows) && rows.length) {
-        /* database columns are snake_case (sale_price); the site uses salePrice */
-        products.splice(0, products.length, ...rows.filter((r) => r.active !== false).map((r) => {
-          const base = byId(r.id) || {};
-          return { ...base, ...r, salePrice: r.sale_price ?? r.salePrice ?? null, url: r.url || base.url || "#p-" + r.id };
-        }));
-        renderProducts(); renderCart();
+        products.splice(0, products.length, ...rows);
+        renderProducts();
       }
-    } catch (e) { /* fall back silently to site-config.js */ }
+    } catch {
+      // Fallback silently to local window.PRODUCTS
+    }
   };
 
-  window.NR = { addToCart, setCartOpen, handleSearchInput, setCategory, setBudget };
+  const syncProductToSupabase = async (prod) => {
+    if (!hasSupabase() || !isAdmin() || !state.user.adminKey) return false;
+    try {
+      const res = await fetch(
+        `${config.supabaseUrl.replace(/\/$/, "")}/rest/v1/rpc/admin_update_product`,
+        {
+          method: "POST",
+          headers: getSupabaseHeaders(true),
+          body: JSON.stringify({
+            p_key: state.user.adminKey,
+            p_id: prod.id,
+            p_name: prod.name,
+            p_price: Number(prod.price),
+            p_image: prod.image || ""
+          })
+        }
+      );
+      if (res.ok) return true;
+      let msg = "";
+      try { msg = (await res.json()).message || ""; } catch {}
+      showToast(msg ? `Not saved: ${msg}` : "Not saved to live database");
+      return false;
+    } catch {
+      return false;
+    }
+  };
 
-  /* ---------- start ---------- */
+  const saveProductOverride = async (id, changes) => {
+    const prod = products.find((p) => p.id === id);
+    if (!prod) return;
+    Object.assign(prod, changes);
+    productOverrides[id] = { ...(productOverrides[id] || {}), ...changes };
+    localStorage.setItem("nr_product_overrides", JSON.stringify(productOverrides));
+    renderProducts();
+
+    if (hasSupabase()) {
+      const synced = await syncProductToSupabase(prod);
+      if (synced) showToast("Saved to live database");
+    }
+  };
+
+  const resizeImageFile = (file, maxDim = 600) =>
+    new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL("image/jpeg", 0.82));
+        };
+        img.onerror = reject;
+        img.src = ev.target.result;
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+
+  const renderManagerList = () => {
+    const q = managerSearch.value.trim().toLowerCase();
+    const filtered = products.filter(
+      (p) => !q || p.name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q)
+    );
+
+    managerList.innerHTML = filtered
+      .map(
+        (p) => `
+      <div class="manager-row" data-id="${esc(p.id)}">
+        <div class="manager-thumb">
+          ${safeImg(p.image) ? `<img src="${esc(safeImg(p.image))}" alt="${esc(p.name)}" />` : `<span>No photo</span>`}
+        </div>
+        <div class="manager-meta">
+          <div class="manager-edit-row">
+            <input type="text" class="manager-name-input" data-name-id="${esc(p.id)}" value="${esc(p.name)}" aria-label="Product name" />
+            <input type="number" class="manager-price-input" data-price-id="${esc(p.id)}" value="${Number(p.price) || 0}" min="0" step="50" aria-label="Price LKR" />
+          </div>
+          <input type="url" class="manager-url-input" data-url-id="${esc(p.id)}" placeholder="Paste image URL (https://... or images/photo.jpg)" value="${esc((p.image || "").startsWith("data:") ? "" : p.image || "")}" />
+        </div>
+        <div class="manager-actions">
+          <label class="upload-label">
+            Upload
+            <input type="file" accept="image/*" data-file-id="${esc(p.id)}" />
+          </label>
+          <button type="button" class="clear-photo-btn" data-clear-id="${esc(p.id)}">Clear</button>
+        </div>
+      </div>
+    `
+      )
+      .join("");
+  };
+
+  document.getElementById("openPhotoManagerBtn").addEventListener("click", openStoreManager);
+  adminOpenManagerBtn.addEventListener("click", () => {
+    accountModal.hidden = true;
+    openStoreManager();
+  });
+
+  document.getElementById("closePhotoManagerBtn").addEventListener("click", () => {
+    photoManagerModal.hidden = true;
+  });
+
+  photoManagerModal.addEventListener("click", (e) => {
+    if (e.target === photoManagerModal) photoManagerModal.hidden = true;
+  });
+
+  managerSearch.addEventListener("input", renderManagerList);
+
+  managerList.addEventListener("change", async (e) => {
+    const fileInput = e.target.closest("input[type='file']");
+    if (fileInput && fileInput.files[0]) {
+      const id = fileInput.dataset.fileId;
+      try {
+        const dataUrl = await resizeImageFile(fileInput.files[0]);
+        saveProductOverride(id, { image: dataUrl });
+        renderManagerList();
+        showToast("Photo updated");
+      } catch {
+        showToast("Could not read image file");
+      }
+      return;
+    }
+
+    const urlInput = e.target.closest(".manager-url-input");
+    if (urlInput) {
+      saveProductOverride(urlInput.dataset.urlId, { image: urlInput.value.trim() });
+      renderManagerList();
+      showToast("Photo URL updated");
+      return;
+    }
+
+    const nameInput = e.target.closest(".manager-name-input");
+    if (nameInput && nameInput.value.trim()) {
+      saveProductOverride(nameInput.dataset.nameId, { name: nameInput.value.trim() });
+      showToast("Product name updated");
+      return;
+    }
+
+    const priceInput = e.target.closest(".manager-price-input");
+    if (priceInput) {
+      const nextPrice = Number(priceInput.value);
+      if (!Number.isNaN(nextPrice) && nextPrice >= 0) {
+        saveProductOverride(priceInput.dataset.priceId, { price: nextPrice });
+        showToast("Price updated");
+      }
+    }
+  });
+
+  managerList.addEventListener("click", (e) => {
+    const clearBtn = e.target.closest("[data-clear-id]");
+    if (clearBtn) {
+      saveProductOverride(clearBtn.dataset.clearId, { image: "" });
+      renderManagerList();
+      showToast("Photo cleared");
+    }
+  });
+
+  document.getElementById("downloadProductsJsBtn").addEventListener("click", () => {
+    const fileContent = [
+      "window.STORE_CONFIG = " + JSON.stringify(config, null, 2) + ";",
+      "",
+      "window.PRODUCTS = " + JSON.stringify(products, null, 2) + ";",
+      ""
+    ].join("\n");
+
+    const blob = new Blob([fileContent], { type: "application/javascript" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "products.js";
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast("Downloaded updated products.js");
+  });
+
+  const setBudget = (b) => { state.budget = b; renderProducts(); };
+  window.NR = { addToCart, setCartOpen, handleSearchInput, setCategory, setBudget, supabaseHeaders: getSupabaseHeaders };
+
+  // Initial render
   renderProducts();
   renderCart();
+  syncAccountUI();
   loadProductsFromSupabase();
-})();
-
-/* ---------- Product Detail Page Modal (#p-<id>) ---------- */
-(() => {
-  const U = window.SITE_UI;
-  if (!U) return;
-  const overlay = document.createElement("div");
-  overlay.className = "product-detail-overlay";
-  overlay.hidden = true;
-  overlay.innerHTML = `<div class="product-detail-card" role="dialog" aria-modal="true"><button type="button" class="product-detail-close" aria-label="Close">&times;</button><div class="product-detail-media"></div><div class="product-detail-body"></div></div>`;
-  document.body.appendChild(overlay);
-
-  const close = () => {
-    overlay.hidden = true;
-    if (location.hash.startsWith("#p-")) history.replaceState(null, "", "#shop");
-  };
-  overlay.querySelector(".product-detail-close").addEventListener("click", close);
-  overlay.addEventListener("click", (e) => { if (e.target === overlay) close(); });
-
-  const openFromHash = () => {
-    if (!location.hash.startsWith("#p-")) return;
-    const id = location.hash.slice(3);
-    const p = (window.PRODUCTS || []).find((x) => x.id === id);
-    if (!p) return;
-    const media = overlay.querySelector(".product-detail-media");
-    const body = overlay.querySelector(".product-detail-body");
-    media.innerHTML = p.image
-      ? `<img src="${U.esc(p.image)}" alt="${U.esc(p.name)}" />`
-      : `<div class="product-placeholder-bottle"><span>${U.esc(p.brand)}</span></div>`;
-    body.innerHTML = `
-      <span class="product-brand">${U.esc(p.brand)} &middot; ${U.esc(U.catName(p.category))}</span>
-      <h2 style="margin:0.35rem 0 0.5rem;">${U.esc(p.name)}</h2>
-      <p style="color:var(--muted); margin:0 0 0.75rem;">${U.esc(p.description)}</p>
-      <div class="product-price" style="font-size:1.25rem; font-weight:700;">${U.priceHtml(p)}</div>
-      ${U.discountEligible(p) ? `<div class="product-detail-offer">Buy 2 get exclusive offer — save Rs. 200 (Buy 3 save Rs. 300)</div>` : ""}
-      <div style="display:flex; gap:0.75rem; align-items:center; margin-top:1rem;">
-        <button type="button" class="add-btn" id="pdAddBtn">Add to Bag</button>
-      </div>`;
-    body.querySelector("#pdAddBtn").addEventListener("click", () => {
-      const btn = document.querySelector(`[data-add-id="${p.id}"]`);
-      if (btn) btn.click();
-    });
-    overlay.hidden = false;
-  };
-  window.addEventListener("hashchange", openFromHash);
-  if (location.hash.startsWith("#p-")) openFromHash();
-})();
-
-/* ---------- Sync site_settings from Supabase when useDatabase is true ---------- */
-(() => {
-  const S = window.SITE;
-  if (!S || !S.database || !S.database.useDatabase || !S.database.supabaseUrl || !S.database.supabaseAnonKey) return;
-  fetch(`${S.database.supabaseUrl}/rest/v1/site_settings?id=eq.main&select=data`, {
-    headers: { apikey: S.database.supabaseAnonKey, Authorization: `Bearer ${S.database.supabaseAnonKey}` }
-  })
-    .then((r) => (r.ok ? r.json() : []))
-    .then((rows) => {
-      const d = rows && rows[0] && rows[0].data;
-      if (!d || typeof d !== "object") return;
-      if (Array.isArray(d.orderNumbers) && d.orderNumbers.length) S.whatsapp.orderNumbers = d.orderNumbers;
-      if (d.whatsappGroupUrl) S.whatsapp.groupUrl = d.whatsappGroupUrl;
-      if (Array.isArray(d.heroBanners) && d.heroBanners.length) S.heroBanners = d.heroBanners;
-      if (d.brandName) S.brand.name = d.brandName;
-      if (d.brandStatement) S.brand.statement = d.brandStatement;
-    })
-    .catch(() => { /* safe fallback to site-config.js */ });
 })();
