@@ -102,5 +102,5 @@
     new MutationObserver(() => requestAnimationFrame(sync)).observe(el, { childList: true });
     requestAnimationFrame(sync);
   };
-  ["categoryGrid", "concernTiles", "productGrid"].forEach((id) => initRail($(id)));
+  ["categoryGrid", "concernTiles", "brandTiles", "affordableTiles", "productGrid"].forEach((id) => initRail($(id)));
 })();

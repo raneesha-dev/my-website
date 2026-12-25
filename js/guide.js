@@ -72,6 +72,7 @@ function typed(){const x=$('o').value.trim();if(!x)return;c=match(x);if(/pregnan
     };
   }
 function renderAbout() {
+  if (!id('ab-l') || !id('chemQA')) return;
   chips(id('ab-l'), NAMES, LG.indexOf(lg), (i) => (lg = LG[i]));
   const qa = id('chemQA'); qa.textContent = '';
   AB[lg].forEach(([q, a]) => { const d = document.createElement('details'); d.open = true; el('summary', q, d); md(el('p', '', d), a); qa.appendChild(d); });

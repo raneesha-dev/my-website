@@ -1586,7 +1586,9 @@ body.no-scroll .wa-float{display:none}
 
 /* ===== v6: Minimal horizontal scroll rails (Categories, Concerns, 2-row Products) ===== */
 #categoryGrid.category-grid,
-#concernTiles.tile-row {
+#concernTiles.tile-row,
+#brandTiles.tile-row,
+#affordableTiles.tile-row {
   display: grid;
   grid-auto-flow: column;
   grid-template-columns: none;
@@ -1600,8 +1602,26 @@ body.no-scroll .wa-float{display:none}
 }
 #categoryGrid.category-grid::-webkit-scrollbar,
 #concernTiles.tile-row::-webkit-scrollbar,
+#brandTiles.tile-row::-webkit-scrollbar,
+#affordableTiles.tile-row::-webkit-scrollbar,
 #productGrid.product-grid::-webkit-scrollbar {
   display: none;
+}
+
+#brandTiles .tile,
+#affordableTiles .tile {
+  scroll-snap-align: start;
+  aspect-ratio: 4 / 3;
+  min-height: 0;
+  padding: 1rem;
+  border-radius: 4px;
+  border: 1px solid rgba(22, 43, 28, 0.08);
+  background: #f8f8f6;
+  box-shadow: none;
+}
+#brandTiles .tile:hover,
+#affordableTiles .tile:hover {
+  background: #f0f1ee;
 }
 
 /* Minimal Category cards */
@@ -1762,13 +1782,17 @@ body.no-scroll .wa-float{display:none}
 @media (max-width: 900px) {
   #categoryGrid.category-grid,
   #concernTiles.tile-row,
+  #brandTiles.tile-row,
+  #affordableTiles.tile-row,
   #productGrid.product-grid {
     grid-auto-columns: calc(50% - 0.5rem);
   }
 }
 @media (max-width: 560px) {
   #categoryGrid.category-grid,
-  #concernTiles.tile-row {
+  #concernTiles.tile-row,
+  #brandTiles.tile-row,
+  #affordableTiles.tile-row {
     grid-auto-columns: 44%;
     gap: 0.75rem;
   }
