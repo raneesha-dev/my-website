@@ -68,4 +68,39 @@
   if (idn) idn.innerHTML = `<svg class="identity-mark" viewBox="0 0 120 60" aria-hidden="true"><path d="M10 40c0-18 12-28 32-28 0 20-12 30-30 30"/><path d="M10 40l16-16"/><circle cx="72" cy="22" r="5"/><circle cx="92" cy="34" r="5"/><circle cx="76" cy="46" r="5"/><circle cx="108" cy="22" r="4"/><path d="M76 25l12 6M90 38l-10 6M96 31l8-6"/></svg><p class="identity-kicker">${esc(S.brand.name)}</p><h2 class="identity-line">${esc(S.brand.statement).replace(". ", ".<br>")}</h2><p class="identity-sub">${esc(S.brand.subline)}</p>`;
   const cg = $("curatedGrid");
   if (cg) cg.innerHTML = S.curated.map((c) => `<article class="curated-card"><span class="curated-ico">${c.image ? `<img src="${esc(c.image)}" alt="">` : icon(c.icon)}</span><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p></article>`).join("");
+
+  // Horizontal rail controls (< [===] >) for Category, Concern, and 2-row Product rails
+  const initRail = (el) => {
+    if (!el || el.dataset.railReady) return;
+    el.dataset.railReady = "1";
+    const nav = document.createElement("div");
+    nav.className = "rail-nav";
+    nav.innerHTML = `<button type="button" class="rail-btn" data-dir="-1" aria-label="Previous">&#8249;</button><div class="rail-track"><div class="rail-thumb"></div></div><button type="button" class="rail-btn" data-dir="1" aria-label="Next">&#8250;</button>`;
+    el.insertAdjacentElement("afterend", nav);
+    const thumb = nav.querySelector(".rail-thumb");
+    const sync = () => {
+      const max = Math.max(0, el.scrollWidth - el.clientWidth);
+      nav.hidden = max < 8;
+      if (max >= 8) {
+        const ratio = Math.min(1, Math.max(0.18, el.clientWidth / el.scrollWidth));
+        const pct = el.scrollLeft / max;
+        thumb.style.width = `${Math.round(ratio * 100)}%`;
+        thumb.style.left = `${Math.round(pct * (100 - ratio * 100))}%`;
+      }
+      if (el.id === "productGrid") {
+        el.classList.toggle("is-single-row", el.children.length <= 4);
+      }
+    };
+    nav.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-dir]");
+      if (!b) return;
+      const step = Math.max(220, el.clientWidth * 0.8);
+      el.scrollBy({ left: Number(b.dataset.dir) * step, behavior: "smooth" });
+    });
+    el.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("resize", sync);
+    new MutationObserver(() => requestAnimationFrame(sync)).observe(el, { childList: true });
+    requestAnimationFrame(sync);
+  };
+  ["categoryGrid", "concernTiles", "productGrid"].forEach((id) => initRail($(id)));
 })();

@@ -1601,6 +1601,200 @@ body.no-scroll .wa-float{display:none}
 .g-err{color:#b3261e;font-size:.88rem;margin:.3rem 0}
 
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+
+/* ===== v6: Minimal horizontal scroll rails (Categories, Concerns, 2-row Products) ===== */
+#categoryGrid.category-grid,
+#concernTiles.tile-row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-columns: none;
+  grid-auto-columns: calc(25% - 0.75rem);
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding: 0.25rem 0 0.5rem;
+}
+#categoryGrid.category-grid::-webkit-scrollbar,
+#concernTiles.tile-row::-webkit-scrollbar,
+#productGrid.product-grid::-webkit-scrollbar {
+  display: none;
+}
+
+/* Minimal Category cards */
+#categoryGrid .category-card {
+  scroll-snap-align: start;
+  min-height: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: center;
+}
+#categoryGrid .category-card:hover {
+  transform: translateY(-2px);
+}
+#categoryGrid .category-card .cat-media {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #f0f1ee;
+}
+#categoryGrid .category-card .cat-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.18);
+  pointer-events: none;
+}
+#categoryGrid .cat-name {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--ink);
+  margin-top: 0.1rem;
+}
+#categoryGrid .cat-count {
+  font-size: 0.76rem;
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+/* Minimal Concern cards */
+#concernTiles .tile {
+  scroll-snap-align: start;
+  aspect-ratio: 4 / 3;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: #f0f1ee;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  overflow: visible;
+  margin-bottom: 2.1rem;
+}
+#concernTiles .tile img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 4px;
+}
+#concernTiles .tile span {
+  position: relative;
+  transform: translateY(calc(100% + 0.55rem));
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--ink);
+  left: auto;
+  right: auto;
+  bottom: auto;
+}
+
+/* 2-row horizontal scrolling Product grid */
+#productGrid.product-grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-columns: none;
+  grid-template-rows: repeat(2, auto);
+  grid-auto-columns: calc(25% - 0.75rem);
+  gap: 1.1rem 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding: 0.25rem 0 0.75rem;
+}
+#productGrid.product-grid.is-single-row {
+  grid-template-rows: auto;
+}
+#productGrid .product-card {
+  scroll-snap-align: start;
+  border-radius: 4px;
+  border: 1px solid rgba(22, 43, 28, 0.08);
+  box-shadow: none;
+}
+#productGrid .product-media {
+  background: #f5f5f3;
+}
+
+/* Minimal <  [===---]  > rail navigation */
+.rail-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  margin-top: 0.9rem;
+}
+.rail-btn {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  opacity: 0.75;
+  transition: opacity 0.15s, background 0.15s;
+}
+.rail-btn:hover {
+  opacity: 1;
+  background: rgba(22, 43, 28, 0.07);
+}
+.rail-track {
+  width: 72px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(22, 43, 28, 0.14);
+  overflow: hidden;
+  position: relative;
+}
+.rail-thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 34%;
+  border-radius: 999px;
+  background: var(--ink);
+  transition: left 0.18s ease;
+}
+
+@media (max-width: 900px) {
+  #categoryGrid.category-grid,
+  #concernTiles.tile-row,
+  #productGrid.product-grid {
+    grid-auto-columns: calc(50% - 0.5rem);
+  }
+}
+@media (max-width: 560px) {
+  #categoryGrid.category-grid,
+  #concernTiles.tile-row {
+    grid-auto-columns: 44%;
+    gap: 0.75rem;
+  }
+  #productGrid.product-grid {
+    grid-auto-columns: 74%;
+    gap: 0.85rem;
+  }
+}
 </style>
 
 </head>
@@ -2555,6 +2749,41 @@ window.ICONS = {
   if (idn) idn.innerHTML = `<svg class="identity-mark" viewBox="0 0 120 60" aria-hidden="true"><path d="M10 40c0-18 12-28 32-28 0 20-12 30-30 30"/><path d="M10 40l16-16"/><circle cx="72" cy="22" r="5"/><circle cx="92" cy="34" r="5"/><circle cx="76" cy="46" r="5"/><circle cx="108" cy="22" r="4"/><path d="M76 25l12 6M90 38l-10 6M96 31l8-6"/></svg><p class="identity-kicker">${esc(S.brand.name)}</p><h2 class="identity-line">${esc(S.brand.statement).replace(". ", ".<br>")}</h2><p class="identity-sub">${esc(S.brand.subline)}</p>`;
   const cg = $("curatedGrid");
   if (cg) cg.innerHTML = S.curated.map((c) => `<article class="curated-card"><span class="curated-ico">${c.image ? `<img src="${esc(c.image)}" alt="">` : icon(c.icon)}</span><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p></article>`).join("");
+
+  // Horizontal rail controls (< [===] >) for Category, Concern, and 2-row Product rails
+  const initRail = (el) => {
+    if (!el || el.dataset.railReady) return;
+    el.dataset.railReady = "1";
+    const nav = document.createElement("div");
+    nav.className = "rail-nav";
+    nav.innerHTML = `<button type="button" class="rail-btn" data-dir="-1" aria-label="Previous">&#8249;</button><div class="rail-track"><div class="rail-thumb"></div></div><button type="button" class="rail-btn" data-dir="1" aria-label="Next">&#8250;</button>`;
+    el.insertAdjacentElement("afterend", nav);
+    const thumb = nav.querySelector(".rail-thumb");
+    const sync = () => {
+      const max = Math.max(0, el.scrollWidth - el.clientWidth);
+      nav.hidden = max < 8;
+      if (max >= 8) {
+        const ratio = Math.min(1, Math.max(0.18, el.clientWidth / el.scrollWidth));
+        const pct = el.scrollLeft / max;
+        thumb.style.width = `${Math.round(ratio * 100)}%`;
+        thumb.style.left = `${Math.round(pct * (100 - ratio * 100))}%`;
+      }
+      if (el.id === "productGrid") {
+        el.classList.toggle("is-single-row", el.children.length <= 4);
+      }
+    };
+    nav.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-dir]");
+      if (!b) return;
+      const step = Math.max(220, el.clientWidth * 0.8);
+      el.scrollBy({ left: Number(b.dataset.dir) * step, behavior: "smooth" });
+    });
+    el.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("resize", sync);
+    new MutationObserver(() => requestAnimationFrame(sync)).observe(el, { childList: true });
+    requestAnimationFrame(sync);
+  };
+  ["categoryGrid", "concernTiles", "productGrid"].forEach((id) => initRail($(id)));
 })();
 </script>
   <script>(() => {

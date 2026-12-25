@@ -1583,3 +1583,197 @@ body.no-scroll .wa-float{display:none}
 .g-err{color:#b3261e;font-size:.88rem;margin:.3rem 0}
 
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+
+/* ===== v6: Minimal horizontal scroll rails (Categories, Concerns, 2-row Products) ===== */
+#categoryGrid.category-grid,
+#concernTiles.tile-row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-columns: none;
+  grid-auto-columns: calc(25% - 0.75rem);
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding: 0.25rem 0 0.5rem;
+}
+#categoryGrid.category-grid::-webkit-scrollbar,
+#concernTiles.tile-row::-webkit-scrollbar,
+#productGrid.product-grid::-webkit-scrollbar {
+  display: none;
+}
+
+/* Minimal Category cards */
+#categoryGrid .category-card {
+  scroll-snap-align: start;
+  min-height: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: center;
+}
+#categoryGrid .category-card:hover {
+  transform: translateY(-2px);
+}
+#categoryGrid .category-card .cat-media {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #f0f1ee;
+}
+#categoryGrid .category-card .cat-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.18);
+  pointer-events: none;
+}
+#categoryGrid .cat-name {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--ink);
+  margin-top: 0.1rem;
+}
+#categoryGrid .cat-count {
+  font-size: 0.76rem;
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+/* Minimal Concern cards */
+#concernTiles .tile {
+  scroll-snap-align: start;
+  aspect-ratio: 4 / 3;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: #f0f1ee;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  overflow: visible;
+  margin-bottom: 2.1rem;
+}
+#concernTiles .tile img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 4px;
+}
+#concernTiles .tile span {
+  position: relative;
+  transform: translateY(calc(100% + 0.55rem));
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--ink);
+  left: auto;
+  right: auto;
+  bottom: auto;
+}
+
+/* 2-row horizontal scrolling Product grid */
+#productGrid.product-grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-columns: none;
+  grid-template-rows: repeat(2, auto);
+  grid-auto-columns: calc(25% - 0.75rem);
+  gap: 1.1rem 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding: 0.25rem 0 0.75rem;
+}
+#productGrid.product-grid.is-single-row {
+  grid-template-rows: auto;
+}
+#productGrid .product-card {
+  scroll-snap-align: start;
+  border-radius: 4px;
+  border: 1px solid rgba(22, 43, 28, 0.08);
+  box-shadow: none;
+}
+#productGrid .product-media {
+  background: #f5f5f3;
+}
+
+/* Minimal <  [===---]  > rail navigation */
+.rail-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  margin-top: 0.9rem;
+}
+.rail-btn {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  opacity: 0.75;
+  transition: opacity 0.15s, background 0.15s;
+}
+.rail-btn:hover {
+  opacity: 1;
+  background: rgba(22, 43, 28, 0.07);
+}
+.rail-track {
+  width: 72px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(22, 43, 28, 0.14);
+  overflow: hidden;
+  position: relative;
+}
+.rail-thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 34%;
+  border-radius: 999px;
+  background: var(--ink);
+  transition: left 0.18s ease;
+}
+
+@media (max-width: 900px) {
+  #categoryGrid.category-grid,
+  #concernTiles.tile-row,
+  #productGrid.product-grid {
+    grid-auto-columns: calc(50% - 0.5rem);
+  }
+}
+@media (max-width: 560px) {
+  #categoryGrid.category-grid,
+  #concernTiles.tile-row {
+    grid-auto-columns: 44%;
+    gap: 0.75rem;
+  }
+  #productGrid.product-grid {
+    grid-auto-columns: 74%;
+    gap: 0.85rem;
+  }
+}
