@@ -48,14 +48,17 @@
   const fb = id("freeBar");
   if (fb) { const t = `<span>${window.SITE_UI.icon("truck")}${window.SITE_UI.esc(S.freeDelivery.barText)}</span>`; fb.innerHTML = `<div class="free-track">${t.repeat(8)}</div>`; }
 
-  // Subtle December Christmas neon badge + falling snow (auto-active Dec 1 - Dec 31)
+  // Subtle December hanging Christmas neon string lights + falling snow (auto-active Dec 1 - Dec 31)
   if (new Date().getMonth() === 11) {
-    const heroCont = box && box.parentElement;
-    if (heroCont && !heroCont.querySelector(".xmas-neon-wrap")) {
-      const nw = document.createElement("div");
-      nw.className = "xmas-neon-wrap";
-      nw.innerHTML = `<span class="xmas-neon-badge"><i class="xmas-neon-dot red" aria-hidden="true"></i>Merry Christmas<i class="xmas-neon-dot green" aria-hidden="true"></i></span>`;
-      heroCont.insertBefore(nw, box);
+    const hdr = id("siteHeader");
+    if (hdr && !hdr.querySelector(".xmas-lights")) {
+      const colors = ["gold", "emerald", "red", "white"];
+      const count = Math.max(16, Math.min(36, Math.round(window.innerWidth / 44)));
+      const row = document.createElement("div");
+      row.className = "xmas-lights";
+      row.setAttribute("aria-hidden", "true");
+      row.innerHTML = Array.from({ length: count }, (_, i) => `<i class="xmas-bulb ${colors[i % colors.length]}"></i>`).join("");
+      hdr.appendChild(row);
     }
   }
   if (new Date().getMonth() === 11 && !reduce) {
