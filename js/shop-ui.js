@@ -6,15 +6,16 @@
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const money = (n) => `${S.currency} ${Number(n).toLocaleString("en-US")}`;
   const icon = (n) => (IC[n] ? `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>` : '<span class="icon-slot" aria-hidden="true"></span>');
-  const inBudget = (p, id) => { const b = S.budgets.find((x) => x.id === id); const v = p.salePrice ?? p.price; return !b || (v >= b.min && v <= b.max); };
+  const isPriced = (p) => Number(p.salePrice ?? p.price) > 0;
+  const inBudget = (p, id) => { const b = S.budgets.find((x) => x.id === id); const v = p.salePrice ?? p.price; return isPriced(p) && (!b || (v >= b.min && v <= b.max)); };
   window.SITE_UI = {
-    money, icon, esc, inBudget,
+    money, icon, esc, inBudget, isPriced,
     catName: (id) => (S.categories.find((c) => c.id === id) || { name: id }).name,
     url: (p) => p.url || `#p-${p.id}`,
     qtyHtml: () => `<div class="qty"><button type="button" data-q="-1" aria-label="Decrease quantity">−</button><input type="number" inputmode="numeric" min="1" max="${S.discount.maxQuantity}" value="1" aria-label="Quantity"><button type="button" data-q="1" aria-label="Increase quantity">+</button></div>`,
     freeNote: (count, short) => { const F = S.freeDelivery, left = F.minItems - count; return count >= F.minItems ? (short ? `FREE (${F.minItems}+ items)` : "🎉 " + F.unlockedText) : (short ? F.standardText + ", confirmed on WhatsApp" : `Add ${left} more item${left > 1 ? "s" : ""} for FREE delivery`); },
     discountEligible: (p) => inBudget(p, S.discount.budgetId),
-    priceHtml: (p) => (p.salePrice != null ? `<s class="price-old">${money(p.price)}</s> <span class="price-now">${money(p.salePrice)}</span>` : money(p.price))
+    priceHtml: (p) => (!isPriced(p) ? `<span class="price-pending">Pending</span>` : p.salePrice != null ? `<s class="price-old">${money(p.price)}</s> <span class="price-now">${money(p.salePrice)}</span>` : money(p.price))
   };
   const cats = S.categories, all = window.PRODUCTS;
 

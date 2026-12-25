@@ -63,7 +63,7 @@
   const change = () => { const { q } = refresh(); if (!cur._cele && free(q)) { cur._cele = true; congrats(); } };
   const closeOrder = () => { dlg.hidden = true; document.body.classList.remove("no-scroll"); };
   const openOrder = (id, q0 = 1) => {
-    cur = P(id); if (!cur) return;
+    cur = P(id); if (!cur || !U.isPriced(cur)) return;
     const hasImg = /^(https:\/\/|assets\/|images\/|data:image\/)/.test(cur.image || "");
     g("ordImg").innerHTML = hasImg ? `<img src="${esc(cur.image)}" alt="">` : `<span>${esc(cur.brand)}</span>`;
     g("ordBrand").textContent = cur.brand; g("ordTitle").textContent = cur.name;
@@ -99,14 +99,15 @@
   const main = $("top"), page = $("productPage"), baseTitle = document.title;
   const render = (p) => {
     const img = /^(https:\/\/|assets\/|images\/|data:image\/)/.test(p.image || "") ? `<img src="${esc(p.image)}" alt="${esc(p.name)}">` : `<div class="product-placeholder-bottle"><span>${esc(p.brand)}</span></div>`;
+    const priced = U.isPriced(p);
     page.innerHTML = `<div class="container product-view"><a class="back-link" href="#shop">← Back to shop</a><div class="pv-grid"><div class="pv-media">${img}</div><div class="pv-info">
       <span class="eyebrow">${esc(p.brand)} · ${esc(U.catName(p.category))}</span><h1>${esc(p.name)}</h1>
-      <p class="pv-price">${U.priceHtml(p)}</p><p class="pv-delivery">Delivery: ${money(p.delivery)}</p>
-      ${U.discountEligible(p) ? `<p class="pv-save">${esc(tiers.map((t) => `Buy ${t.qty}+: ${t.percent}% off`).join(" · "))}</p>` : ""}
-      ${U.qtyHtml()}<div class="pv-actions"><button type="button" class="btn btn-primary" data-buy-id="${esc(p.id)}">Buy Now <span lang="ta">· ${T.buyNow}</span></button><button type="button" class="btn btn-secondary" id="pvAdd">Add to Bag <span lang="ta">· ${T.addToBag}</span></button></div>
-      <a class="btn btn-whatsapp btn-full pv-chat" target="_blank" rel="noopener" href="${esc(wa(`Hello NaturaChem! I have a question about ${p.name}.`))}">${U.icon("whatsapp")} Chat on WhatsApp about this product</a>
+      <p class="pv-price">${U.priceHtml(p)}</p>${priced ? `<p class="pv-delivery">Delivery: ${money(p.delivery)}</p>` : ""}
+      ${priced && U.discountEligible(p) ? `<p class="pv-save">${esc(tiers.map((t) => `Buy ${t.qty}+: ${t.percent}% off`).join(" · "))}</p>` : ""}
+      ${priced ? `${U.qtyHtml()}<div class="pv-actions"><button type="button" class="btn btn-primary" data-buy-id="${esc(p.id)}">Buy Now <span lang="ta">· ${T.buyNow}</span></button><button type="button" class="btn btn-secondary" id="pvAdd">Add to Bag <span lang="ta">· ${T.addToBag}</span></button></div>` : ""}
+      <a class="btn btn-whatsapp btn-full pv-chat" target="_blank" rel="noopener" href="${esc(wa(priced ? `Hello NaturaChem! I have a question about ${p.name}.` : `Hello NaturaChem! Please share the price for ${p.name}.`))}">${U.icon("whatsapp")} ${priced ? "Chat on WhatsApp about this product" : "Ask Price on WhatsApp"}</a>
       <h2 class="pv-h">Description <span lang="ta">· ${T.description}</span></h2><p>${esc(p.description)}</p></div></div></div>`;
-    $("pvAdd").onclick = () => { NR.addToCart(p.id, Number(page.querySelector(".qty input").value) || 1); NR.setCartOpen(true); };
+    if (priced && $("pvAdd")) $("pvAdd").onclick = () => { NR.addToCart(p.id, Number(page.querySelector(".qty input").value) || 1); NR.setCartOpen(true); };
   };
   const route = () => {
     const m = location.hash.match(/^#p-(.+)$/), p = m && P(decodeURIComponent(m[1]));

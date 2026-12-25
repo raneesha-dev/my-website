@@ -1801,3 +1801,21 @@ body.no-scroll .wa-float{display:none}
     gap: 0.85rem;
   }
 }
+.price-pending {
+  display: inline-block;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(47, 106, 60, 0.1);
+  color: var(--forest);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.btn-ask {
+  width: 100%;
+  min-height: 40px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  text-decoration: none;
+}

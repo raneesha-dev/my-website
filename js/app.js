@@ -95,9 +95,9 @@
     });
 
     if (state.sort === "price-asc") {
-      list = [...list].sort((a, b) => a.price - b.price);
+      list = [...list].sort((a, b) => (SITE_UI.isPriced(a) ? (a.salePrice ?? a.price) : 9e9) - (SITE_UI.isPriced(b) ? (b.salePrice ?? b.price) : 9e9));
     } else if (state.sort === "price-desc") {
-      list = [...list].sort((a, b) => b.price - a.price);
+      list = [...list].sort((a, b) => (SITE_UI.isPriced(b) ? (b.salePrice ?? b.price) : -1) - (SITE_UI.isPriced(a) ? (a.salePrice ?? a.price) : -1));
     } else if (state.sort === "name-asc") {
       list = [...list].sort((a, b) => a.name.localeCompare(b.name));
     }
@@ -136,9 +136,9 @@
             <span class="product-price">${SITE_UI.priceHtml(p)}</span>
           </div>
           <div class="buy-row">
-            ${SITE_UI.qtyHtml()}
-            <button class="add-btn add-icon" data-add-id="${esc(p.id)}" aria-label="Add to bag" title="Add to Bag">${SITE_UI.icon("cart")}</button>
-            <button class="buy-btn" data-buy-id="${esc(p.id)}">Buy Now</button>
+            ${SITE_UI.isPriced(p)
+              ? `${SITE_UI.qtyHtml()}<button class="add-btn add-icon" data-add-id="${esc(p.id)}" aria-label="Add to bag" title="Add to Bag">${SITE_UI.icon("cart")}</button><button class="buy-btn" data-buy-id="${esc(p.id)}">Buy Now</button>`
+              : `<a class="btn btn-whatsapp btn-ask" target="_blank" rel="noopener" href="https://wa.me/${esc(config.whatsappNumber)}?text=${encodeURIComponent(`Hello NaturaChem! Please share the price for ${p.name}.`)}">${SITE_UI.icon("whatsapp")} Ask Price</a>`}
           </div>
         </div>
       `;
@@ -152,7 +152,7 @@
   // Add to cart
   const addToCart = (id, qty = 1) => {
     const product = products.find((p) => p.id === id);
-    if (!product) return;
+    if (!product || !SITE_UI.isPriced(product)) return;
     qty = Math.max(1, Math.min(99, Number(qty) || 1));
     const existing = state.cart.find((item) => item.id === id);
     if (existing) {
