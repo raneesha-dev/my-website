@@ -1837,6 +1837,62 @@ body.no-scroll .wa-float{display:none}
   font-size: 0.88rem;
   text-decoration: none;
 }
+
+/* ===== v7: December-only Merry Christmas Neon Badge ===== */
+.xmas-neon-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0.85rem;
+}
+.xmas-neon-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.4rem 1.15rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(16, 40, 24, 0.94), rgba(26, 62, 38, 0.94));
+  border: 1.5px solid rgba(232, 201, 143, 0.72);
+  color: #fff8e8;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-shadow:
+    0 0 6px rgba(232, 201, 143, 0.85),
+    0 0 16px rgba(232, 201, 143, 0.45);
+  box-shadow:
+    0 0 12px rgba(232, 201, 143, 0.35),
+    0 0 24px rgba(47, 106, 60, 0.45),
+    inset 0 0 10px rgba(232, 201, 143, 0.16);
+  animation: xmasNeon 2.8s ease-in-out infinite alternate;
+}
+.xmas-neon-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: none;
+}
+.xmas-neon-dot.red {
+  background: #ff6b6b;
+  box-shadow: 0 0 8px #ff6b6b, 0 0 14px rgba(255, 107, 107, 0.8);
+}
+.xmas-neon-dot.green {
+  background: #5ee68a;
+  box-shadow: 0 0 8px #5ee68a, 0 0 14px rgba(94, 230, 138, 0.8);
+}
+@keyframes xmasNeon {
+  0% {
+    box-shadow: 0 0 10px rgba(232, 201, 143, 0.28), 0 0 20px rgba(47, 106, 60, 0.35), inset 0 0 8px rgba(232, 201, 143, 0.12);
+  }
+  100% {
+    box-shadow: 0 0 16px rgba(232, 201, 143, 0.55), 0 0 30px rgba(255, 107, 107, 0.25), inset 0 0 12px rgba(232, 201, 143, 0.24);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xmas-neon-badge {
+    animation: none;
+  }
+}
 </style>
 
 </head>
@@ -3933,7 +3989,16 @@ show();
   const fb = id("freeBar");
   if (fb) { const t = `<span>${window.SITE_UI.icon("truck")}${window.SITE_UI.esc(S.freeDelivery.barText)}</span>`; fb.innerHTML = `<div class="free-track">${t.repeat(8)}</div>`; }
 
-  // Subtle December snowfall (auto-active Dec 1 - Dec 31, non-blocking)
+  // Subtle December Christmas neon badge + falling snow (auto-active Dec 1 - Dec 31)
+  if (new Date().getMonth() === 11) {
+    const heroCont = box && box.parentElement;
+    if (heroCont && !heroCont.querySelector(".xmas-neon-wrap")) {
+      const nw = document.createElement("div");
+      nw.className = "xmas-neon-wrap";
+      nw.innerHTML = `<span class="xmas-neon-badge"><i class="xmas-neon-dot red" aria-hidden="true"></i>Merry Christmas<i class="xmas-neon-dot green" aria-hidden="true"></i></span>`;
+      heroCont.insertBefore(nw, box);
+    }
+  }
   if (new Date().getMonth() === 11 && !reduce) {
     const cv = document.createElement("canvas");
     cv.setAttribute("aria-hidden", "true");
