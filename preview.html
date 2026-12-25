@@ -1838,79 +1838,94 @@ body.no-scroll .wa-float{display:none}
   text-decoration: none;
 }
 
-/* ===== v7: December-only Hanging Christmas Neon String Lights ===== */
+/* ===== v7: December-only Christmas Neon Light Strip + Flying Santa Sleigh ===== */
 .site-header {
   position: sticky;
   overflow: visible;
 }
-.xmas-lights {
+.xmas-neon-strip {
   position: absolute;
   left: 0;
   right: 0;
-  top: 100%;
-  height: 22px;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  padding: 0 10px;
+  bottom: 0;
+  height: 3px;
+  pointer-events: none;
+  z-index: 60;
+  background: linear-gradient(
+    90deg,
+    #e8c98f 0%,
+    #3ecf72 25%,
+    #ff6b6b 50%,
+    #fff8e7 75%,
+    #e8c98f 100%
+  );
+  background-size: 200% 100%;
+  box-shadow:
+    0 0 8px rgba(232, 201, 143, 0.8),
+    0 2px 14px rgba(62, 207, 114, 0.55),
+    0 3px 20px rgba(255, 107, 107, 0.45);
+  animation: xmasStripFlow 5s linear infinite;
+}
+@keyframes xmasStripFlow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+.xmas-santa-wrap {
+  position: fixed;
+  top: 84px;
+  left: 0;
+  width: 100%;
+  height: 60px;
   pointer-events: none;
   overflow: hidden;
-  z-index: 60;
+  z-index: 95;
 }
-.xmas-lights::before {
-  content: "";
+.xmas-santa {
   position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 6px;
-  border-bottom: 1.5px solid rgba(22, 43, 28, 0.28);
-  border-radius: 50%;
+  left: -220px;
+  top: 8px;
+  width: 180px;
+  height: 44px;
+  color: #162b1c;
+  filter: drop-shadow(0 0 8px rgba(232, 201, 143, 0.95)) drop-shadow(0 2px 6px rgba(255, 255, 255, 0.65));
+  animation: xmasSantaFly 18s linear infinite;
 }
-.xmas-bulb {
-  position: relative;
-  width: 7px;
-  height: 11px;
-  margin-top: 3px;
-  border-radius: 45% 45% 50% 50%;
-  flex: none;
-  animation: xmasTwinkle 2.2s ease-in-out infinite alternate;
+.xmas-santa svg {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
-.xmas-bulb::before {
-  content: "";
-  position: absolute;
-  top: -3px;
-  left: 1.5px;
-  width: 4px;
-  height: 3px;
-  background: #233829;
-  border-radius: 1px;
-}
-.xmas-bulb.gold {
-  background: #ffe3a3;
-  box-shadow: 0 0 6px #e8c98f, 0 0 14px rgba(232, 201, 143, 0.9);
-}
-.xmas-bulb.emerald {
-  background: #7ef2a4;
-  box-shadow: 0 0 6px #3ecf72, 0 0 14px rgba(62, 207, 114, 0.85);
-  animation-delay: 0.55s;
-}
-.xmas-bulb.red {
-  background: #ff8c8c;
-  box-shadow: 0 0 6px #ff5a5a, 0 0 14px rgba(255, 90, 90, 0.85);
-  animation-delay: 1.1s;
-}
-.xmas-bulb.white {
-  background: #fffdf5;
-  box-shadow: 0 0 6px #fff8e7, 0 0 14px rgba(255, 248, 231, 0.9);
-  animation-delay: 1.65s;
-}
-@keyframes xmasTwinkle {
-  0% { opacity: 0.55; transform: scale(0.95); }
-  100% { opacity: 1; transform: scale(1.06); }
+@keyframes xmasSantaFly {
+  0% {
+    transform: translateX(-220px) translateY(4px);
+    opacity: 0;
+  }
+  5% {
+    opacity: 0.92;
+  }
+  25% {
+    transform: translateX(28vw) translateY(-6px);
+  }
+  50% {
+    transform: translateX(56vw) translateY(5px);
+  }
+  75% {
+    transform: translateX(84vw) translateY(-5px);
+    opacity: 0.92;
+  }
+  92% {
+    transform: translateX(calc(100vw + 40px)) translateY(2px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(calc(100vw + 40px)) translateY(2px);
+    opacity: 0;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .xmas-bulb { animation: none; opacity: 0.9; }
+  .xmas-neon-strip { animation: none; }
+  .xmas-santa-wrap { display: none; }
 }
 </style>
 
@@ -4008,17 +4023,38 @@ show();
   const fb = id("freeBar");
   if (fb) { const t = `<span>${window.SITE_UI.icon("truck")}${window.SITE_UI.esc(S.freeDelivery.barText)}</span>`; fb.innerHTML = `<div class="free-track">${t.repeat(8)}</div>`; }
 
-  // Subtle December hanging Christmas neon string lights + falling snow (auto-active Dec 1 - Dec 31)
+  // Subtle December Christmas neon light strip + floating Santa sleigh + falling snow (auto-active Dec 1 - Dec 31)
   if (new Date().getMonth() === 11) {
     const hdr = id("siteHeader");
-    if (hdr && !hdr.querySelector(".xmas-lights")) {
-      const colors = ["gold", "emerald", "red", "white"];
-      const count = Math.max(16, Math.min(36, Math.round(window.innerWidth / 44)));
-      const row = document.createElement("div");
-      row.className = "xmas-lights";
-      row.setAttribute("aria-hidden", "true");
-      row.innerHTML = Array.from({ length: count }, (_, i) => `<i class="xmas-bulb ${colors[i % colors.length]}"></i>`).join("");
-      hdr.appendChild(row);
+    if (hdr && !hdr.querySelector(".xmas-neon-strip")) {
+      const strip = document.createElement("div");
+      strip.className = "xmas-neon-strip";
+      strip.setAttribute("aria-hidden", "true");
+      hdr.appendChild(strip);
+    }
+    if (!reduce && !document.querySelector(".xmas-santa-wrap")) {
+      const sw = document.createElement("div");
+      sw.className = "xmas-santa-wrap";
+      sw.setAttribute("aria-hidden", "true");
+      sw.innerHTML = `<div class="xmas-santa"><svg viewBox="0 0 220 56" fill="currentColor" aria-hidden="true">
+        <!-- Reindeer 2 (lead) -->
+        <path d="M188 26c4-3 8-2 11 1l5-3c1-1 3 0 2 2l-3 4 4 2c1 1 0 3-2 3h-4l-3 7c-1 2-3 1-3-1l2-6-6 1-2 6c-1 2-3 1-3-1l2-7c-3-2-3-6 0-8zm13-6l-2-5m2 5l4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        <!-- Reindeer 1 -->
+        <path d="M142 29c4-3 8-2 11 1l5-3c1-1 3 0 2 2l-3 4 4 2c1 1 0 3-2 3h-4l-3 7c-1 2-3 1-3-1l2-6-6 1-2 6c-1 2-3 1-3-1l2-7c-3-2-3-6 0-8zm13-6l-2-5m2 5l4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        <!-- Reins -->
+        <path d="M96 34 Q138 30 186 29" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.8"/>
+        <!-- Sleigh & Santa -->
+        <path d="M22 42c16 4 46 4 64 0 5-1 9-4 11-8l-4-1c-2 3-5 5-9 6H30l-4-6-4 2 4 7z"/>
+        <path d="M30 36h48c3 0 6-2 7-5l3-6H66l-4 5H34l-4-8H22l8 14z"/>
+        <!-- Santa silhouette & hat -->
+        <circle cx="52" cy="20" r="5"/>
+        <path d="M44 26c2-3 14-3 16 0l2 6H42l2-6z"/>
+        <path d="M47 16l5-6 6 5-11 1z"/>
+        <circle cx="52" cy="9" r="2" fill="#e8c98f"/>
+        <!-- Sack of gifts -->
+        <ellipse cx="36" cy="25" rx="7" ry="6"/>
+      </svg></div>`;
+      document.body.appendChild(sw);
     }
   }
   if (new Date().getMonth() === 11 && !reduce) {

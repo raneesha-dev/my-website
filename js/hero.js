@@ -48,17 +48,38 @@
   const fb = id("freeBar");
   if (fb) { const t = `<span>${window.SITE_UI.icon("truck")}${window.SITE_UI.esc(S.freeDelivery.barText)}</span>`; fb.innerHTML = `<div class="free-track">${t.repeat(8)}</div>`; }
 
-  // Subtle December hanging Christmas neon string lights + falling snow (auto-active Dec 1 - Dec 31)
+  // Subtle December Christmas neon light strip + floating Santa sleigh + falling snow (auto-active Dec 1 - Dec 31)
   if (new Date().getMonth() === 11) {
     const hdr = id("siteHeader");
-    if (hdr && !hdr.querySelector(".xmas-lights")) {
-      const colors = ["gold", "emerald", "red", "white"];
-      const count = Math.max(16, Math.min(36, Math.round(window.innerWidth / 44)));
-      const row = document.createElement("div");
-      row.className = "xmas-lights";
-      row.setAttribute("aria-hidden", "true");
-      row.innerHTML = Array.from({ length: count }, (_, i) => `<i class="xmas-bulb ${colors[i % colors.length]}"></i>`).join("");
-      hdr.appendChild(row);
+    if (hdr && !hdr.querySelector(".xmas-neon-strip")) {
+      const strip = document.createElement("div");
+      strip.className = "xmas-neon-strip";
+      strip.setAttribute("aria-hidden", "true");
+      hdr.appendChild(strip);
+    }
+    if (!reduce && !document.querySelector(".xmas-santa-wrap")) {
+      const sw = document.createElement("div");
+      sw.className = "xmas-santa-wrap";
+      sw.setAttribute("aria-hidden", "true");
+      sw.innerHTML = `<div class="xmas-santa"><svg viewBox="0 0 220 56" fill="currentColor" aria-hidden="true">
+        <!-- Reindeer 2 (lead) -->
+        <path d="M188 26c4-3 8-2 11 1l5-3c1-1 3 0 2 2l-3 4 4 2c1 1 0 3-2 3h-4l-3 7c-1 2-3 1-3-1l2-6-6 1-2 6c-1 2-3 1-3-1l2-7c-3-2-3-6 0-8zm13-6l-2-5m2 5l4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        <!-- Reindeer 1 -->
+        <path d="M142 29c4-3 8-2 11 1l5-3c1-1 3 0 2 2l-3 4 4 2c1 1 0 3-2 3h-4l-3 7c-1 2-3 1-3-1l2-6-6 1-2 6c-1 2-3 1-3-1l2-7c-3-2-3-6 0-8zm13-6l-2-5m2 5l4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        <!-- Reins -->
+        <path d="M96 34 Q138 30 186 29" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.8"/>
+        <!-- Sleigh & Santa -->
+        <path d="M22 42c16 4 46 4 64 0 5-1 9-4 11-8l-4-1c-2 3-5 5-9 6H30l-4-6-4 2 4 7z"/>
+        <path d="M30 36h48c3 0 6-2 7-5l3-6H66l-4 5H34l-4-8H22l8 14z"/>
+        <!-- Santa silhouette & hat -->
+        <circle cx="52" cy="20" r="5"/>
+        <path d="M44 26c2-3 14-3 16 0l2 6H42l2-6z"/>
+        <path d="M47 16l5-6 6 5-11 1z"/>
+        <circle cx="52" cy="9" r="2" fill="#e8c98f"/>
+        <!-- Sack of gifts -->
+        <ellipse cx="36" cy="25" rx="7" ry="6"/>
+      </svg></div>`;
+      document.body.appendChild(sw);
     }
   }
   if (new Date().getMonth() === 11 && !reduce) {
