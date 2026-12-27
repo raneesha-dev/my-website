@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>NaturaChem Skin Guide</title>
+<meta name="description" content="NaturaChem Skin Guide. Choose a skin type and concern to see a simple morning and night skincare routine in English, Sinhala or Tamil.">
+<style>
+:root{--bg:#f4faf6;--card:#fff;--ink:#1d2b24;--mut:#5d6f66;--acc:#2f8f62;--on:#fff;--line:#d6e6dc;color-scheme:light}
+
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,"Noto Sans Sinhala","Noto Sans Tamil",sans-serif}
+main{max-width:720px;margin:auto;padding:16px}
+h1{font-size:1.5rem;margin:8px 0}h2{font-size:1.05rem;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+button{font:inherit;margin:4px 4px 0 0;padding:9px 14px;border:1px solid var(--acc);border-radius:10px;background:none;color:var(--acc);cursor:pointer}
+button[aria-pressed=true]{background:var(--acc);color:var(--on)}
+.p{border-top:1px solid var(--line);padding:10px 0}
+p{margin:6px 0;white-space:pre-line}small{color:var(--mut)}
+a{color:var(--acc)}label{display:block;margin:6px 0}input[type=text]{width:100%;box-sizing:border-box;padding:10px;font:inherit}:root{--bg:#F6F1E7;--card:#fffdf8;--ink:#1c2a20;--mut:#566357;--acc:#1F4D2E;--on:#F6F1E7;--line:#ded5c1}h1,h2{color:var(--acc)}li p{margin:2px 0}#d,#credit{display:block}#credit{margin-top:6px}#credit p{margin:0}#tabs{display:flex;gap:6px;margin:8px 0}#tabs button{flex:1;margin:0}:root{box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}#home{display:none}:root[data-theme="light"]{--bg:#F6F1E7;--card:#fffdf8;--ink:#1c2a20;--mut:#566357;--acc:#1F4D2E;--on:#F6F1E7;--line:#ded5c1;color-scheme:light}:root[data-theme="dark"]{--bg:#121b15;--card:#1a261e;--ink:#F6F1E7;--mut:#b7bfae;--acc:#9bcca8;--on:#121b15;--line:#304236;color-scheme:dark}</style></head><body><main>
+<a id="home" href="/"></a><h1>NaturaChem Skin Guide</h1><p id="tag"></p><div id="l"></div><br>
+<div class="card" id="skincard"><h2 id="a"></h2><div id="s"></div></div>
+<div class="card"><h2 id="b"></h2><div id="c"></div><p id="ol"></p><input type="text" id="o" maxlength="200" aria-labelledby="ol"><button type="button" id="ob"></button>
+<label><input type="checkbox" id="preg"> <span id="p1"></span></label><label><input type="checkbox" id="bf"> <span id="p2"></span></label><label><input type="checkbox" id="alg"> <span id="p3"></span></label><label><input type="checkbox" id="irr"> <span id="il"></span></label><label><input type="checkbox" id="young"> <span id="yl"></span></label></div>
+<div class="card" id="r" aria-live="polite"></div><div class="card"><p id="edu"></p><strong id="dm"></strong></div><small id="d"></small><small id="credit"></small><p><a id="src" href="https://www.aad.org/public/diseases/acne/derm-treat/pregnancy" rel="noopener" target="_blank"></a></p>
+</main><noscript>Please enable JavaScript.</noscript><script type="module">
+const L= {
+ "en": {
+  "dm": "Want our manual guide? Please DM the NaturaChem community.",
+  "ol": "Other concern? Type it here",
+  "ob": "Check",
+  "un": "We could not match this concern. Please message NaturaChem on Instagram so our team can help.",
+  "se": "Please see a dermatologist or doctor about this before trying new products.",
+  "a": "1. Your skin type",
+  "b": "2. Your concern",
+  "s": [
+   "Oily",
+   "Dry",
+   "Combination",
+   "Sensitive",
+   "Normal"
+  ],
+  "c": [
+   "Pimples",
+   "Dark spots",
+   "Tanning",
+   "Dryness",
+   "Dullness",
+   "Uneven skin tone",
+   "Fine lines",
+   "Open pores",
+   "Oily skin",
+   "Dehydrated skin",
+   "Post-acne marks",
+   "Hair fall",
+   "Dandruff"
+  ],
+  "pl": "I am pregnant, breastfeeding or have allergies",
+  "pick": "Choose your skin type and concern to see your products and guide.",
+  "prod": "Your products",
+  "guide": "Your guide",
+  "am": "Morning",
+  "pm": "Night",
+  "n2": "2 nights a week",
+  "warn": "⚠️ Please check with a doctor or pharmacist before using these products.",
+  "d": "General skincare information, not medical advice.",
+  "home": "← NaturaChem home",
+  "irr": "My skin is irritated, broken or burning now",
+  "young": "I am under 18",
+  "cl": "Gentle cleanser",
+  "tr": "Treatment serum (optional)",
+  "mo": "Moisturiser",
+  "su": "Sunscreen (morning)",
+  "none": "Our product recommendations are currently under review. Contact the NaturaChem team for personalised product assistance.",
+  "edu": "• Introduce one new product at a time.\n• Patch testing can help identify possible irritation, but cannot guarantee a reaction-free experience.\n• Results vary between individuals and may take several weeks.\n• Reapply sunscreen about every two hours outdoors, and after swimming or heavy sweating.\n• See a dermatologist for painful, deep, persistent or spreading skin problems.",
+  "err": "Something went wrong loading products. The general guide still works.",
+  "forYou": "For your selection",
+  "skin": [
+   "Oily skin formulas: light gels, fluids and non-comedogenic textures.",
+   "Dry skin formulas: creams with humectants plus barrier lipids.",
+   "Combination skin formulas: light lotions, richer only on dry areas.",
+   "Sensitive skin formulas: fragrance-free, few actives.",
+   "Normal skin formulas: a comfortable lotion; add actives only if you need them."
+  ],
+  "how": {
+   "cl": "Removes sweat, oil and sunscreen. Massage gently on damp skin, rinse and pat dry.",
+   "mo": "Helps skin hold water and supports its barrier. Apply a thin layer after cleansing.",
+   "su": "Protects against sun damage. Use broad-spectrum SPF 30 or higher as the last morning step, following the label for timing.",
+   "tr": "An optional extra step. Follow the label and start slowly."
+  },
+  "tag": "Skincare selected through science, not trends.",
+  "lookH": "Which ingredients to look for, and why",
+  "careH": "Be careful",
+  "sens": "Sensitive skin: try one active at most, a few times a week at first. Stop if it stings or stays red.",
+  "dry": "Dry skin: acids and acne actives can dry you further. Moisturise and go slowly.",
+  "preg": "Pregnancy or breastfeeding: do not use retinol or other retinoids, or hydroquinone. Ask your doctor before salicylic acid, benzoyl peroxide or any other active.",
+  "alg": "Allergies: read the full ingredient list, including fragrance, before using anything.",
+  "src": "Pregnancy and acne ingredients: American Academy of Dermatology",
+  "start": "How to start: one new active at a time, 2–3 times a week (AHAs once), increasing only if comfortable. Order: cleanser, serum, moisturiser, then sunscreen in the morning.",
+  "warn2": "Avoid scrubs, squeezing pimples, and unlabelled or “instant whitening” creams, which may contain harmful ingredients.",
+  "ing": {
+   "sa": [
+    "Oil-soluble, so it can work inside oily pores, loosening the dead cells that block them. Leave-on forms stay longer than face washes.",
+    "Can dry or sting. Avoid if allergic to aspirin or salicylates. Do not start it together with retinol or AHAs."
+   ],
+   "bpo": [
+    "Releases oxygen that reduces acne-causing bacteria. Lower strengths may be easier to tolerate.",
+    "Dryness, stinging and rarely allergy. Bleaches towels and clothes. It can break down some retinoids, such as tretinoin."
+   ],
+   "aza": [
+    "Helps unclog pores, calms redness and slows excess pigment, so it can suit blemishes and the marks they leave.",
+    "May tingle or itch at first."
+   ],
+   "nia": [
+    "Reduces the movement of pigment to the skin surface and supports the barrier. May also reduce oiliness.",
+    "Usually well tolerated. Stronger formulas can cause flushing in some people."
+   ],
+   "arb": [
+    "Slows tyrosinase, an enzyme that makes pigment. Works gradually on dark spots.",
+    "Needs weeks of regular use and daily sunscreen. Stop if irritated."
+   ],
+   "vc": [
+    "An antioxidant that slows pigment making and supports collagen. Pure ascorbic acid needs an acidic, well-sealed formula. Derivatives are often gentler but less studied.",
+    "Can sting. Replace if it turns dark brown."
+   ],
+   "ret": [
+    "Changes in the skin into its active form, speeding cell renewal and supporting collagen. Choose opaque, sealed packaging.",
+    "Night only. Dryness and peeling are common. Not in pregnancy, breastfeeding or under 18. Do not start with acids."
+   ],
+   "aha": [
+    "Water-soluble acids that loosen dull surface cells for a smoother look.",
+    "Increase sun sensitivity and can irritate. Start once a week, never on the same night as retinol."
+   ],
+   "hum": [
+    "Humectants that draw water into the outer skin layer. Follow with a moisturiser to hold it in.",
+    "Irritation is uncommon."
+   ],
+   "cer": [
+    "Ceramides top up the barrier’s natural fats; petrolatum slows water loss.",
+    "Rich formulas may feel heavy on acne-prone skin."
+   ],
+   "pan": [
+    "Turns into vitamin B5 in the skin, helps hold water and soothes.",
+    "Allergy is rare."
+   ],
+   "sun": [
+    "UV filters absorb or reflect the rays that darken marks and age skin. Tinted sunscreens with iron oxides also help against visible light.",
+    "Some filters may sting. A mineral formula may suit sensitive skin."
+   ],
+   "zn": [
+    "A zinc salt that may help reduce surface oil.",
+    "Mild irritation is possible."
+   ],
+   "ada": [
+    "A retinoid medicine that helps prevent blocked pores and inflamed acne.",
+    "Dryness and sun sensitivity. Not in pregnancy."
+   ],
+   "trx": [
+    "May interrupt signals that trigger pigment. Use on the skin only.",
+    "Irritation is possible. Tablets are a different, prescription matter."
+   ],
+   "koj": [
+    "Slows tyrosinase, the pigment-making enzyme.",
+    "Can cause allergic irritation."
+   ],
+   "urea": [
+    "Holds water; higher strengths also soften rough skin.",
+    "Can sting cracked skin."
+   ],
+   "emo": [
+    "Squalane softens skin; dimethicone forms a light film that slows water loss.",
+    "Usually well tolerated."
+   ],
+   "pep": [
+    "Short protein chains that may support a smoother look.",
+    "Irritation is uncommon; results are modest."
+   ],
+   "dan": [
+    "Antifungal or anti-flaking actives used in dandruff shampoos.",
+    "May dry hair or irritate. Follow the label."
+   ],
+   "min": [
+    "A hair-loss medicine for some types of hereditary thinning.",
+    "Not for sudden or patchy loss, under 18, pregnancy or breastfeeding. Early shedding and irritation can occur."
+   ]
+  },
+  "p1": "I am pregnant",
+  "p2": "I am breastfeeding",
+  "p3": "I have allergies",
+  "pn": "Pregnancy: do not use retinoids (including adapalene), hydroquinone or minoxidil. Ask your doctor before other actives. Azelaic acid is generally considered safe.",
+  "bn": "Breastfeeding: avoid retinoids and minoxidil unless your doctor agrees. Ask before any medicine, and keep treated skin away from your baby.",
+  "an": "Allergies: read the full ingredient list and ask a pharmacist if unsure.",
+  "med": "💊 Medicine: ask a pharmacist or doctor first",
+  "g1": "✔ Supported by dermatology guidance",
+  "g0": "Evidence still awaiting professional review",
+  "pro": "See a doctor if it is severe, spreading, painful, scarring, sudden or not improving.",
+  "scalp": "Scalp concern: skin type and face routine do not apply.",
+  "note": {
+   "0": "Blackheads and whiteheads are comedonal acne; red or pus-filled spots are inflamed acne. Deep or scarring acne needs a doctor.",
+   "1": "Spots form when skin makes or keeps excess pigment. Sun, inflammation and hormones are different causes.",
+   "3": "Dry skin lacks oils. Humectants add water; emollients and barrier lipids reduce water loss.",
+   "6": "Dehydration lines are temporary. Lines from sun and age last longer.",
+   "7": "Oil, genetics and ageing affect pore appearance. No product closes pores permanently.",
+   "8": "Oily skin still needs a light, non-comedogenic moisturiser.",
+   "9": "Dehydrated skin lacks water and can happen to oily skin too. It is not the same as dry skin.",
+   "10": "Flat red or brown marks differ from raised or pitted scars, which need a dermatologist.",
+   "11": "Hair fall has many causes, such as genetics, illness, low iron, thyroid problems or childbirth. Find the cause first. Cosmetic oils and serums do not promise regrowth.",
+   "12": "Apply anti-dandruff shampoo to the scalp and follow its contact time. Thick patches or redness may be another condition."
+  },
+  "dark": {
+   "note": "Dark spots have different causes: sunlight, inflammation (after pimples or injury) and hormones (such as melasma). Ingredients can slow pigment production or its transfer to surface cells. Change takes weeks to months and varies. Much of the research is on melasma, so it may not apply equally to every spot.",
+   "form": "Choosing a formula: start with one leave-on product that lists the ingredient, in packaging that protects it from light and air.",
+   "ess": "Essential",
+   "opt": "Optional actives (after cleansing, before moisturiser)",
+   "more": "Details and how often",
+   "start": "Add one active at a time. The product label comes first. These ingredients are not automatically incompatible, but several together can irritate, especially sensitive skin.",
+   "see": "See a dermatologist if a spot is new or changing, irregular, bleeding or itchy, if patches spread, or if nothing improves after a few months.",
+   "preg": "Tranexamic acid and kojic acid are hidden during pregnancy as a precaution, because safety information is limited.",
+   "lab": [
+    "Established guidance",
+    "Evidence available",
+    "Pending verification"
+   ],
+   "leg": "Labels reflect the sources checked. No dermatologist or pharmacist has reviewed this page yet.",
+   "i": {
+    "sun": [
+     "UV and visible light stimulate pigment. Broad-spectrum SPF 30+ helps prevent spots darkening.",
+     "Tinted formulas with iron oxides add protection against visible light.",
+     "Some filters can sting. Patch test if sensitive.",
+     "Every morning. Reapply about every 2 hours outdoors and after swimming or heavy sweating."
+    ],
+    "aza": [
+     "Slows tyrosinase, the main pigment-making enzyme, and calms inflammation. Useful for marks after pimples and for melasma.",
+     "Cream or gel; strengths differ between cosmetic and medicine products.",
+     "Tingling, itching or dryness. Generally considered acceptable in pregnancy; still tell your doctor.",
+     "Follow the label, often once or twice daily. Start once daily."
+    ],
+    "arb": [
+     "Designed to compete with the pigment-making enzyme tyrosinase, which may soften the look of spots.",
+     "A leave-on serum in protective packaging.",
+     "Irritation is possible. Pregnancy and breastfeeding: limited information, ask a doctor.",
+     "Follow the label."
+    ],
+    "nia": [
+     "Reduces transfer of pigment packets (melanosomes) to surface cells and supports the skin barrier. Changes are usually modest.",
+     "Works in many light serums and creams. A higher strength is not always better.",
+     "Some people flush or sting.",
+     "Follow the label, commonly once or twice daily."
+    ],
+    "vc": [
+     "An antioxidant that can interrupt pigment formation.",
+     "Pure ascorbic acid has more research but needs an acidic formula and oxidises with air and light. Derivatives (such as ethyl ascorbic acid or ascorbyl glucoside) are more stable and often gentler, with less evidence.",
+     "Pure forms can sting. Replace a product that has turned dark brown.",
+     "Follow the label, commonly once in the morning, under sunscreen."
+    ],
+    "trx": [
+     "Appears to interrupt signals from UV-exposed skin that trigger pigment. Research is mainly in melasma and more trials are needed.",
+     "For use on the skin only. Tablets are a different, prescription treatment with risks such as blood clots.",
+     "Mild irritation. Pregnancy and breastfeeding: ask a doctor first.",
+     "Follow the label."
+    ],
+    "koj": [
+     "Binds copper that tyrosinase needs, slowing pigment production.",
+     "Often combined with other ingredients; choose protective packaging.",
+     "Can cause allergic contact dermatitis. Stop if red or itchy. Pregnancy and breastfeeding: ask a doctor first.",
+     "Follow the label. Start every other day."
+    ]
+   }
+  },
+  "credit": [
+   "Guidance developed by",
+   "Founder of NaturaChem",
+   "Chemistry Undergraduate",
+   "BSc (Hons) in Chemical Science – Currently pursuing",
+   "An educational initiative inspired by chemistry."
+  ]
+ },
+ "si": {
+  "dm": "අපගේ manual guide එක අවශ්‍යද? කරුණාකර NaturaChem community වෙත DM කරන්න.",
+  "ol": "වෙනත් ගැටලුවක්? මෙහි ටයිප් කරන්න",
+  "ob": "බලන්න",
+  "un": "මෙම ගැටලුව අපට හඳුනාගත නොහැකි විය. උදව් සඳහා Instagram හි NaturaChem වෙත පණිවිඩයක් යවන්න.",
+  "se": "අලුත් නිෂ්පාදන භාවිතයට පෙර කරුණාකර සම වේද්‍යවරයෙකු හෝ වෛද්‍යවරයෙකු හමුවන්න.",
+  "a": "1. ඔබේ සම් වර්ගය",
+  "b": "2. ඔබේ ගැටලුව",
+  "s": [
+   "තෙල් සහිත",
+   "වියළි",
+   "මිශ්‍ර",
+   "සංවේදී",
+   "සාමාන්‍ය"
+  ],
+  "c": [
+   "කුරුලෑ",
+   "කළු පැල්ලම්",
+   "අව්වෙන් කළු වීම",
+   "වියළි බව",
+   "අඳුරු පැහැය",
+   "අසමාන සම් පැහැය",
+   "සියුම් රේඛා",
+   "විවෘත සිදුරු",
+   "තෙල් සහිත සම",
+   "ජලය අඩු සම",
+   "කුරුලෑ ලප",
+   "හිසකෙස් වැටීම",
+   "හිස්හොරි"
+  ],
+  "pl": "මම ගර්භණීයි, කිරි දෙනවා, නැතහොත් ඇලර්ජි තිබේ",
+  "pick": "ඔබේ නිෂ්පාදන සහ මාර්ගෝපදේශය බැලීමට සම් වර්ගය සහ ගැටලුව තෝරන්න.",
+  "prod": "ඔබේ නිෂ්පාදන",
+  "guide": "ඔබේ මාර්ගෝපදේශය",
+  "am": "උදේ",
+  "pm": "රාත්‍රී",
+  "n2": "සතියකට රාත්‍රී 2ක්",
+  "warn": "⚠️ මෙම නිෂ්පාදන භාවිතයට පෙර වෛද්‍යවරයෙකුගෙන් හෝ ඖෂධවේදියෙකුගෙන් විමසන්න.",
+  "d": "මෙය සාමාන්‍ය තොරතුරු මිස වෛද්‍ය උපදෙස් නොවේ.",
+  "home": "← NaturaChem මුල් පිටුව",
+  "irr": "මගේ සම දැන් කුපිත වී, තුවාල වී හෝ දැවිල්ල ඇත",
+  "young": "මගේ වයස අවුරුදු 18ට අඩුයි",
+  "cl": "මෘදු cleanser",
+  "tr": "ප්‍රතිකාර serum (අවශ්‍ය නම්)",
+  "mo": "Moisturiser",
+  "su": "Sunscreen (උදේ)",
+  "none": "අපගේ නිෂ්පාදන නිර්දේශ දැනට සමාලෝචනය වෙමින් පවතී. ඔබට ගැළපෙන නිෂ්පාදනයක් තෝරා ගැනීමට NaturaChem කණ්ඩායම අමතන්න.",
+  "edu": "• වරකට එක් අලුත් නිෂ්පාදනයක් පමණක් හඳුන්වා දෙන්න.\n• Patch test මගින් කුපිත වීමක් හඳුනා ගැනීමට උදව් විය හැකි නමුත්, ප්‍රතික්‍රියාවක් ඇති නොවන බවට සහතිකයක් නොවේ.\n• ප්‍රතිඵල පුද්ගලයා අනුව වෙනස් වන අතර සති කිහිපයක් ගත විය හැක.\n• එළියේදී පැය දෙකකට වරක් පමණ, සහ පිහිනීමෙන් හෝ අධික දහඩියෙන් පසු sunscreen නැවත යොදන්න.\n• වේදනාකාරී, ගැඹුරු, දිගටම පවතින හෝ පැතිරෙන සම් ගැටලු සඳහා සම වෛද්‍යවරයෙකු හමුවන්න.",
+  "err": "නිෂ්පාදන පූරණය කිරීමේ දෝෂයක්. සාමාන්‍ය මාර්ගෝපදේශය තවමත් ක්‍රියා කරයි.",
+  "forYou": "ඔබේ තේරීම සඳහා",
+  "skin": [
+   "තෙල් සහිත සමට: සැහැල්ලු gel, fluid සහ non-comedogenic නිෂ්පාදන.",
+   "වියළි සමට: humectants සහ barrier lipids අඩංගු cream.",
+   "මිශ්‍ර සමට: සැහැල්ලු lotion; වියළි තැන්වලට පමණක් ඝන cream.",
+   "සංවේදී සමට: සුවඳ රහිත, actives අඩු නිෂ්පාදන.",
+   "සාමාන්‍ය සමට: පහසු lotion එකක්; අවශ්‍ය නම් පමණක් actives."
+  ],
+  "how": {
+   "cl": "දහඩිය, තෙල් සහ sunscreen ඉවත් කරයි. තෙත් සම මත මෘදුව සම්බාහනය කර, සෝදා, තට්ටු කර පිසදමන්න.",
+   "mo": "සමේ තෙතමනය රඳවා ගැනීමට සහ ආරක්ෂිත තට්ටුවට උදව් කරයි. සේදීමෙන් පසු තුනී තට්ටුවක් යොදන්න.",
+   "su": "හිරු හානියෙන් ආරක්ෂා කරයි. SPF 30 හෝ ඊට වැඩි broad-spectrum sunscreen උදේ අවසන් පියවර ලෙස, ලේබලයේ සඳහන් වේලාවට යොදන්න.",
+   "tr": "අමතර පියවරකි (අවශ්‍ය නම්). ලේබලය අනුගමනය කර සෙමින් ආරම්භ කරන්න."
+  },
+  "tag": "ප්‍රවණතා නොව, විද්‍යාව මත තෝරාගත් සම් සත්කාරය.",
+  "lookH": "සොයා බැලිය යුතු අමුද්‍රව්‍ය සහ හේතුව",
+  "careH": "ප්‍රවේශම් වන්න",
+  "sens": "සංවේදී සම: එක් active එකකට වඩා නොවේ, මුලදී සතියකට කිහිප වරක් පමණයි. දැවිල්ල හෝ රතු බව පවතී නම් නවත්වන්න.",
+  "dry": "වියළි සම: acids සහ කුරුලෑ actives සම තවත් වියළි කළ හැක. Moisturiser යොදා සෙමින් ඉදිරියට යන්න.",
+  "preg": "ගර්භණී හෝ කිරි දෙන කාලය: retinol හෝ වෙනත් retinoids සහ hydroquinone භාවිතා නොකරන්න. Salicylic acid, benzoyl peroxide හෝ වෙනත් active එකකට පෙර වෛද්‍යවරයාගෙන් විමසන්න.",
+  "alg": "ඇලර්ජි: කිසිවක් භාවිතයට පෙර සුවඳ ඇතුළු සම්පූර්ණ අමුද්‍රව්‍ය ලැයිස්තුව කියවන්න.",
+  "src": "ගර්භණී සමය සහ කුරුලෑ අමුද්‍රව්‍ය: American Academy of Dermatology",
+  "start": "ආරම්භ කරන ආකාරය: වරකට එක් අලුත් active එකක්, සතියකට 2–3 වරක් (AHA එක් වරක්); පහසු නම් පමණක් වැඩි කරන්න. පිළිවෙළ: cleanser, serum, moisturiser, උදේට අවසානයේ sunscreen.",
+  "warn2": "Scrubs, කුරුලෑ මිරිකීම සහ ලේබල් නැති හෝ “ක්ෂණික සුදු කරන” cream වලින් වළකින්න; ඒවායේ හානිකර ද්‍රව්‍ය තිබිය හැක.",
+  "ing": {
+   "sa": [
+    "තෙල්වල දියවන නිසා තෙල් සහිත සිදුරු තුළ ක්‍රියා කර, ඒවා අවහිර කරන මළ සෛල ලිහිල් කරයි. Face wash වලට වඩා leave-on නිෂ්පාදන සම මත වැඩි වේලාවක් රැඳේ.",
+    "වියළි වීම හෝ දැවිල්ල ඇති විය හැක. Aspirin හෝ salicylate ඇලර්ජි ඇත්නම් වළකින්න. Retinol හෝ AHA සමඟ එකවර ආරම්භ නොකරන්න."
+   ],
+   "bpo": [
+    "ඔක්සිජන් නිදහස් කර කුරුලෑ ඇති කරන බැක්ටීරියා අඩු කරයි. අඩු ප්‍රබලතා ඉවසීම පහසු විය හැක.",
+    "වියළි බව, දැවිල්ල, කලාතුරකින් ඇලර්ජි. තුවා සහ රෙදිවල පාට මකයි. Tretinoin වැනි සමහර retinoids බිඳ දැමිය හැක."
+   ],
+   "aza": [
+    "සිදුරු අවහිරය අඩු කිරීමට, රතු බව සන්සුන් කිරීමට සහ අධික වර්ණක නිපදවීම මන්දගාමී කිරීමට උදව් කරයි. කුරුලෑ සහ ඒවායේ ලප සඳහා සුදුසු විය හැක.",
+    "මුලදී මඳ දැවිල්ලක් හෝ කැසීමක් දැනිය හැක."
+   ],
+   "nia": [
+    "වර්ණක සමේ මතුපිටට යාම අඩු කර ආරක්ෂිත තට්ටුවට උදව් කරයි. තෙල් ගතියද අඩු කළ හැක.",
+    "සාමාන්‍යයෙන් හොඳින් ඉවසයි. ප්‍රබල නිෂ්පාදන සමහරුන්ට රතු වීමක් ඇති කළ හැක."
+   ],
+   "arb": [
+    "වර්ණක නිපදවන tyrosinase එන්සයිමය මන්දගාමී කරයි. කළු පැල්ලම් මත ක්‍රමයෙන් ක්‍රියා කරයි.",
+    "සති ගණනක නිතිපතා භාවිතය සහ දිනපතා sunscreen අවශ්‍යයි. කුපිත වුවහොත් නවත්වන්න."
+   ],
+   "vc": [
+    "වර්ණක නිපදවීම මන්දගාමී කර collagen වලට උදව් කරන antioxidant එකකි. Pure ascorbic acid සඳහා ආම්ලික, හොඳින් වසන ලද formula එකක් අවශ්‍යයි. Derivatives බොහෝවිට මෘදුයි, නමුත් අධ්‍යයන අඩුයි.",
+    "දැවිල්ල ඇති විය හැක. තද දුඹුරු පැහැ වුවහොත් ඉවත් කරන්න."
+   ],
+   "ret": [
+    "සම තුළ සක්‍රිය ස්වරූපයට හැරී සෛල අලුත් වීම වේගවත් කරයි, collagen වලට උදව් කරයි. ආලෝකය නොවැටෙන, හොඳින් වසන ඇසුරුම් තෝරන්න.",
+    "රාත්‍රියේ පමණි. වියළි වීම සහ පොතු යාම බහුලයි. ගර්භණී, කිරි දෙන හෝ 18ට අඩු අයට නොවේ. Acids සමඟ ආරම්භ නොකරන්න."
+   ],
+   "aha": [
+    "මතුපිට මළ සෛල ලිහිල් කර සම සිනිඳුව පෙනීමට උදව් කරන, ජලයේ දියවන acids.",
+    "හිරු එළියට සංවේදී බව වැඩි කරයි, කුපිත කළ හැක. සතියකට එක් වරකින් ආරම්භ කරන්න. Retinol යොදන රාත්‍රියේ නොවේ."
+   ],
+   "hum": [
+    "සමේ පිටත තට්ටුවට ජලය ඇද ගන්නා humectants. ජලය රඳවා ගැනීමට පසුව moisturiser යොදන්න.",
+    "කුපිත වීම දුර්ලභයි."
+   ],
+   "cer": [
+    "Ceramides ආරක්ෂිත තට්ටුවේ ස්වභාවික මේද නැවත සපයයි; petrolatum ජලය අඩුවීම මන්දගාමී කරයි.",
+    "කුරුලෑ එන සමට ඝන නිෂ්පාදන බර ලෙස දැනිය හැක."
+   ],
+   "pan": [
+    "සම තුළ vitamin B5 බවට පත් වී ජලය රඳවා ගැනීමට සහ සන්සුන් කිරීමට උදව් කරයි.",
+    "ඇලර්ජි දුර්ලභයි."
+   ],
+   "sun": [
+    "UV filters ලප තද කරන සහ සම වයසට යවන කිරණ අවශෝෂණය හෝ පරාවර්තනය කරයි. Iron oxides අඩංගු tinted sunscreen දෘශ්‍ය ආලෝකයෙන්ද ආරක්ෂාවට උදව් කරයි.",
+    "සමහර filters දැවිල්ල ඇති කළ හැක. සංවේදී සමට mineral formula සුදුසු විය හැක."
+   ],
+   "zn": [
+    "සමේ තෙල් අඩු කිරීමට උදව් විය හැකි zinc ලවණයක්.",
+    "මඳ කුපිත වීමක් විය හැක."
+   ],
+   "ada": [
+    "සිදුරු අවහිරය සහ දැවිල්ල සහිත කුරුලෑ වැළැක්වීමට උදව් කරන retinoid ඖෂධයක්.",
+    "වියළි බව සහ හිරු සංවේදීතාව. ගර්භණී කාලයේ නොවේ."
+   ],
+   "trx": [
+    "වර්ණක ඇති කරන සංඥා අඩාල කළ හැක. සම මත ආලේපයට පමණි.",
+    "කුපිත වීමක් විය හැක. පෙති වෛද්‍ය නියමයෙන් පමණි."
+   ],
+   "koj": [
+    "වර්ණක නිපදවන tyrosinase එන්සයිමය මන්දගාමී කරයි.",
+    "ඇලර්ජි කුපිත වීමක් ඇති කළ හැක."
+   ],
+   "urea": [
+    "ජලය රඳවයි; වැඩි ප්‍රබලතා රළු සමද මෘදු කරයි.",
+    "පැළුණු සමේ දැවිල්ල ඇති කළ හැක."
+   ],
+   "emo": [
+    "Squalane සම මෘදු කරයි; dimethicone ජලය අඩුවීම පාලනය කරන තුනී පටලයක් සාදයි.",
+    "සාමාන්‍යයෙන් හොඳින් ඉවසයි."
+   ],
+   "pep": [
+    "සිනිඳු පෙනුමකට උදව් විය හැකි කෙටි ප්‍රෝටීන් දාම.",
+    "කුපිත වීම දුර්ලභයි; ප්‍රතිඵල මධ්‍යස්ථයි."
+   ],
+   "dan": [
+    "හිස්හොරි shampoo වල ඇති දිලීර නාශක හෝ පොතු අඩු කරන ද්‍රව්‍ය.",
+    "හිසකෙස් වියළි විය හෝ කුපිත විය හැක. ලේබලය අනුගමනය කරන්න."
+   ],
+   "min": [
+    "පාරම්පරික හිසකෙස් තුනීවීමේ සමහර වර්ග සඳහා ඖෂධයක්.",
+    "හදිසි හෝ තැනින් තැන වැටීම, 18ට අඩු, ගර්භණී හෝ කිරි දෙන අයට නොවේ. මුලදී කෙස් වැටීම සහ කුපිත වීම විය හැක."
+   ]
+  },
+  "p1": "මම ගර්භණීයි",
+  "p2": "මම කිරි දෙනවා",
+  "p3": "මට ඇලර්ජි තිබේ",
+  "pn": "ගර්භණී කාලය: retinoids (adapalene ඇතුළුව), hydroquinone හෝ minoxidil භාවිතා නොකරන්න. වෙනත් actives වලට පෙර වෛද්‍යවරයාගෙන් විමසන්න. Azelaic acid සාමාන්‍යයෙන් ආරක්ෂිත ලෙස සැලකේ.",
+  "bn": "කිරි දෙන කාලය: වෛද්‍යවරයා එකඟ නොවේ නම් retinoids සහ minoxidil වලින් වළකින්න. ඕනෑම ඖෂධයකට පෙර විමසන්න; ආලේප කළ තැන් දරුවාගෙන් ඈත් කර තබන්න.",
+  "an": "ඇලර්ජි: සම්පූර්ණ අමුද්‍රව්‍ය ලැයිස්තුව කියවා, සැක නම් ඖෂධවේදියෙකුගෙන් විමසන්න.",
+  "med": "💊 ඖෂධයකි: පළමුව ඖෂධවේදියෙකුගෙන් හෝ වෛද්‍යවරයෙකුගෙන් විමසන්න",
+  "g1": "✔ සම වෛද්‍ය මාර්ගෝපදේශ මගින් සහාය දක්වයි",
+  "g0": "සාක්ෂි තවම වෘත්තීය සමාලෝචනයක් බලාපොරොත්තුවෙන්",
+  "pro": "දරුණු, පැතිරෙන, වේදනාකාරී, කැළැල් ඇති කරන, හදිසි හෝ සුව නොවන්නේ නම් වෛද්‍යවරයෙකු හමුවන්න.",
+  "scalp": "හිස් කබලේ ගැටලුවකි: සම් වර්ගය සහ මුහුණේ routine අදාළ නොවේ.",
+  "note": {
+   "0": "Blackheads සහ whiteheads යනු comedonal කුරුලෑයි; රතු හෝ සැරව සහිත ඒවා දැවිල්ල සහිත කුරුලෑයි. ගැඹුරු හෝ කැළැල් ඇති කරන කුරුලෑ සඳහා වෛද්‍යවරයෙකු අවශ්‍යයි.",
+   "1": "සම අධික වර්ණක නිපදවන හෝ රඳවා ගන්නා විට පැල්ලම් ඇතිවේ. හිරු, දැවිල්ල සහ හෝමෝන වෙනස් හේතු වේ.",
+   "3": "වියළි සමේ තෙල් අඩුයි. Humectants ජලය එක් කරයි; emollients සහ barrier lipids ජලය අඩුවීම පාලනය කරයි.",
+   "6": "ජලය අඩුවීමෙන් ඇතිවන රේඛා තාවකාලිකයි. හිරු සහ වයස නිසා ඇතිවන ඒවා දිගුකල් පවතී.",
+   "7": "තෙල්, ජාන සහ වයස සිදුරු පෙනුමට බලපායි. කිසිම නිෂ්පාදනයක් සිදුරු ස්ථිරවම වසන්නේ නැත.",
+   "8": "තෙල් සහිත සමටත් සැහැල්ලු, non-comedogenic moisturiser එකක් අවශ්‍යයි.",
+   "9": "ජලය අඩු සම තෙල් සහිත අයටත් ඇතිවිය හැක. එය වියළි සමට සමාන නොවේ.",
+   "10": "පැතලි රතු හෝ දුඹුරු ලප, උස් හෝ වළ කැළැල් වලින් වෙනස්ය; කැළැල් සඳහා සම වෛද්‍යවරයෙකු හමුවන්න.",
+   "11": "හිසකෙස් වැටීමට ජාන, රෝග, යකඩ අඩුකම, තයිරොයිඩ් හෝ දරු ප්‍රසූතිය වැනි බොහෝ හේතු ඇත. පළමුව හේතුව සොයන්න. තෙල් සහ serum මගින් නැවත වැවීමක් සහතික නොවේ.",
+   "12": "හිස්හොරි shampoo හිස් කබලට ආලේප කර ලේබලයේ සඳහන් කාලය තබන්න. ඝන පැල්ලම් හෝ රතු බව වෙනත් තත්ත්වයක් විය හැක."
+  },
+  "dark": {
+   "note": "කළු පැල්ලම්වලට විවිධ හේතු ඇත: හිරු එළිය, දැවිල්ල (කුරුලෑ හෝ තුවාලයකට පසු) සහ හෝමෝන (melasma වැනි). අමුද්‍රව්‍යවලට වර්ණක නිපදවීම හෝ ඒවා මතුපිට සෛල වෙත යාම මන්දගාමී කළ හැක. වෙනසක් පෙනීමට සති හෝ මාස ගත වන අතර පුද්ගලයා අනුව වෙනස් වේ. බොහෝ පර්යේෂණ melasma පිළිබඳ බැවින් සෑම පැල්ලමකටම එකසේ අදාළ නොවිය හැක.",
+   "form": "නිෂ්පාදනයක් තේරීම: අදාළ අමුද්‍රව්‍යය සඳහන්, ආලෝකයෙන් හා වාතයෙන් ආරක්ෂා කරන ඇසුරුමක ඇති එක් leave-on නිෂ්පාදනයකින් ආරම්භ කරන්න.",
+   "ess": "අත්‍යවශ්‍ය",
+   "opt": "අමතර actives (සේදීමෙන් පසු, moisturiser ට පෙර)",
+   "more": "විස්තර සහ කොපමණ වාර ගණනක්",
+   "start": "වරකට එක් active එකක් එකතු කරන්න. නිෂ්පාදන ලේබලයට මුල් තැන දෙන්න. මේවා එකිනෙකට නොගැළපෙනවා නොවේ, නමුත් කිහිපයක් එකවර භාවිතයෙන් විශේෂයෙන් සංවේදී සම කුපිත විය හැක.",
+   "see": "පැල්ලමක් අලුත් හෝ වෙනස් වන, අක්‍රමවත්, ලේ ගලන හෝ කසන සුළු නම්, පැල්ලම් පැතිරෙන්නේ නම් හෝ මාස කිහිපයකින් සුවයක් නැත්නම් සම වෛද්‍යවරයෙකු හමුවන්න.",
+   "preg": "ආරක්ෂාව පිළිබඳ තොරතුරු සීමිත බැවින් ගර්භණී කාලයේදී tranexamic acid සහ kojic acid පූර්වාරක්ෂාවක් ලෙස සඟවා ඇත.",
+   "lab": [
+    "පිළිගත් මාර්ගෝපදේශ ඇත",
+    "සාක්ෂි ඇත",
+    "සත්‍යාපනය අපේක්ෂිතයි"
+   ],
+   "leg": "මෙම ලේබල පරීක්ෂා කළ මූලාශ්‍ර මත පදනම් වේ. තවම කිසිදු සම වෛද්‍යවරයෙකු හෝ ඖෂධවේදියෙකු මෙම පිටුව සමාලෝචනය කර නැත.",
+   "i": {
+    "sun": [
+     "UV සහ දෘශ්‍ය ආලෝකය වර්ණක උත්තේජනය කරයි. Broad-spectrum SPF 30+ පැල්ලම් තද වීම වැළැක්වීමට උදව් කරයි.",
+     "Iron oxides අඩංගු tinted නිෂ්පාදන දෘශ්‍ය ආලෝකයෙන් අමතර ආරක්ෂාවක් දෙයි.",
+     "සමහර filters දැවිල්ල ඇති කළ හැක. සංවේදී නම් patch test කරන්න.",
+     "හැම උදේකම. එළියේදී පැය 2කට වරක් පමණ සහ පිහිනීම හෝ අධික දහඩියෙන් පසු නැවත යොදන්න."
+    ],
+    "aza": [
+     "වර්ණක නිපදවන ප්‍රධාන එන්සයිමය වන tyrosinase මන්දගාමී කර දැවිල්ල සන්සුන් කරයි. කුරුලෑ ලප සහ melasma සඳහා ප්‍රයෝජනවත්ය.",
+     "Cream හෝ gel; cosmetic සහ ඖෂධ නිෂ්පාදනවල ප්‍රබලතා වෙනස් වේ.",
+     "මඳ දැවිල්ල, කැසීම හෝ වියළි බව. ගර්භණී කාලයේ සාමාන්‍යයෙන් පිළිගත හැකි ලෙස සැලකේ; එහෙත් වෛද්‍යවරයාට දන්වන්න.",
+     "ලේබලය අනුගමනය කරන්න, බොහෝවිට දිනකට එක් හෝ දෙවරක්. එක් වරකින් ආරම්භ කරන්න."
+    ],
+    "arb": [
+     "වර්ණක නිපදවන tyrosinase එන්සයිමය සමඟ තරඟ කිරීමට නිර්මාණය කර ඇත; පැල්ලම්වල පෙනුම මෘදු කළ හැක.",
+     "ආරක්ෂිත ඇසුරුමක leave-on serum එකක්.",
+     "කුපිත වීමක් විය හැක. ගර්භණී හා කිරි දෙන කාලය: තොරතුරු සීමිතයි, වෛද්‍යවරයාගෙන් විමසන්න.",
+     "ලේබලය අනුගමනය කරන්න."
+    ],
+    "nia": [
+     "වර්ණක කැටිති (melanosomes) මතුපිට සෛල වෙත යාම අඩු කර ආරක්ෂිත තට්ටුවට උදව් කරයි. වෙනස සාමාන්‍යයෙන් මධ්‍යස්ථයි.",
+     "බොහෝ සැහැල්ලු serum සහ cream වල භාවිතා වේ. වැඩි ප්‍රබලතාව සැමවිටම වඩා හොඳ නොවේ.",
+     "සමහරුන්ට රතු වීම හෝ දැවිල්ල.",
+     "ලේබලය අනුගමනය කරන්න, සාමාන්‍යයෙන් දිනකට එක් හෝ දෙවරක්."
+    ],
+    "vc": [
+     "වර්ණක ඇතිවීම අඩාල කළ හැකි antioxidant එකකි.",
+     "Pure ascorbic acid පිළිබඳ පර්යේෂණ වැඩියි, නමුත් ආම්ලික formula එකක් අවශ්‍ය අතර වාතය හා ආලෝකයෙන් ඔක්සිකරණය වේ. Derivatives (ethyl ascorbic acid හෝ ascorbyl glucoside වැනි) වඩා ස්ථායී, බොහෝවිට මෘදුයි, නමුත් සාක්ෂි අඩුයි.",
+     "Pure වර්ග දැවිල්ල ඇති කළ හැක. තද දුඹුරු වූ නිෂ්පාදනයක් ඉවත් කරන්න.",
+     "ලේබලය අනුගමනය කරන්න, සාමාන්‍යයෙන් උදේ එක් වරක්, sunscreen ට පෙර."
+    ],
+    "trx": [
+     "UV වැදුණු සමෙන් වර්ණක උත්තේජනය කරන සංඥා අඩාල කරන බව පෙනේ. පර්යේෂණ ප්‍රධාන වශයෙන් melasma පිළිබඳයි; තවත් අධ්‍යයන අවශ්‍යයි.",
+     "සම මත ආලේපයට පමණි. පෙති යනු ලේ කැටි ගැසීම වැනි අවදානම් ඇති, වෛද්‍ය නියමයෙන් පමණක් ගන්නා වෙනම ප්‍රතිකාරයකි.",
+     "මඳ කුපිත වීම. ගර්භණී හා කිරි දෙන කාලය: පළමුව වෛද්‍යවරයාගෙන් විමසන්න.",
+     "ලේබලය අනුගමනය කරන්න."
+    ],
+    "koj": [
+     "Tyrosinase ට අවශ්‍ය තඹ බැඳ තබා වර්ණක නිපදවීම මන්දගාමී කරයි.",
+     "බොහෝවිට වෙනත් අමුද්‍රව්‍ය සමඟ යොදයි; ආරක්ෂිත ඇසුරුම් තෝරන්න.",
+     "ඇලර්ජි සම් දැවිල්ල ඇති කළ හැක. රතු වී හෝ කසන්නේ නම් නවත්වන්න. ගර්භණී හා කිරි දෙන කාලය: පළමුව වෛද්‍යවරයාගෙන් විමසන්න.",
+     "ලේබලය අනුගමනය කරන්න. දිනක් හැර දිනකින් ආරම්භ කරන්න."
+    ]
+   }
+  },
+  "credit": [
+   "මාර්ගෝපදේශය සකස් කළේ",
+   "NaturaChem නිර්මාතෘ",
+   "රසායන විද්‍යා උපාධි අපේක්ෂක",
+   "BSc (Hons) in Chemical Science – දැනට හදාරමින්",
+   "රසායන විද්‍යාවෙන් පෙළඹුණු අධ්‍යාපනික මුලපිරීමකි."
+  ]
+ },
+ "ta": {
+  "dm": "எங்கள் manual guide வேண்டுமா? NaturaChem community-க்கு DM செய்யுங்கள்.",
+  "ol": "வேறு பிரச்சனை? இங்கே தட்டச்சு செய்யுங்கள்",
+  "ob": "பார்",
+  "un": "இந்தப் பிரச்சனையை எங்களால் பொருத்த முடியவில்லை. உதவிக்கு Instagram-இல் NaturaChem-க்கு செய்தி அனுப்புங்கள்.",
+  "se": "புதிய பொருட்களைப் பயன்படுத்தும் முன் தோல் மருத்துவர் அல்லது மருத்துவரைச் சந்தியுங்கள்.",
+  "a": "1. உங்கள் சரும வகை",
+  "b": "2. உங்கள் பிரச்சனை",
+  "s": [
+   "எண்ணெய்",
+   "வறண்ட",
+   "கலவை",
+   "உணர்திறன்",
+   "சாதாரண"
+  ],
+  "c": [
+   "பருக்கள்",
+   "கரும்புள்ளிகள்",
+   "வெயிலால் கருமை",
+   "வறட்சி",
+   "பொலிவின்மை",
+   "சீரற்ற சரும நிறம்",
+   "மெல்லிய கோடுகள்",
+   "திறந்த துளைகள்",
+   "எண்ணெய் சருமம்",
+   "நீரிழந்த சருமம்",
+   "பருத் தழும்புகள்",
+   "முடி உதிர்தல்",
+   "பொடுகு"
+  ],
+  "pl": "நான் கர்ப்பமாக / தாய்ப்பால் கொடுப்பவராக உள்ளேன், அல்லது ஒவ்வாமை உள்ளது",
+  "pick": "உங்கள் பொருட்கள் மற்றும் வழிகாட்டியைப் பார்க்க சரும வகை, பிரச்சனையைத் தேர்ந்தெடுங்கள்.",
+  "prod": "உங்களுக்கான பொருட்கள்",
+  "guide": "உங்கள் வழிகாட்டி",
+  "am": "காலை",
+  "pm": "இரவு",
+  "n2": "வாரத்திற்கு 2 இரவுகள்",
+  "warn": "⚠️ இந்தப் பொருட்களைப் பயன்படுத்தும் முன் மருத்துவர் அல்லது மருந்தாளரிடம் கேளுங்கள்.",
+  "d": "இது பொதுவான தகவல், மருத்துவ ஆலோசனை அல்ல.",
+  "home": "← NaturaChem முகப்பு",
+  "irr": "என் சருமம் இப்போது எரிச்சலாக, புண்ணாக அல்லது காந்தலாக உள்ளது",
+  "young": "எனக்கு 18 வயதுக்குக் கீழ்",
+  "cl": "மென்மையான cleanser",
+  "tr": "சிகிச்சை serum (விருப்பம்)",
+  "mo": "Moisturiser",
+  "su": "Sunscreen (காலை)",
+  "none": "எங்கள் தயாரிப்புப் பரிந்துரைகள் தற்போது மதிப்பாய்வில் உள்ளன. உங்களுக்கேற்ற தயாரிப்பைத் தேர்வுசெய்ய NaturaChem குழுவைத் தொடர்புகொள்ளுங்கள்.",
+  "edu": "• ஒரு நேரத்தில் ஒரு புதிய தயாரிப்பை மட்டும் அறிமுகப்படுத்துங்கள்.\n• Patch test எரிச்சல் வாய்ப்பைக் கண்டறிய உதவலாம்; ஆனால் எந்த எதிர்விளைவும் வராது என்று உறுதியளிக்காது.\n• பலன்கள் ஒவ்வொருவருக்கும் மாறுபடும்; சில வாரங்கள் ஆகலாம்.\n• வெளியே இருக்கும்போது சுமார் இரண்டு மணிநேரத்திற்கு ஒருமுறையும், நீச்சல் அல்லது அதிக வியர்வைக்குப் பிறகும் sunscreen-ஐ மீண்டும் தடவுங்கள்.\n• வலி, ஆழமான, நீடிக்கும் அல்லது பரவும் சருமப் பிரச்சனைகளுக்குத் தோல் மருத்துவரை அணுகுங்கள்.",
+  "err": "பொருட்களை ஏற்றுவதில் பிழை. பொது வழிகாட்டி இன்னும் செயல்படும்.",
+  "forYou": "உங்கள் தேர்வுக்கான குறிப்புகள்",
+  "skin": [
+   "எண்ணெய் சருமத்துக்கு: இலகுவான gel, fluid, non-comedogenic தயாரிப்புகள்.",
+   "வறண்ட சருமத்துக்கு: humectants, barrier lipids கொண்ட cream.",
+   "கலவை சருமத்துக்கு: இலகுவான lotion; வறண்ட பகுதிகளில் மட்டும் அடர்த்தியான cream.",
+   "உணர்திறன் சருமத்துக்கு: வாசனையற்ற, குறைந்த actives கொண்டவை.",
+   "சாதாரண சருமத்துக்கு: வசதியான lotion; தேவைப்பட்டால் மட்டும் actives."
+  ],
+  "how": {
+   "cl": "வியர்வை, எண்ணெய், sunscreen ஆகியவற்றை நீக்கும். ஈரமான சருமத்தில் மென்மையாக மசாஜ் செய்து, கழுவி, ஒற்றி எடுங்கள்.",
+   "mo": "சருமம் ஈரப்பதத்தைத் தக்கவைக்கவும் பாதுகாப்பு அடுக்குக்கும் உதவும். கழுவிய பின் மெல்லியதாகத் தடவுங்கள்.",
+   "su": "வெயில் பாதிப்பிலிருந்து பாதுகாக்கும். SPF 30 அல்லது அதற்கு மேற்பட்ட broad-spectrum sunscreen-ஐ காலையில் கடைசிப் படியாக, லேபிளில் குறிப்பிட்ட நேரத்தில் தடவுங்கள்.",
+   "tr": "விருப்பத்திற்குரிய கூடுதல் படி. லேபிளைப் பின்பற்றி மெதுவாகத் தொடங்குங்கள்."
+  },
+  "tag": "போக்குகளால் அல்ல, அறிவியலால் தேர்ந்தெடுக்கப்பட்ட சருமப் பராமரிப்பு.",
+  "lookH": "எந்தப் பொருட்களைத் தேட வேண்டும், ஏன்",
+  "careH": "கவனமாக இருங்கள்",
+  "sens": "உணர்திறன் சருமம்: அதிகபட்சம் ஒரு active, தொடக்கத்தில் வாரத்தில் சில முறை. காந்தல் அல்லது சிவப்பு நீடித்தால் நிறுத்துங்கள்.",
+  "dry": "வறண்ட சருமம்: acids, பரு actives மேலும் வறட்சியாக்கலாம். Moisturiser தடவி மெதுவாகச் செல்லுங்கள்.",
+  "preg": "கர்ப்பம் அல்லது தாய்ப்பால் காலம்: retinol அல்லது பிற retinoids, hydroquinone பயன்படுத்த வேண்டாம். Salicylic acid, benzoyl peroxide அல்லது வேறு active-க்கு முன் மருத்துவரிடம் கேளுங்கள்.",
+  "alg": "ஒவ்வாமை: எதையும் பயன்படுத்தும் முன் வாசனைப் பொருள் உட்பட முழுப் பொருள் பட்டியலையும் படியுங்கள்.",
+  "src": "கர்ப்பமும் பரு பொருட்களும்: American Academy of Dermatology",
+  "start": "தொடங்கும் முறை: ஒரு நேரத்தில் ஒரு புதிய active, வாரத்தில் 2–3 முறை (AHA ஒருமுறை); வசதியாக இருந்தால் மட்டும் கூட்டுங்கள். வரிசை: cleanser, serum, moisturiser, காலையில் இறுதியாக sunscreen.",
+  "warn2": "Scrubs, பருக்களைக் கிள்ளுதல், லேபிள் இல்லாத அல்லது “உடனடி வெண்மை” cream-களைத் தவிருங்கள்; அவற்றில் தீங்கான பொருட்கள் இருக்கலாம்.",
+  "ing": {
+   "sa": [
+    "எண்ணெயில் கரைவதால் எண்ணெய்த் துளைகளுக்குள் செயல்பட்டு, அடைக்கும் இறந்த செல்களைத் தளர்த்தும். Face wash-ஐ விட leave-on தயாரிப்புகள் சருமத்தில் நீண்ட நேரம் இருக்கும்.",
+    "வறட்சி அல்லது காந்தல் ஏற்படலாம். Aspirin அல்லது salicylate ஒவ்வாமை இருந்தால் தவிருங்கள். Retinol அல்லது AHA உடன் ஒரே நேரத்தில் தொடங்க வேண்டாம்."
+   ],
+   "bpo": [
+    "ஆக்சிஜனை வெளியிட்டு பரு பாக்டீரியாவைக் குறைக்கும். குறைந்த வலிமையை சருமம் எளிதில் தாங்கலாம்.",
+    "வறட்சி, காந்தல், அரிதாக ஒவ்வாமை. துண்டு, துணிகளின் நிறத்தை வெளுக்கும். Tretinoin போன்ற சில retinoids-ஐச் சிதைக்கலாம்."
+   ],
+   "aza": [
+    "துளை அடைப்பைக் குறைத்து, சிவப்பைத் தணித்து, அதிக நிறமி உருவாவதை மெதுவாக்கும். பருக்கள், அவற்றின் தழும்புகளுக்கு ஏற்றதாக இருக்கலாம்.",
+    "தொடக்கத்தில் சிறு குத்தல் அல்லது அரிப்பு இருக்கலாம்."
+   ],
+   "nia": [
+    "நிறமி சருமத்தின் மேற்பரப்புக்கு நகர்வதைக் குறைத்து, பாதுகாப்பு அடுக்குக்கு உதவும். எண்ணெய்ப் பசையையும் குறைக்கலாம்.",
+    "பொதுவாகத் தாங்கப்படும். வலுவான தயாரிப்புகள் சிலருக்குச் சிவப்பை ஏற்படுத்தலாம்."
+   ],
+   "arb": [
+    "நிறமி உருவாக்கும் tyrosinase நொதியை மெதுவாக்கும். கரும்புள்ளிகளில் படிப்படியாகச் செயல்படும்.",
+    "பல வாரத் தொடர் பயன்பாடும் தினசரி sunscreen-உம் தேவை. எரிச்சல் வந்தால் நிறுத்துங்கள்."
+   ],
+   "vc": [
+    "நிறமி உருவாவதை மெதுவாக்கி collagen-க்கு உதவும் antioxidant. Pure ascorbic acid-க்கு அமிலத்தன்மையுள்ள, நன்கு மூடிய formula தேவை. Derivatives பெரும்பாலும் மென்மையானவை, ஆனால் ஆய்வுகள் குறைவு.",
+    "காந்தல் ஏற்படலாம். அடர் பழுப்பாக மாறினால் மாற்றுங்கள்."
+   ],
+   "ret": [
+    "சருமத்தில் செயல்வடிவமாக மாறி, செல் புதுப்பித்தலை வேகப்படுத்தி collagen-க்கு உதவும். ஒளி புகாத, நன்கு மூடிய பொதியைத் தேர்ந்தெடுங்கள்.",
+    "இரவில் மட்டும். வறட்சி, தோல் உரிதல் பொதுவானது. கர்ப்பம், தாய்ப்பால் காலம் அல்லது 18-க்குக் கீழ் வேண்டாம். Acids உடன் தொடங்க வேண்டாம்."
+   ],
+   "aha": [
+    "மேற்பரப்பு இறந்த செல்களைத் தளர்த்தி மென்மையான தோற்றம் தரும், நீரில் கரையும் acids.",
+    "வெயில் உணர்திறனைக் கூட்டும், எரிச்சலூட்டலாம். வாரம் ஒருமுறை தொடங்குங்கள்; retinol பயன்படுத்தும் இரவில் வேண்டாம்."
+   ],
+   "hum": [
+    "சருமத்தின் வெளி அடுக்கில் நீரை ஈர்க்கும் humectants. நீரைத் தக்கவைக்க பின் moisturiser தடவுங்கள்.",
+    "எரிச்சல் அரிது."
+   ],
+   "cer": [
+    "Ceramides பாதுகாப்பு அடுக்கின் இயற்கைக் கொழுப்புகளை நிரப்பும்; petrolatum நீர் இழப்பைக் குறைக்கும்.",
+    "பரு வரும் சருமத்தில் அடர்த்தியான தயாரிப்புகள் கனமாக இருக்கலாம்."
+   ],
+   "pan": [
+    "சருமத்தில் vitamin B5 ஆக மாறி, நீரைத் தக்கவைத்து, சருமத்தைத் தணிக்கும்.",
+    "ஒவ்வாமை அரிது."
+   ],
+   "sun": [
+    "UV filters தழும்புகளைக் கருமையாக்கும், சருமத்தை முதிரச் செய்யும் கதிர்களை உறிஞ்சும் அல்லது பிரதிபலிக்கும். Iron oxides கொண்ட tinted sunscreen காணும் ஒளிக்கு எதிராகவும் உதவும்.",
+    "சில filters காந்தலாம். உணர்திறன் சருமத்துக்கு mineral formula ஏற்றதாக இருக்கலாம்."
+   ],
+   "zn": [
+    "சரும எண்ணெயைக் குறைக்க உதவக்கூடிய zinc உப்பு.",
+    "சிறு எரிச்சல் வரலாம்."
+   ],
+   "ada": [
+    "துளை அடைப்பு, அழற்சிப் பருக்களைத் தடுக்க உதவும் retinoid மருந்து.",
+    "வறட்சி, வெயில் உணர்திறன். கர்ப்பத்தில் வேண்டாம்."
+   ],
+   "trx": [
+    "நிறமியைத் தூண்டும் சைகைகளைத் தடுக்கலாம். சருமத்தில் தடவ மட்டும்.",
+    "எரிச்சல் வரலாம். மாத்திரைகள் மருத்துவர் பரிந்துரையில் மட்டும்."
+   ],
+   "koj": [
+    "நிறமி உருவாக்கும் tyrosinase நொதியை மெதுவாக்கும்.",
+    "ஒவ்வாமை எரிச்சல் ஏற்படலாம்."
+   ],
+   "urea": [
+    "நீரைத் தக்கவைக்கும்; அதிக வலிமை சொரசொரப்பையும் மென்மையாக்கும்.",
+    "வெடித்த சருமத்தில் காந்தலாம்."
+   ],
+   "emo": [
+    "Squalane சருமத்தை மென்மையாக்கும்; dimethicone நீர் இழப்பைக் குறைக்கும் மெல்லிய படலம் அமைக்கும்.",
+    "பொதுவாகத் தாங்கப்படும்."
+   ],
+   "pep": [
+    "மென்மையான தோற்றத்துக்கு உதவக்கூடிய சிறு புரதச் சங்கிலிகள்.",
+    "எரிச்சல் அரிது; பலன் மிதமானது."
+   ],
+   "dan": [
+    "பொடுகு shampoo-களில் உள்ள பூஞ்சை எதிர்ப்பு அல்லது செதில் குறைக்கும் பொருட்கள்.",
+    "முடி வறளலாம் அல்லது எரிச்சல் வரலாம். லேபிளைப் பின்பற்றுங்கள்."
+   ],
+   "min": [
+    "சில வகை மரபுவழி முடி மெலிவுக்கான மருந்து.",
+    "திடீர் அல்லது திட்டுத்திட்டான உதிர்வு, 18-க்குக் கீழ், கர்ப்பம், தாய்ப்பால் காலத்தில் வேண்டாம். தொடக்கத்தில் உதிர்வு, எரிச்சல் வரலாம்."
+   ]
+  },
+  "p1": "நான் கர்ப்பமாக உள்ளேன்",
+  "p2": "நான் தாய்ப்பால் கொடுக்கிறேன்",
+  "p3": "எனக்கு ஒவ்வாமை உள்ளது",
+  "pn": "கர்ப்பம்: retinoids (adapalene உட்பட), hydroquinone, minoxidil பயன்படுத்த வேண்டாம். பிற actives-க்கு முன் மருத்துவரிடம் கேளுங்கள். Azelaic acid பொதுவாகப் பாதுகாப்பானதாகக் கருதப்படுகிறது.",
+  "bn": "தாய்ப்பால் காலம்: மருத்துவர் ஒப்புக்கொள்ளாமல் retinoids, minoxidil வேண்டாம். எந்த மருந்துக்கும் முன் கேளுங்கள்; தடவிய பகுதி குழந்தை மீது படாமல் பாருங்கள்.",
+  "an": "ஒவ்வாமை: முழுப் பொருள் பட்டியலைப் படித்து, சந்தேகமெனில் மருந்தாளரிடம் கேளுங்கள்.",
+  "med": "💊 மருந்து: முதலில் மருந்தாளர் அல்லது மருத்துவரிடம் கேளுங்கள்",
+  "g1": "✔ தோல் மருத்துவ வழிகாட்டுதலின் ஆதரவு உள்ளது",
+  "g0": "சான்று இன்னும் நிபுணர் மதிப்பாய்வுக்காக உள்ளது",
+  "pro": "கடுமையான, பரவும், வலியுள்ள, வடு உண்டாக்கும், திடீர் அல்லது குணமாகாத நிலையில் மருத்துவரை அணுகுங்கள்.",
+  "scalp": "தலைத்தோல் பிரச்சனை: சரும வகையும் முகப் பராமரிப்பும் பொருந்தாது.",
+  "note": {
+   "0": "Blackheads, whiteheads என்பவை comedonal பருக்கள்; சிவந்த அல்லது சீழ் உள்ளவை அழற்சிப் பருக்கள். ஆழமான, வடு உண்டாக்கும் பருக்களுக்கு மருத்துவர் தேவை.",
+   "1": "சருமம் அதிக நிறமியை உருவாக்கும் அல்லது தக்கவைக்கும்போது புள்ளிகள் வரும். வெயில், அழற்சி, ஹார்மோன் வெவ்வேறு காரணங்கள்.",
+   "3": "வறண்ட சருமத்தில் எண்ணெய் குறைவு. Humectants நீர் சேர்க்கும்; emollients, barrier lipids நீர் இழப்பைக் குறைக்கும்.",
+   "6": "நீரிழப்புக் கோடுகள் தற்காலிகமானவை. வெயில், வயதால் வருபவை நீடிக்கும்.",
+   "7": "எண்ணெய், மரபு, வயது துளைத் தோற்றத்தைப் பாதிக்கும். எந்தப் பொருளும் துளைகளை நிரந்தரமாக மூடாது.",
+   "8": "எண்ணெய் சருமத்துக்கும் இலகுவான, non-comedogenic moisturiser தேவை.",
+   "9": "நீரிழந்த சருமம் எண்ணெய் சருமத்துக்கும் வரலாம். இது வறண்ட சருமம் அல்ல.",
+   "10": "தட்டையான சிவப்பு அல்லது பழுப்புத் தழும்புகள், மேடு பள்ள வடுக்களிலிருந்து வேறுபட்டவை; வடுக்களுக்குத் தோல் மருத்துவர் தேவை.",
+   "11": "மரபு, நோய், இரும்புக்குறைபாடு, தைராய்டு, பிரசவம் எனப் பல காரணங்கள். முதலில் காரணத்தைக் கண்டறியுங்கள். எண்ணெய், serum முடி வளர்ச்சியை உறுதி செய்யாது.",
+   "12": "பொடுகு shampoo-வைத் தலைத்தோலில் தடவி, லேபிள் கூறும் நேரம் வைத்திருங்கள். தடித்த திட்டுகள் அல்லது சிவப்பு வேறு நிலையாக இருக்கலாம்."
+  },
+  "dark": {
+   "note": "கரும்புள்ளிகளுக்குப் பல காரணங்கள்: வெயில், அழற்சி (பரு அல்லது காயத்துக்குப் பின்), ஹார்மோன் (melasma போன்றவை). பொருட்கள் நிறமி உருவாவதை அல்லது அது மேற்பரப்புச் செல்களுக்குச் செல்வதை மெதுவாக்கலாம். மாற்றம் தெரிய வாரங்கள் அல்லது மாதங்கள் ஆகும்; ஒவ்வொருவருக்கும் மாறுபடும். பெரும்பாலான ஆய்வுகள் melasma பற்றியவை; எல்லாப் புள்ளிகளுக்கும் சமமாகப் பொருந்தாமல் போகலாம்.",
+   "form": "தயாரிப்புத் தேர்வு: அந்தப் பொருள் குறிப்பிடப்பட்ட, ஒளி மற்றும் காற்றிலிருந்து காக்கும் பொதியில் உள்ள ஒரே ஒரு leave-on தயாரிப்பில் தொடங்குங்கள்.",
+   "ess": "அவசியம்",
+   "opt": "விருப்ப actives (கழுவிய பின், moisturiser-க்கு முன்)",
+   "more": "விவரங்களும் பயன்பாட்டு அளவும்",
+   "start": "ஒரு நேரத்தில் ஒரு active சேர்க்கவும். தயாரிப்பு லேபிளே முதன்மை. இவை தானாகவே ஒன்றோடொன்று பொருந்தாதவை அல்ல; ஆனால் பலவற்றைச் சேர்த்தால், குறிப்பாக உணர்திறன் சருமத்தில், எரிச்சல் வரலாம்.",
+   "see": "புள்ளி புதிதாகவோ மாறுவதாகவோ, ஒழுங்கற்றதாகவோ, இரத்தம் வருவதாகவோ, அரிப்பதாகவோ இருந்தால், திட்டுகள் பரவினால் அல்லது சில மாதங்களில் முன்னேற்றம் இல்லையெனில் தோல் மருத்துவரை அணுகுங்கள்.",
+   "preg": "பாதுகாப்புத் தகவல் குறைவாக இருப்பதால், கர்ப்ப காலத்தில் tranexamic acid, kojic acid முன்னெச்சரிக்கையாக மறைக்கப்பட்டுள்ளன.",
+   "lab": [
+    "நிறுவப்பட்ட வழிகாட்டுதல்",
+    "சான்றுகள் உள்ளன",
+    "சரிபார்ப்பு நிலுவையில்"
+   ],
+   "leg": "இந்தக் குறியீடுகள் சரிபார்த்த ஆதாரங்களின் அடிப்படையிலானவை. இப்பக்கத்தை இன்னும் எந்தத் தோல் மருத்துவரோ மருந்தாளரோ மதிப்பாய்வு செய்யவில்லை.",
+   "i": {
+    "sun": [
+     "UV, காணும் ஒளி நிறமியைத் தூண்டும். Broad-spectrum SPF 30+ புள்ளிகள் கருமையாவதைத் தடுக்க உதவும்.",
+     "Iron oxides கொண்ட tinted தயாரிப்புகள் காணும் ஒளிக்கு எதிராகக் கூடுதல் பாதுகாப்புத் தரும்.",
+     "சில filters காந்தலாம். உணர்திறன் எனில் patch test செய்யுங்கள்.",
+     "தினமும் காலை. வெளியே சுமார் 2 மணிநேரத்துக்கு ஒருமுறையும், நீச்சல் அல்லது அதிக வியர்வைக்குப் பின்னும் மீண்டும் தடவுங்கள்."
+    ],
+    "aza": [
+     "நிறமி உருவாக்கும் முக்கிய நொதியான tyrosinase-ஐ மெதுவாக்கி அழற்சியைத் தணிக்கும். பருத் தழும்புகள், melasma-க்குப் பயனுள்ளது.",
+     "Cream அல்லது gel; அழகுசாதன, மருந்துத் தயாரிப்புகளின் வலிமை வேறுபடும்.",
+     "குத்தல், அரிப்பு அல்லது வறட்சி. கர்ப்பத்தில் பொதுவாக ஏற்கத்தக்கதாகக் கருதப்படுகிறது; இருப்பினும் மருத்துவரிடம் சொல்லுங்கள்.",
+     "லேபிளைப் பின்பற்றுங்கள், பெரும்பாலும் தினமும் ஒன்று அல்லது இருமுறை. ஒருமுறையில் தொடங்குங்கள்."
+    ],
+    "arb": [
+     "நிறமி உருவாக்கும் tyrosinase நொதியுடன் போட்டியிடும்படி வடிவமைக்கப்பட்டது; புள்ளிகளின் தோற்றத்தை மென்மையாக்கலாம்.",
+     "பாதுகாப்பான பொதியில் leave-on serum.",
+     "எரிச்சல் வரலாம். கர்ப்பம், தாய்ப்பால்: தகவல் குறைவு, மருத்துவரிடம் கேளுங்கள்.",
+     "லேபிளைப் பின்பற்றுங்கள்."
+    ],
+    "nia": [
+     "நிறமித் துகள்கள் (melanosomes) மேற்பரப்புச் செல்களுக்குச் செல்வதைக் குறைத்து பாதுகாப்பு அடுக்குக்கு உதவும். மாற்றம் பொதுவாக மிதமானது.",
+     "பல இலகுவான serum, cream-களில் உள்ளது. அதிக வலிமை எப்போதும் சிறந்ததல்ல.",
+     "சிலருக்குச் சிவப்பு அல்லது காந்தல்.",
+     "லேபிளைப் பின்பற்றுங்கள், பொதுவாகத் தினமும் ஒன்று அல்லது இருமுறை."
+    ],
+    "vc": [
+     "நிறமி உருவாவதைத் தடுக்கக்கூடிய antioxidant.",
+     "Pure ascorbic acid பற்றி ஆய்வுகள் அதிகம்; ஆனால் அமிலத்தன்மையுள்ள formula தேவை, காற்று, ஒளியால் ஆக்சிஜனேற்றமடையும். Derivatives (ethyl ascorbic acid, ascorbyl glucoside போன்றவை) நிலையானவை, பெரும்பாலும் மென்மையானவை; சான்றுகள் குறைவு.",
+     "Pure வடிவங்கள் காந்தலாம். அடர் பழுப்பான தயாரிப்பை மாற்றுங்கள்.",
+     "லேபிளைப் பின்பற்றுங்கள், பொதுவாகக் காலையில் ஒருமுறை, sunscreen-க்கு முன்."
+    ],
+    "trx": [
+     "UV பட்ட சருமத்திலிருந்து நிறமியைத் தூண்டும் சைகைகளைத் தடுப்பதாகத் தெரிகிறது. ஆய்வுகள் முக்கியமாக melasma பற்றியவை; மேலும் ஆய்வுகள் தேவை.",
+     "சருமத்தில் தடவ மட்டும். மாத்திரைகள், இரத்த உறைவு போன்ற அபாயங்கள் கொண்ட, மருத்துவர் பரிந்துரையில் மட்டுமான வேறு சிகிச்சை.",
+     "சிறு எரிச்சல். கர்ப்பம், தாய்ப்பால்: முதலில் மருத்துவரிடம் கேளுங்கள்.",
+     "லேபிளைப் பின்பற்றுங்கள்."
+    ],
+    "koj": [
+     "Tyrosinase-க்குத் தேவையான தாமிரத்தைப் பிணைத்து நிறமி உருவாவதை மெதுவாக்கும்.",
+     "பெரும்பாலும் பிற பொருட்களுடன் சேர்க்கப்படும்; பாதுகாப்பான பொதியைத் தேர்ந்தெடுங்கள்.",
+     "ஒவ்வாமைத் தோல் அழற்சி ஏற்படலாம். சிவப்பு அல்லது அரிப்பு வந்தால் நிறுத்துங்கள். கர்ப்பம், தாய்ப்பால்: முதலில் மருத்துவரிடம் கேளுங்கள்.",
+     "லேபிளைப் பின்பற்றுங்கள். ஒரு நாள் விட்டு ஒரு நாள் தொடங்குங்கள்."
+    ]
+   }
+  },
+  "credit": [
+   "வழிகாட்டுதலை உருவாக்கியவர்",
+   "NaturaChem நிறுவனர்",
+   "வேதியியல் இளநிலை மாணவர்",
+   "BSc (Hons) in Chemical Science – தற்போது பயின்று வருகிறார்",
+   "வேதியியலால் ஈர்க்கப்பட்ட ஒரு கல்வி முயற்சி."
+  ]
+ }
+};
+// Pure recommendation + safety logic. Skin: 0 oily,1 dry,2 combination,3 sensitive,4 normal. Concern: 0 pimples,1 dark spots,2 tanning,3 dryness,4 dullness,5 uneven tone,6 fine lines,7 open pores
+const NAMES={"sa": "Salicylic acid (BHA)", "bpo": "Benzoyl peroxide", "aza": "Azelaic acid", "nia": "Niacinamide", "arb": "Alpha arbutin", "vc": "Vitamin C", "ret": "Retinol", "aha": "AHAs (lactic, glycolic acid)", "hum": "Glycerin + hyaluronic acid", "cer": "Ceramides + petrolatum", "pan": "Panthenol (pro-vitamin B5)", "sun": "Broad-spectrum SPF 30+", "zn": "Zinc PCA", "ada": "Adapalene", "trx": "Tranexamic acid (topical)", "koj": "Kojic acid", "urea": "Urea", "emo": "Squalane, dimethicone", "pep": "Peptides", "dan": "Ketoconazole, selenium sulfide, zinc pyrithione", "min": "Minoxidil"};
+const MAP=[["sa", "bpo", "aza", "nia", "zn", "ada"], ["sun", "aza", "arb", "nia", "vc", "trx", "koj"], ["sun", "vc", "nia", "arb"], ["hum", "cer", "pan", "urea", "emo"], ["vc", "nia", "aha", "sun"], ["sun", "aza", "nia", "vc", "trx"], ["sun", "ret", "pep", "nia", "hum"], ["sa", "nia", "ret", "hum"], ["nia", "zn", "sa", "hum"], ["hum", "pan", "cer"], ["sun", "aza", "nia", "ret", "vc"], ["min"], ["dan", "sa"]];
+const SERIOUS=/pain|rash|itch|burn|swell|swollen|bleed|cyst|allerg|eczema|psoria|infect|fung|wound|sore|blister|spreading|වේදනා|කැසි|දැවි|ඉදිම|வலி|அரிப்பு|எரிச்ச|வீக்க/i;
+const KEYS=[/pimple|acne|breakout|blackhead|oily|කුරුලෑ|තෙල්|பரு|எண்ணெய்/i,/dark ?spot|mark|pigment|blemish|පැල්ලම්|புள்ளி|தழும்பு/i,/\btan(ned|ning)?\b|sun ?burn|අව්ව|வெயில்/i,/\bdry|dryness|flak|වියළි|வறண்ட|வறட்சி/i,/dull|glow|අඳුරු|பொலிவ/i,/uneven|skin ?tone|අසමාන|சீரற்ற/i];
+const PREG=/pregnan|ගර්භ|கர்ப்ப/i,BF=/breast ?feed|nursing|කිරි දෙ|தாய்ப்பால்/i;
+function readText(t){
+  const sc=/dandruff|හිස්හොරි|பொடுகு/i.test(t)&&!/pain|bleed|swell|infect|sore|wound|blister|වේදනා|வலி/i.test(t)?12:null;
+  const n=sc??[[11,/hair ?(fall|loss|thinning)|හිසකෙස්|කෙස් වැටී|முடி/i],[10,/(acne|pimple) ?(mark|scar)|post.?acne|කුරුලෑ ලප|பருத் தழும்பு/i],[9,/dehydrat|ජලය අඩු|நீரிழ/i],[8,/oily|තෙල්|எண்ணெய்/i]].find(x=>x[1].test(t))?.[0];
+  if(n!==undefined&&(n>=11||!SERIOUS.test(t)))return{concern:n,preg:PREG.test(t),bf:BF.test(t),alg:false};
+  return{preg:PREG.test(t),bf:BF.test(t),alg:/allerg|ඇලර්ජි|ஒவ்வாமை/i.test(t),concern:SERIOUS.test(t)?'serious':/wrinkle|fine ?lines?|ag(e)?ing|රේඛා|රැලි|சுருக்க|கோடு/i.test(t)?6:/\bpores?\b|සිදුරු|துளை/i.test(t)?7:KEYS.findIndex(k=>k.test(t))}}
+function recommend(q,products,rules){
+  if(q.irritated||q.concern==='serious')return{stop:'se'};
+  if(q.concern===-1&&q.typed)return{stop:'un'};
+  if(q.skin<0||q.concern<0)return{stop:'pick'};
+  const gentle=q.skin===1||q.skin===3||q.concern===3;
+  const tags=[String(q.concern),q.skin===3&&'sensitive',gentle&&'gentle',q.skin===0&&'oily','default'].filter(Boolean);
+  const ok=id=>products.find(p=>p.id===id&&p.approved===true&&p.inciStatus==='verified');
+  const pick=role=>{const r=rules[role]||{};const t=tags.find(t=>r[t]);return t?r[t].map(ok).find(Boolean):undefined};
+  const noActives=q.care||q.young||q.concern===3||(q.concern===2&&gentle);
+  const steps=['cl',noActives?null:'tr','mo','su'].filter(Boolean).map(role=>({role,product:q.care?undefined:pick(role)}));
+  return{steps,warn:q.care||q.young,exfoliant:!noActives&&q.concern===2};
+}
+const $=i=>document.getElementById(i);
+const q={skin:-1,concern:-1,typed:false};
+let lg='en',products=[],rules={
+ "cl": {
+  "oily": [],
+  "default": []
+ },
+ "tr": {
+  "0": [],
+  "1": [],
+  "2": []
+ },
+ "mo": {
+  "sensitive": [],
+  "default": []
+ },
+ "su": {
+  "2": [],
+  "sensitive": [],
+  "gentle": [],
+  "oily": [],
+  "default": []
+ }
+},failed=false,page=1;
+const MED=['ada','dan','min'],GUIDE={0:['sa','bpo','aza','ada'],10:['aza'],12:['dan','sa']};
+const add=(tag,text,parent)=>{const e=document.createElement(tag);e.textContent=text;parent.appendChild(e);return e};
+function chips(box,names,sel,fn){box.textContent='';names.forEach((n,i)=>{const b=add('button',n,box);b.type='button';b.setAttribute('aria-pressed',i===sel);b.onclick=()=>{fn(i);show()}})}
+function show(){
+  const u=L[lg];document.documentElement.lang=lg;
+  chips($('l'),['English','සිංහල','தமிழ்'],Object.keys(L).indexOf(lg),i=>lg=Object.keys(L)[i]);
+  for(const [id,k] of Object.entries({home:'home',a:'a',b:'b',ol:'ol',ob:'ob',p1:'p1',p2:'p2',p3:'p3',il:'irr',yl:'young',edu:'edu',dm:'dm',d:'d',tag:'tag',src:'src'}))$(id).textContent=u[k];
+  const scalp=q.concern>=11;$('skincard').hidden=scalp;
+  chips($('s'),u.s,q.skin,i=>q.skin=i);
+  chips($('c'),u.c,q.concern,i=>{q.concern=i;q.typed=false;$('o').value=''});
+  $('credit').textContent='';u.credit.forEach(t=>add('p',t,$('credit')));
+  const r=$('r');r.textContent='';
+  if(failed)add('p',u.err,r);
+  const preg=$('preg').checked,bf=$('bf').checked,alg=$('alg').checked,young=$('young').checked;
+  const out=recommend({...q,skin:scalp?4:q.skin,care:preg||bf||alg,irritated:$('irr').checked,young},products,rules);
+  if(out.stop){add('p',u[out.stop],r);return}
+  if(out.warn)add('p',u.warn,r);
+  if(preg)add('p',u.pn,r);if(bf)add('p',u.bn,r);if(alg)add('p',u.an,r);
+  const from=r.children.length;
+  add('h2',u.forYou,r);
+  const dk=q.concern===1?u.dark:null,LV={sun:0,aza:0,koj:0,vc:1,nia:1,trx:1,arb:2};
+  if(dk)$('edu').textContent=u.edu.split('\n').slice(0,-1).join('\n');
+  if(dk){add('p',dk.note,r);add('p',dk.form,r)}else if(scalp)add('p',u.scalp,r);else add('p',u.skin[q.skin],r);
+  if(!dk&&u.note[q.concern])add('p',u.note[q.concern],r);
+  const hide=[...(preg?['sa','bpo','ret','aha','ada','trx','koj','min']:[]),...(bf?['ret','ada','min']:[]),...(young?['ret','min']:[])];
+  add('h2',u.lookH,r);
+  if(dk){
+    if(preg)add('p',dk.preg,r);
+    MAP[1].filter(k=>!hide.includes(k)).forEach(k=>{if(k==='sun')add('h2',dk.ess,r);if(k==='aza')add('h2',dk.opt,r);const c=add('div','',r);c.className='p';add('strong',NAMES[k],c);add('p','',c);add('small',dk.lab[LV[k]],c);const [w,f,x,n]=dk.i[k];add('p',w,c);const d=add('details','',c);add('summary',dk.more,d);add('p',f,d);add('p',u.careH+': '+x,d);add('p',n,d)});
+    add('small',dk.leg,r);
+  }else MAP[q.concern].filter(k=>!hide.includes(k)).forEach(k=>{const c=add('div','',r);c.className='p';add('strong',NAMES[k],c);if(MED.includes(k))add('p',u.med,c);add('p',u.ing[k][0],c);add('p',u.careH+': '+u.ing[k][1],c);add('small',k==='sun'||GUIDE[q.concern]?.includes(k)?u.g1:u.g0,c)});
+  let mid;
+  if(!scalp){
+    add('p',dk?dk.start:u.start,r);add('p',u.warn2,r);
+    mid=r.children.length;
+    add('h2',u.guide,r);
+    const has=out.steps.some(s=>s.role==='tr'&&s.product),ex=out.exfoliant&&has;
+    const list=(title,roles)=>{add('h2',title,r);const ol=add('ol','',r);roles.forEach(role=>{const st=out.steps.find(s=>s.role===role);if(!st||(role==='tr'&&!st.product))return;const li=add('li','',ol);add('strong',u[role],li);if(st.product){add('p',st.product.name+(st.product.price?' · Rs '+st.product.price.toLocaleString('en-US'):''),li);if(st.product.why?.[lg])add('p',st.product.why[lg],li)}add('p',u.how[role],li)})};
+    list('☀️ '+u.am,ex?['cl','mo','su']:['cl','tr','mo','su']);
+    list('🌙 '+u.pm,ex?['cl','mo']:['cl','tr','mo']);
+    if(ex)list(u.n2,['cl','tr','mo']);
+  }
+  if(scalp){mid=r.children.length;add('h2',u.guide,r);add('p',u.scalp,r)}
+  const kids=[...r.children],end=kids.length;
+  const tabs=document.createElement('div');tabs.id='tabs';
+  [u.guide,u.forYou].forEach((t,i)=>{const b=add('button',(i+1)+'. '+t,tabs);b.type='button';b.setAttribute('aria-pressed',page===i+1);b.onclick=()=>{page=i+1;show()}});
+  const p1=document.createElement('div'),p2=document.createElement('div');p1.id='pane1';p2.id='pane2';p1.hidden=page!==1;p2.hidden=page!==2;
+  p1.append(...kids.slice(mid,end));p2.append(...kids.slice(from,mid));r.append(tabs,p1,p2);
+  add('p',dk?dk.see:u.pro,r);
+  if(scalp||out.steps.some(s=>s.role!=='tr'&&!s.product))add('p',u.none,r);
+}
+function typed(){const t=$('o').value.trim();if(!t)return;const x=readText(t);q.concern=x.concern;q.typed=true;for(const i of ['preg','bf','alg'])if(x[i])$(i).checked=true;show()}
+$('ob').onclick=typed;$('o').onkeydown=e=>{if(e.key==='Enter')typed()};
+['preg','bf','alg','irr','young'].forEach(i=>$(i).onchange=show);
+show();
+</script><script>
+// Used when the guide sits inside the shop page
+if (window.parent !== window) {
+  document.getElementById('home').hidden = true;
+  const send = () => parent.postMessage({ height: Math.ceil(document.body.getBoundingClientRect().height) + 4 }, '*');
+  new ResizeObserver(send).observe(document.body);
+  addEventListener('message', (e) => { if (e.source !== parent) return; const b = document.querySelectorAll('#c button')[e.data.concern]; if (b) b.click(); send(); });
+}
+</script></body></html>

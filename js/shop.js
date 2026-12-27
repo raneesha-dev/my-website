@@ -15,14 +15,14 @@
     <button type="button" class="order-close" aria-label="Close">&times;</button>
     <div class="ord-head"><div class="ord-img" id="ordImg"></div><div class="ord-meta"><span class="ord-brand" id="ordBrand"></span><h3 id="ordTitle"></h3><div class="ord-price" id="ordPrice"></div></div></div>
     <p class="guest-note">✓ Guest checkout · no account or login needed</p>
-    <div class="ord-row"><span>Quantity <small lang="ta">${T.quantity}</small></span><div class="qty"><button type="button" data-oq="-1" aria-label="Decrease quantity">−</button><input id="ordQty" type="number" inputmode="numeric" min="1" max="${S.discount.maxQuantity}" value="1" aria-label="Quantity"><button type="button" data-oq="1" aria-label="Increase quantity">+</button></div></div>
+    <div class="ord-row"><span>Quantity</span><div class="qty"><button type="button" data-oq="-1" aria-label="Decrease quantity">−</button><input id="ordQty" type="number" inputmode="numeric" min="1" max="${S.discount.maxQuantity}" value="1" aria-label="Quantity"><button type="button" data-oq="1" aria-label="Increase quantity">+</button></div></div>
     <div class="ord-tiers" id="ordTiers"></div>
     <div class="ord-progress"><div class="ord-bar"><i id="ordFill"></i></div><p id="ordProg"></p></div>
     <div class="ord-summary" aria-live="polite">
       <div><span>Subtotal</span><b id="ordSub"></b></div>
-      <div id="ordDiscRow"><span>Discount <small lang="ta">${T.discount}</small></span><b id="ordDisc" class="ord-green"></b></div>
-      <div><span>Delivery <small lang="ta">${T.delivery}</small></span><b id="ordDel"></b></div>
-      <div class="ord-total"><span>Total <small lang="ta">${T.total}</small></span><b id="ordTotal"></b></div>
+      <div id="ordDiscRow"><span>${esc(S.discount.label)}</span><b id="ordDisc" class="ord-green"></b></div>
+      <div><span>Delivery</span><b id="ordDel"></b></div>
+      <div class="ord-total"><span>Total</span><b id="ordTotal"></b></div>
       <p class="ord-save" id="ordSave" hidden></p>
     </div>
     <div class="ord-fields">
@@ -38,10 +38,9 @@
   const g = (i) => dlg.querySelector("#" + i);
   let cur = null;
   const calc = (p, q) => {
-    const unit = p.salePrice ?? p.price, sub = unit * q; let pct = 0;
-    if (U.discountEligible(p)) tiers.forEach((t) => { if (q >= t.qty) pct = t.percent; });
-    const disc = Math.round((sub * pct) / 100), del = free(q) ? 0 : p.delivery;
-    return { unit, sub, pct, disc, del, total: sub - disc + del, saved: disc + (free(q) ? p.delivery : 0) };
+    const unit = p.salePrice ?? p.price, sub = unit * q;
+    const disc = U.offer(U.discountEligible(p) ? q : 0, q), del = free(q) ? 0 : p.delivery;
+    return { unit, sub, disc, del, total: sub - disc + del, saved: disc + (free(q) ? p.delivery : 0) };
   };
   const qtyVal = () => Math.min(S.discount.maxQuantity, Math.max(1, Math.round(Number(g("ordQty").value)) || 1));
   const refresh = () => {
@@ -49,13 +48,13 @@
     g("ordQty").value = q;
     g("ordPrice").innerHTML = U.priceHtml(cur) + " <small>each</small>";
     g("ordSub").textContent = money(c.sub);
-    g("ordDiscRow").hidden = !elig; g("ordDisc").textContent = c.pct ? `− ${money(c.disc)} (${c.pct}%)` : "—";
+    g("ordDiscRow").hidden = !elig; g("ordDisc").textContent = c.disc ? `− ${money(c.disc)}` : "—";
     g("ordDel").innerHTML = c.del ? money(c.del) : `<s>${money(cur.delivery)}</s> FREE`;
     const tot = g("ordTotal"), tx = money(c.total);
     if (tot.textContent !== tx) { tot.textContent = tx; tot.classList.remove("bump"); void tot.offsetWidth; tot.classList.add("bump"); }
     g("ordSave").hidden = !c.saved; g("ordSave").textContent = `🎉 You save ${money(c.saved)} on this order`;
-    const chips = elig ? tiers.filter((t, i) => i === 0 || t.percent !== tiers[i - 1].percent) : [];
-    g("ordTiers").innerHTML = chips.map((t) => `<span class="${q >= t.qty ? "on" : ""}">Buy ${t.qty}+: ${t.percent}% off</span>`).join("") + `<span class="${free(q) ? "on" : ""}">Buy ${F0.minItems}+: FREE delivery</span>`;
+    const chips = elig ? tiers : [];
+    g("ordTiers").innerHTML = chips.map((t) => `<span class="${q >= t.qty ? "on" : ""}">Buy ${t.qty}: ${money(t.off)} off</span>`).join("") + `<span class="${free(q) ? "on" : ""}">Buy ${F0.minItems}+: FREE delivery</span>`;
     g("ordFill").style.width = Math.min(100, (q / F0.minItems) * 100) + "%";
     g("ordProg").textContent = free(q) ? "🎉 " + F0.unlockedText : `Add ${F0.minItems - q} more for FREE delivery`;
     return { q, c };
@@ -84,7 +83,7 @@
     if (!name || !addr) { err.textContent = "Please enter your name and delivery address / city."; err.hidden = false; (name ? g("ordAddr") : g("ordName")).focus(); return; }
     try { if (g("ordRemember").checked) localStorage.setItem("nr_checkout", JSON.stringify({ name, phone, addr })); else localStorage.removeItem("nr_checkout"); } catch (e) { /* ignore */ }
     const { q, c } = refresh();
-    const msg = ["Hello NaturaChem! I’d like to order:", `Product: ${cur.name}`, `Quantity: ${q}`, `Price each: ${money(c.unit)}`, `Subtotal: ${money(c.sub)}`, ...(c.pct ? [`Discount: ${c.pct}% (− ${money(c.disc)})`] : []), `Delivery: ${c.del ? money(c.del) : "FREE"}`, `Total: ${money(c.total)}`, "", `Name: ${name}`, ...(phone ? [`Phone: ${phone}`] : []), `Delivery address: ${addr}`].join("\n");
+    const msg = ["Hello NaturaChem! I’d like to order:", `Product: ${cur.name}`, `Quantity: ${q}`, `Price each: ${money(c.unit)}`, `Subtotal: ${money(c.sub)}`, ...(c.disc ? [`${S.discount.label}: − ${money(c.disc)}`] : []), `Delivery: ${c.del ? money(c.del) : "FREE"}`, `Total: ${money(c.total)}`, "", `Name: ${name}`, ...(phone ? [`Phone: ${phone}`] : []), `Delivery address: ${addr}`].join("\n");
     window.open(wa(msg), "_blank", "noopener");
   };
   dlg.addEventListener("keydown", (e) => {   // keep Tab inside the pop-up
@@ -103,10 +102,10 @@
     page.innerHTML = `<div class="container product-view"><a class="back-link" href="#shop">← Back to shop</a><div class="pv-grid"><div class="pv-media">${img}</div><div class="pv-info">
       <span class="eyebrow">${esc(p.brand)} · ${esc(U.catName(p.category))}</span><h1>${esc(p.name)}</h1>
       <p class="pv-price">${U.priceHtml(p)}</p>${priced ? `<p class="pv-delivery">Delivery: ${money(p.delivery)}</p>` : ""}
-      ${priced && U.discountEligible(p) ? `<p class="pv-save">${esc(tiers.map((t) => `Buy ${t.qty}+: ${t.percent}% off`).join(" · "))}</p>` : ""}
-      ${priced ? `${U.qtyHtml()}<div class="pv-actions"><button type="button" class="btn btn-primary" data-buy-id="${esc(p.id)}">Buy Now <span lang="ta">· ${T.buyNow}</span></button><button type="button" class="btn btn-secondary" id="pvAdd">Add to Bag <span lang="ta">· ${T.addToBag}</span></button></div>` : ""}
+      ${priced && U.discountEligible(p) ? `<p class="pv-save">${esc(S.discount.label)}: ${esc(tiers.map((t) => `Buy ${t.qty}: ${money(t.off)} off`).concat(`Buy ${S.freeDelivery.minItems}+: FREE delivery`).join(" · "))}</p>` : ""}
+      ${priced ? `${U.qtyHtml()}<div class="pv-actions"><button type="button" class="btn btn-primary" data-buy-id="${esc(p.id)}">Buy Now</button><button type="button" class="btn btn-secondary" id="pvAdd">Add to Bag</button></div>` : ""}
       <a class="btn btn-whatsapp btn-full pv-chat" target="_blank" rel="noopener" href="${esc(wa(priced ? `Hello NaturaChem! I have a question about ${p.name}.` : `Hello NaturaChem! Please share the price for ${p.name}.`))}">${U.icon("whatsapp")} ${priced ? "Chat on WhatsApp about this product" : "Ask Price on WhatsApp"}</a>
-      <h2 class="pv-h">Description <span lang="ta">· ${T.description}</span></h2><p>${esc(p.description)}</p></div></div></div>`;
+      <h2 class="pv-h">Description</h2><p>${esc(p.description)}</p></div></div></div>`;
     if (priced && $("pvAdd")) $("pvAdd").onclick = () => { NR.addToCart(p.id, Number(page.querySelector(".qty input").value) || 1); NR.setCartOpen(true); };
   };
   const route = () => {

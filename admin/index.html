@@ -4,6 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex,nofollow" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
 <title>NaturaChem Team Panel</title>
 <!--
   TEAM PANEL  (open  yoursite.com/admin/ ). It is NOT linked from the public website.
@@ -116,14 +117,12 @@
   </div>
 </main>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="../site-config.js"></script>
 <script>
 (() => {
   const $ = (i) => document.getElementById(i), S = window.SITE, rs = (n) => "Rs. " + Number(n || 0).toLocaleString("en-US");
   const say = (t, err) => { const m = $("msg"); m.textContent = t; m.className = "msg" + (err ? " err" : ""); m.hidden = !t; };
-  const db = window.supabase.createClient(S.database.supabaseUrl, S.database.supabaseAnonKey);
-  let me = null, products = [], costs = {};
+  let me = null, products = [], costs = {}, salesData = [], membersData = [];
   const isAdmin = () => me && me.role === "admin";
   const td = (tr, v) => { const c = tr.insertCell(); c.textContent = v; return c; };
   const cellInput = (tr, v, type = "number") => { const i = document.createElement("input"); i.type = type; i.value = v ?? ""; tr.insertCell().appendChild(i); return i; };
@@ -159,22 +158,45 @@
     ["gains", "sale", "products", "settings", "members"].forEach((x) => { $("t-" + x).hidden = x !== t || (["products", "settings", "members"].includes(x) && !isAdmin()); });
   }
   async function loadAll() {
-    const [p, c] = await Promise.all([db.from("products").select("*").order("id"), isAdmin() ? db.from("product_costs").select("*") : { data: [] }]);
-    products = p.data || []; costs = {}; (c.data || []).forEach((r) => (costs[r.product_id] = r.cost_price));
-    fillSaleForm(); renderProducts(); await renderGains(); if (isAdmin()) await renderMembers();
+    const data = await api("load_all");
+    products = data.products || [];
+    costs = {};
+    (data.costs || []).forEach((r) => (costs[r.product_id] = r.cost_price));
+    salesData = data.sales || [];
+    membersData = data.members || [];
+    fillSaleForm();
+    renderProducts();
+    renderGains();
+    if (isAdmin()) renderMembers();
   }
 
   /* ---- gains ---- */
-  async function renderGains() {
-    const [g, s] = await Promise.all([db.from("member_gains").select("*").order("gain", { ascending: false }), db.from("sales").select("*, members(name)").order("sold_at", { ascending: false }).limit(30)]);
-    if (g.error) return say("Could not load gains: " + g.error.message, true);
-    const rows = g.data || [], tot = (k) => rows.reduce((a, r) => a + Number(r[k]), 0);
+  function renderGains() {
+    const byMember = new Map();
+    salesData.forEach((r) => {
+      const mid = r.member_id || "unknown";
+      const cur = byMember.get(mid) || { name: mid, sales_count: 0, revenue: 0, cost: 0, profit: 0, gain: 0 };
+      const rev = Number(r.qty || 0) * Number(r.unit_price || 0) - Number(r.discount || 0);
+      const cost = Number(r.cost_total || 0);
+      const profit = rev - cost;
+      const mInfo = membersData.find((m) => m.id === mid);
+      if (mInfo && mInfo.name) cur.name = mInfo.name;
+      const share = Number((mInfo && mInfo.share_percent) ?? (me && me.share_percent) ?? 100);
+      cur.sales_count += 1;
+      cur.revenue += rev;
+      cur.cost += cost;
+      cur.profit += profit;
+      cur.gain += Math.round(profit * share / 100);
+      byMember.set(mid, cur);
+    });
+    const rows = [...byMember.values()].sort((a, b) => b.gain - a.gain);
+    const tot = (k) => rows.reduce((a, r) => a + Number(r[k]), 0);
     $("gt").textContent = isAdmin() ? "Gains — whole team" : "My gains";
     $("gtot").innerHTML = ""; [["Revenue", tot("revenue")], ["Profit", tot("profit")], ["Gain", tot("gain")]].forEach(([l, v]) => { const d = document.createElement("div"); d.innerHTML = `<small>${l}</small><div class="big"></div>`; d.lastChild.textContent = rs(v); $("gtot").appendChild(d); });
     const b = $("gbody"); b.textContent = "";
     rows.forEach((r) => { const tr = b.insertRow(); td(tr, r.name); td(tr, r.sales_count); td(tr, rs(r.revenue)); td(tr, rs(r.cost)); td(tr, rs(r.profit)); td(tr, rs(r.gain)).style.fontWeight = 700; });
     const sb = $("sbody"); sb.textContent = "";
-    (s.data || []).forEach((r) => { const tr = sb.insertRow(); td(tr, new Date(r.sold_at).toLocaleDateString()); td(tr, r.product); td(tr, r.qty); const rev = r.qty * r.unit_price - r.discount; td(tr, rs(rev)); td(tr, rs(rev - r.cost_total)); td(tr, r.members ? r.members.name : ""); });
+    salesData.slice(0, 30).forEach((r) => { const tr = sb.insertRow(); td(tr, new Date(r.sold_at).toLocaleDateString()); td(tr, r.product); td(tr, r.qty); const rev = r.qty * r.unit_price - r.discount; td(tr, rs(rev)); td(tr, rs(rev - r.cost_total)); const mInfo = membersData.find((m) => m.id === r.member_id); td(tr, mInfo ? mInfo.name : (r.member_id || "")); });
   }
 
   /* ---- record a sale ---- */
@@ -186,10 +208,11 @@
   function pick() { const p = products.find((x) => x.id === $("sp").value); if (!p) return; $("su").value = p.sale_price ?? p.price; $("sv").value = p.delivery; $("sc").value = costs[p.id] ?? 0; }
   $("sadd").onclick = async () => {
     const p = products.find((x) => x.id === $("sp").value); if (!p) return say("Choose a product.", true);
-    const q = Number($("sq").value);
-    const { error } = await db.from("sales").insert({ member_id: me.id, product_id: p.id, product: p.name, qty: q, unit_price: Number($("su").value), discount: Number($("sd").value), delivery: Number($("sv").value), cost_total: Number($("sc").value) * q, note: $("sn").value });
-    if (error) return say(error.message, true);
-    say("Sale saved."); $("sq").value = 1; $("sd").value = 0; $("sn").value = ""; renderGains(); tab("gains");
+    const q = Math.max(1, Number($("sq").value) || 1);
+    try {
+      await api("insert_sale", { product_id: p.id, product: p.name, qty: q, unit_price: Number($("su").value) || 0, discount: Number($("sd").value) || 0, delivery: Number($("sv").value) || 0, cost_total: (Number($("sc").value) || 0) * q, note: $("sn").value });
+      say("Sale saved."); $("sq").value = 1; $("sd").value = 0; $("sn").value = ""; await loadAll(); tab("gains");
+    } catch (e) { say(e.message, true); }
   };
 
   /* ---- products (admin) ---- */
@@ -200,17 +223,20 @@
       const ac = document.createElement("input"); ac.type = "checkbox"; ac.checked = p.active; tr.insertCell().appendChild(ac);
       const sv = document.createElement("button"); sv.textContent = "Save"; tr.insertCell().appendChild(sv);
       sv.onclick = async () => {
-        const row = { id: p.id, name: n.value, price: Number(pr.value), sale_price: sp.value === "" ? null : Number(sp.value), delivery: Number(dl.value), active: ac.checked, updated_at: new Date().toISOString() };
-        let e = (await db.from("products").update(row).eq("id", p.id)).error;
-        if (!e) e = (await db.from("product_costs").upsert({ product_id: p.id, cost_price: Number(co.value) })).error;
-        say(e ? e.message : "Saved " + p.id, !!e); if (!e) loadAll();
+        try {
+          await api("upsert_product", { id: p.id, name: n.value, price: Number(pr.value), sale_price: sp.value === "" ? null : Number(sp.value), delivery: Number(dl.value), active: ac.checked });
+          await api("upsert_cost", { product_id: p.id, cost_price: Number(co.value) });
+          say("Saved " + p.id); await loadAll();
+        } catch (e) { say(e.message, true); }
       };
     });
   }
   $("imp").onclick = async () => {
     const rows = S.products.map((p) => ({ id: p.id, brand: p.brand, name: p.name, category: p.category, price: p.price, sale_price: p.salePrice, delivery: p.delivery, badge: p.badge, description: p.description, image: p.image, url: p.url }));
-    const { error } = await db.from("products").upsert(rows, { onConflict: "id", ignoreDuplicates: true });   // never overwrites rows you already edited
-    say(error ? error.message : `Imported (existing rows kept). ${rows.length} products in config.`, !!error); if (!error) loadAll();
+    try {
+      await api("import_products", { rows });
+      say(`Imported (existing rows kept). ${rows.length} products in config.`); await loadAll();
+    } catch (e) { say(e.message, true); }
   };
   $("exp").onclick = async () => {
     const q = (v) => JSON.stringify(v ?? "");
@@ -219,15 +245,19 @@
   };
 
   /* ---- members (admin) ---- */
-  async function renderMembers() {
-    const { data } = await db.from("members").select("*").order("name"); const b = $("mbody"); b.textContent = "";
-    (data || []).forEach((m) => {
+  function renderMembers() {
+    const b = $("mbody"); b.textContent = "";
+    membersData.forEach((m) => {
       const tr = b.insertRow(); const n = cellInput(tr, m.name, "text"); const r = document.createElement("select"); ["member", "admin"].forEach((x) => { const o = document.createElement("option"); o.textContent = x; o.selected = x === m.role; r.appendChild(o); }); tr.insertCell().appendChild(r);
-      const sh = cellInput(tr, m.share_percent); td(tr, m.id.slice(0, 8) + "…"); const sv = document.createElement("button"); sv.textContent = "Save"; tr.insertCell().appendChild(sv);
-      sv.onclick = async () => { const { error } = await db.from("members").update({ name: n.value, role: r.value, share_percent: Number(sh.value) }).eq("id", m.id); say(error ? error.message : "Saved", !!error); renderGains(); };
+      const sh = cellInput(tr, m.share_percent); td(tr, String(m.id || "").slice(0, 8) + "…"); const sv = document.createElement("button"); sv.textContent = "Save"; tr.insertCell().appendChild(sv);
+      sv.onclick = async () => {
+        try { await api("upsert_member", { id: m.id, name: n.value, role: r.value, share_percent: Number(sh.value) }); say("Saved"); await loadAll(); } catch (e) { say(e.message, true); }
+      };
     });
   }
-  $("madd").onclick = async () => { const { error } = await db.from("members").insert({ id: $("mid").value.trim(), name: $("mn").value, role: $("mr").value, share_percent: Number($("ms").value) }); say(error ? error.message : "Member added.", !!error); if (!error) renderMembers(); };
+  $("madd").onclick = async () => {
+    try { await api("insert_member", { id: $("mid").value.trim(), name: $("mn").value, role: $("mr").value, share_percent: Number($("ms").value) }); say("Member added."); await loadAll(); } catch (e) { say(e.message, true); }
+  };
 
   /* ---- auth + tabs ---- */
   $("go").onclick = async () => {

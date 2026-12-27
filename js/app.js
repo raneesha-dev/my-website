@@ -175,6 +175,13 @@
     saveCart();
   };
 
+  // Exclusive Offer for the whole bag (only Low Budget items count towards it)
+  const bagOffer = () => {
+    const count = (list) => list.reduce((s, i) => s + i.qty, 0);
+    const low = state.cart.filter((i) => { const p = products.find((x) => x.id === i.id); return p && SITE_UI.discountEligible(p); });
+    return SITE_UI.offer(count(low), count(state.cart));
+  };
+
   // Render cart
   const renderCart = () => {
     const totalCount = state.cart.reduce((sum, item) => sum + item.qty, 0);
@@ -182,8 +189,9 @@
 
     cartCountEl.textContent = totalCount;
     cartSubtotalEl.textContent = formatPrice(subtotal);
+    const off = bagOffer();
     const fn = document.getElementById("cartFreeNote");
-    if (fn) fn.textContent = SITE_UI.freeNote(totalCount);
+    if (fn) fn.textContent = (off ? `${window.SITE.discount.label}: − ${formatPrice(off)} (pay ${formatPrice(subtotal - off)} + delivery). ` : "") + SITE_UI.freeNote(totalCount);
 
     if (!state.cart.length) {
       cartItemsContainer.innerHTML = `<p style="color: var(--muted); text-align:center; margin-top: 2rem;">Your shopping bag is empty.</p>`;
@@ -324,7 +332,8 @@
       "",
       ...lines,
       "",
-      `Total: ${formatPrice(total)}`,
+      ...(bagOffer() ? [`${window.SITE.discount.label}: − ${formatPrice(bagOffer())}`] : []),
+      `Total: ${formatPrice(total - bagOffer())}`,
       `Delivery charge: ${SITE_UI.freeNote(state.cart.reduce((s, i) => s + i.qty, 0), true)}`,
       `Name: ${name}`,
       `Delivery: ${address}`

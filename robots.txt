@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /admin/
+Disallow: /supabase/
+Disallow: /new/
+Disallow: /updated/
 Sitemap: https://naturachem.lk/sitemap.xml

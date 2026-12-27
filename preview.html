@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>NaturaChem — Skincare &amp; Cosmetics</title>
   <link rel="canonical" href="https://naturachem.lk/" />
   <meta property="og:title" content="NaturaChem — Science-Based Skincare, Inspired by Chemistry" />
@@ -1839,53 +1840,8 @@ body.no-scroll .wa-float{display:none}
 }
 
 /* ===== v7: December-only Flying Santa Sleigh ===== */
-.xmas-santa-wrap {
-  position: fixed;
-  top: 118px;
-  left: 0;
-  width: 100%;
-  height: 64px;
-  pointer-events: none;
-  overflow: hidden;
-  z-index: 95;
-}
-.xmas-santa {
-  position: absolute;
-  left: 0;
-  top: 6px;
-  width: 190px;
-  height: 48px;
-  color: #ffe3a3;
-  filter: drop-shadow(0 0 8px rgba(232, 201, 143, 0.95)) drop-shadow(0 2px 6px rgba(16, 40, 24, 0.7));
-  animation: xmasSantaFly 16s linear infinite;
-}
-.xmas-santa svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-@keyframes xmasSantaFly {
-  0% {
-    transform: translateX(-190px) translateY(4px);
-    opacity: 1;
-  }
-  25% {
-    transform: translateX(26vw) translateY(-7px);
-  }
-  50% {
-    transform: translateX(52vw) translateY(5px);
-  }
-  75% {
-    transform: translateX(78vw) translateY(-6px);
-  }
-  100% {
-    transform: translateX(calc(100vw + 20px)) translateY(2px);
-    opacity: 1;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
-  .xmas-santa-wrap { display: none; }
-}
+  }
 </style>
 
 </head>
@@ -2017,13 +1973,7 @@ body.no-scroll .wa-float{display:none}
     </div></section>
 
     <section class="guide-section" id="guide"><div class="container">
-      <div class="section-header"><span class="eyebrow">Skin Guide</span><h2>Build your <strong>routine</strong></h2></div>
-      <div class="g-chips" id="g-l"></div>
-      <div class="g-card"><h3 id="g-h1"></h3><div class="g-chips" id="g-s"></div></div>
-      <div class="g-card"><h3 id="g-h2"></h3><div class="g-chips" id="g-c"></div><p id="g-ol"></p><input type="text" id="g-o" maxlength="200" aria-labelledby="g-ol"><button type="button" class="btn btn-secondary" id="g-ob"></button><p><label><input type="checkbox" id="g-pg"> <span id="g-pl"></span></label></p></div>
-      <div class="g-card" id="g-r" aria-live="polite"></div>
-      <p><a class="btn btn-secondary" id="g-dm" target="_blank" rel="noopener"></a></p>
-      <small id="g-d" class="ph"></small>
+      <iframe id="skinGuide" src="skin-guide.html" title="NaturaChem Skin Guide" style="width:100%;height:900px;border:0;display:block"></iframe>
     </div></section>
 
     <!-- Shop Catalog Section -->
@@ -2325,16 +2275,16 @@ window.SITE = {
   /* 5. CATEGORIES — id is used by products below; name is what customers see.
         Add image:"assets/categories/serum.jpg" to use a picture instead of an icon. */
   categories: [
-    { id: "bath-body",   name: "Bath & Body Care", icon: "bath",    image: "assets/categories/cat-bath-body.jpg" },
-    { id: "cleanser",    name: "Cleanser",         icon: "face",    image: "assets/categories/cat-cleanser.jpg" },
-    { id: "face-wash",   name: "Face Wash",        icon: "pump",    image: "assets/categories/cat-face-wash.jpg" },
-    { id: "daily",       name: "Daily Skincare",   icon: "clock",   image: "assets/categories/cat-daily-skincare.jpg" },
-    { id: "serum",       name: "Serum",            icon: "dropper", image: "assets/categories/cat-serum.jpg" },
-    { id: "hair",        name: "Hair Care",        icon: "waves",   image: "assets/categories/cat-hair-care.jpg" },
+    { id: "bath-body",   name: "Bath & Body Care", icon: "bath",    image: "assets/categories/cat-bath-body.jpeg" },
+    { id: "cleanser",    name: "Cleanser",         icon: "face",    image: "assets/categories/cat-cleanser.jpeg" },
+    { id: "face-wash",   name: "Face Wash",        icon: "pump",    image: "assets/categories/cat-face-wash.jpeg" },
+    { id: "daily",       name: "Daily Skincare",   icon: "clock",   image: "assets/categories/cat-daily-skincare.jpeg" },
+    { id: "serum",       name: "Serum",            icon: "dropper", image: "assets/categories/cat-serum.jpeg" },
+    { id: "hair",        name: "Hair Care",        icon: "waves",   image: "assets/categories/cat-hair-care.jpeg" },
     { id: "lip",         name: "Lip Balm",         icon: "lips",    image: "assets/categories/cat-lip-care.jpg" },
-    { id: "moisturiser", name: "Moisturiser",      icon: "jar",     image: "assets/categories/cat-moisturizer.jpg" },
-    { id: "sunscreen",   name: "Sunscreen",        icon: "sun",     image: "assets/categories/cat-sunscreen.jpg" },
-    { id: "wellness",    name: "Wellness",         icon: "heart",   image: "assets/categories/cat-wellness.jpg" }
+    { id: "moisturiser", name: "Moisturiser",      icon: "jar",     image: "assets/categories/cat-moisturizer.jpeg" },
+    { id: "sunscreen",   name: "Sunscreen",        icon: "sun",     image: "assets/categories/cat-sunscreen.jpeg" },
+    { id: "wellness",    name: "Wellness",         icon: "heart",   image: "assets/categories/cat-wellness.jpeg" }
   ],
 
   /* 6. BUDGET FILTERS — a product belongs to a budget when its price (sale price if set)
@@ -2347,12 +2297,13 @@ window.SITE = {
 
   /* 7. QUANTITY DISCOUNT in the Buy Now pop-up.
         Only products in budgetId get it (High Budget products get NO discount).
-        tiers: from this quantity, take this % off the product total.
+        tiers: from this quantity, take this many rupees off.
         Delivery is charged once per order (the product's delivery number). */
   discount: {
     budgetId: "low",
     maxQuantity: 10,
-    tiers: [ { qty: 2, percent: 10 }, { qty: 3, percent: 10 } ]
+    label: "Exclusive Offer",
+    tiers: [ { qty: 2, off: 200 }, { qty: 3, off: 300 } ]   // Rs. off; at freeDelivery.minItems: free delivery only
   },
 
   /* 8. CURATED AUTHENTICITY cards. icon = name from icons.js, or image:"assets/..." for your own icon file.
@@ -2415,12 +2366,12 @@ window.SITE = {
         category: opens that category    search: shows products matching a word    soon:true = "Coming soon" */
   concerns: [
     { name: "Uneven Tone", image: "assets/concerns/concern-uneven-tone.jpg", guide: 1 },
-    { name: "Acne & Pimple Control", image: "assets/concerns/concern-acne-pimple.jpg", guide: 0 },
+    { name: "Acne & Pimple Control", image: "assets/concerns/concern-acne-pimple.jpeg", guide: 0 },
     { name: "Dryness & Dull Skin", image: "assets/concerns/concern-dry-dull.jpg", guide: 3 },
     { name: "Oiliness", image: "assets/concerns/concern-oiliness.jpg", guide: 0 },
     { name: "Hair Fall", image: "assets/concerns/concern-hairfall.jpg", category: "hair" },
     { name: "Anti-Dandruff", image: "assets/concerns/concern-anti-dandruff.jpg", soon: true },
-    { name: "Fine Lines & Wrinkles", image: "assets/concerns/concern-fine-lines.jpg", soon: true },
+    { name: "Fine Lines & Wrinkles", image: "assets/concerns/concern-fine-lines.jpeg", soon: true },
     { name: "Pigmentation & Dark Spots", image: "assets/concerns/concern-dark-spots.jpg", guide: 1 },
     { name: "Open Pores", image: "assets/concerns/concern-open-pores.jpg", search: "toner" }
   ],
@@ -2433,13 +2384,13 @@ window.SITE = {
     { name: "Plum", logo: "assets/brands/plum.png" },
     { name: "CeraVe", logo: "assets/brands/cerave.png" },
     { name: "Cetaphil", logo: "assets/brands/cetaphil.png" },
-    { name: "The Ordinary", logo: "assets/brands/the-ordinary.png" },
-    { name: "Deconstruct", logo: "assets/brands/deconstruct.png" },
-    { name: "Chemist at Play", logo: "assets/brands/chemist-at-play.png" },
-    { name: "Lotus", logo: "assets/brands/lotus.png" },
-    { name: "Olay", logo: "assets/brands/olay.png" },
-    { name: "Bare Anatomy", logo: "assets/brands/bare-anatomy.png" },
-    { name: "Plix", logo: "assets/brands/plix.png" }
+    { name: "The Ordinary", logo: "assets/brands/the-ordinary.jpeg" },
+    { name: "Deconstruct", logo: "assets/brands/deconstruct.jpeg" },
+    { name: "Chemist at Play", logo: "assets/brands/chemist-at-play.jpeg" },
+    { name: "Lotus", logo: "assets/brands/lotus.jpeg" },
+    { name: "Olay", logo: "assets/brands/olay.jpeg" },
+    { name: "Bare Anatomy", logo: "assets/brands/bare-anatomy.jpeg" },
+    { name: "Plix", logo: "assets/brands/plix.jpeg" }
   ],
   /* AFFORDABLE PICKS — budget brands (same rules as brands above) */
   affordablePicks: [
@@ -2562,28 +2513,28 @@ window.SITE = {
     {"id":"nr-84","brand":"Lotus","name":"Lotus Herbals Day Cream (60 g)","category":"moisturiser","price":3400,"salePrice":null,"delivery":450,"badge":"Day Care","description":"Brightens dull skin and helps even out tone. Key ingredients: Glycerin, Emollients.","image":"","url":""},
     {"id":"nr-85","brand":"Lotus","name":"Lotus Herbals Papaya Cream","category":"moisturiser","price":3400,"salePrice":null,"delivery":450,"badge":"Uneven Tone","description":"Brightens dull skin and helps even out tone. Key ingredients: Papaya Extract.","image":"","url":""},
     {"id":"nr-86","brand":"Dove","name":"Dove Body Lotion - Invigorating Care","category":"bath-body","price":2650,"salePrice":null,"delivery":250,"badge":"Dry & Dull","description":"Locks in all-day body moisture. Hydrates deeply and restores soft, smooth texture. Key ingredients: Glycerin, Skin Softeners.","image":"","url":""},
-    {"id":"nr-87","brand":"Dove","name":"Dove Body Lotion - Glowing Care","category":"bath-body","price":2650,"salePrice":null,"delivery":250,"badge":"Dry & Dull","description":"Locks in all-day body moisture. Hydrates deeply and restores soft, smooth texture. Key ingredients: Glycerin, Skin Softeners.","image":"","url":""},
-    {"id":"nr-88","brand":"Dove","name":"Dove Body Lotion - Radiant Glow","category":"bath-body","price":2650,"salePrice":null,"delivery":250,"badge":"Dry & Dull","description":"Locks in all-day body moisture. Hydrates deeply and restores soft, smooth texture. Key ingredients: Glycerin, Skin Softeners.","image":"","url":""},
-    {"id":"nr-89","brand":"Dove","name":"Dove Body Lotion - Restoring Care","category":"bath-body","price":2650,"salePrice":null,"delivery":250,"badge":"Dry & Dull","description":"Locks in all-day body moisture. Hydrates deeply and restores soft, smooth texture. Key ingredients: Glycerin, Skin Softeners.","image":"","url":""},
-    {"id":"nr-90","brand":"Dove","name":"Dove Body Lotion - Essential Care","category":"bath-body","price":2650,"salePrice":null,"delivery":250,"badge":"Dry & Dull","description":"Locks in all-day body moisture. Hydrates deeply and restores soft, smooth texture. Key ingredients: Glycerin, Skin Softeners.","image":"","url":""},
-    {"id":"nr-91","brand":"Dove","name":"Dove Color Protect Shampoo","category":"hair","price":2650,"salePrice":null,"delivery":250,"badge":"Dry & Dull","description":"Cleanses scalp gently. Hydrates deeply and restores soft, smooth texture. Key ingredients: Conditioning Agents, Botanical Oils.","image":"","url":""},
-    {"id":"nr-92","brand":"Dove","name":"Dove Nourishing Oil Care Shampoo","category":"hair","price":2650,"salePrice":null,"delivery":250,"badge":"Dry & Dull","description":"Nourishes scalp and lengths. Hydrates deeply and restores soft, smooth texture. Key ingredients: Conditioning Agents, Botanical Oils.","image":"","url":""},
-    {"id":"nr-93","brand":"Dove","name":"Dove Daily Care Shampoo","category":"hair","price":2650,"salePrice":null,"delivery":250,"badge":"Dry & Dull","description":"Cleanses scalp gently. Hydrates deeply and restores soft, smooth texture. Key ingredients: Conditioning Agents, Botanical Oils.","image":"","url":""},
-    {"id":"nr-94","brand":"Nivea","name":"Nivea Cocoa Nourish Body Lotion","category":"bath-body","price":3350,"salePrice":null,"delivery":450,"badge":"Dry & Dull","description":"Locks in all-day body moisture. Hydrates deeply and restores soft, smooth texture. Key ingredients: Cocoa Butter.","image":"","url":""},
-    {"id":"nr-95","brand":"Nivea","name":"Nivea Express Hydration Body Lotion","category":"bath-body","price":3350,"salePrice":null,"delivery":450,"badge":"Dry & Dull","description":"Locks in all-day body moisture. Hydrates deeply and restores soft, smooth texture. Key ingredients: Glycerin, Skin Softeners.","image":"","url":""},
+    {"id":"nr-87","brand":"Dove","name":"Dove Body Lotion - Glowing Care","category":"bath-body","price":2650,"salePrice":null,"delivery":250,"badge":"Dry & Dull","description":"Locks in all-day body moisture. Hydrates deeply and restores soft, smooth texture. Key ingredients: Glycerin, Skin Softeners.","image":"assets/products/dove-body-love-glowing-care-lotion.png","url":""},
+    {"id":"nr-88","brand":"Dove","name":"Dove Body Lotion - Radiant Glow","category":"bath-body","price":2650,"salePrice":null,"delivery":250,"badge":"Dry & Dull","description":"Locks in all-day body moisture. Hydrates deeply and restores soft, smooth texture. Key ingredients: Glycerin, Skin Softeners.","image":"assets/products/dove-body-love-care-radiant-glow-body-lotion.png","url":""},
+    {"id":"nr-89","brand":"Dove","name":"Dove Body Lotion - Restoring Care","category":"bath-body","price":2650,"salePrice":null,"delivery":250,"badge":"Dry & Dull","description":"Locks in all-day body moisture. Hydrates deeply and restores soft, smooth texture. Key ingredients: Glycerin, Skin Softeners.","image":"assets/products/dove-body-love-restoring-care-lotion.png","url":""},
+    {"id":"nr-90","brand":"Dove","name":"Dove Body Lotion - Essential Care","category":"bath-body","price":2650,"salePrice":null,"delivery":250,"badge":"Dry & Dull","description":"Locks in all-day body moisture. Hydrates deeply and restores soft, smooth texture. Key ingredients: Glycerin, Skin Softeners.","image":"assets/products/dove-body-love-essential-care-body-lotion.png","url":""},
+    {"id":"nr-91","brand":"Dove","name":"Dove Color Protect Shampoo","category":"hair","price":2650,"salePrice":null,"delivery":250,"badge":"Dry & Dull","description":"Cleanses scalp gently. Hydrates deeply and restores soft, smooth texture. Key ingredients: Conditioning Agents, Botanical Oils.","image":"assets/products/dove-damage-therapy-colour-protect-shampoo.png","url":""},
+    {"id":"nr-92","brand":"Dove","name":"Dove Nourishing Oil Care Shampoo","category":"hair","price":2650,"salePrice":null,"delivery":250,"badge":"Dry & Dull","description":"Nourishes scalp and lengths. Hydrates deeply and restores soft, smooth texture. Key ingredients: Conditioning Agents, Botanical Oils.","image":"assets/products/dove-nourishing-oil-care-shampoo.png","url":""},
+    {"id":"nr-93","brand":"Dove","name":"Dove Daily Care Shampoo","category":"hair","price":2650,"salePrice":null,"delivery":250,"badge":"Dry & Dull","description":"Cleanses scalp gently. Hydrates deeply and restores soft, smooth texture. Key ingredients: Conditioning Agents, Botanical Oils.","image":"assets/products/dove-damage-therapy-daily-moisture-shampoo.png","url":""},
+    {"id":"nr-94","brand":"Nivea","name":"Nivea Cocoa Nourish Body Lotion","category":"bath-body","price":3350,"salePrice":null,"delivery":450,"badge":"Dry & Dull","description":"Locks in all-day body moisture. Hydrates deeply and restores soft, smooth texture. Key ingredients: Cocoa Butter.","image":"assets/products/nivea-cocoa-nourish-body-lotion.png","url":""},
+    {"id":"nr-95","brand":"Nivea","name":"Nivea Express Hydration Body Lotion","category":"bath-body","price":3350,"salePrice":null,"delivery":450,"badge":"Dry & Dull","description":"Locks in all-day body moisture. Hydrates deeply and restores soft, smooth texture. Key ingredients: Glycerin, Skin Softeners.","image":"assets/products/nivea-express-hydration-body-lotion.png","url":""},
     {"id":"nr-96","brand":"Nivea","name":"Nivea Q10 Firming Body Lotion","category":"bath-body","price":3500,"salePrice":null,"delivery":450,"badge":"Fine Lines","description":"Locks in all-day body moisture. Smooths fine lines and supports firmer-looking skin. Key ingredients: Coenzyme Q10.","image":"assets/products/nivea-body-milk-straffend-q10-vitamin-c-kollagen-boost-komplex.jpeg","url":""},
-    {"id":"nr-97","brand":"St. Ives","name":"St. Ives Softening Body Lotion","category":"bath-body","price":4450,"salePrice":null,"delivery":450,"badge":"Dry & Dull","description":"Locks in all-day body moisture. Hydrates deeply and restores soft, smooth texture. Key ingredients: Glycerin, Skin Softeners.","image":"assets/products/st-ives-renewing-collagen-elastin-body-lotion.jpeg","url":""},
-    {"id":"nr-98","brand":"St. Ives","name":"St. Ives Smoothing Body Lotion","category":"bath-body","price":4450,"salePrice":null,"delivery":450,"badge":"Dry & Dull","description":"Locks in all-day body moisture. Hydrates deeply and restores soft, smooth texture. Key ingredients: Glycerin, Skin Softeners.","image":"assets/products/st-ives-renewing-collagen-elastin-body-lotion.jpeg","url":""},
+    {"id":"nr-97","brand":"St. Ives","name":"St. Ives Softening Body Lotion","category":"bath-body","price":4450,"salePrice":null,"delivery":450,"badge":"Dry & Dull","description":"Locks in all-day body moisture. Hydrates deeply and restores soft, smooth texture. Key ingredients: Glycerin, Skin Softeners.","image":"assets/products/st-ives-softening-body-lotion.png","url":""},
+    {"id":"nr-98","brand":"St. Ives","name":"St. Ives Smoothing Body Lotion","category":"bath-body","price":4450,"salePrice":null,"delivery":450,"badge":"Dry & Dull","description":"Locks in all-day body moisture. Hydrates deeply and restores soft, smooth texture. Key ingredients: Glycerin, Skin Softeners.","image":"assets/products/st-ives-smoothing-rose-water-aloe-vera-body-lotion.jpeg","url":""},
     {"id":"nr-99","brand":"Dabur Vatika","name":"Dabur Vatika - Olive Enriched Hair Oil (Nourish/Protect) (200","category":"hair","price":2150,"salePrice":null,"delivery":250,"badge":"Dry & Dull","description":"Nourishes scalp and lengths. Hydrates deeply and restores soft, smooth texture. Key ingredients: Olive Oil.","image":"","url":""},
     {"id":"nr-100","brand":"Dot & Key","name":"Dot & Key SPF 50+ PA++++","category":"sunscreen","price":3500,"salePrice":null,"delivery":450,"badge":"SPF 50","description":"Protects against UVA/UVB rays. Brightens dull skin and helps even out tone. Key ingredients: Broad-Spectrum UV Filters, Glycerin.","image":"","url":""},
     {"id":"nr-101","brand":"Dot & Key","name":"Dot & Key - Vitamin C+E Super Bright Sunscreen Water-Light Flui","category":"sunscreen","price":3500,"salePrice":null,"delivery":450,"badge":"Uneven Tone","description":"Protects against UVA/UVB rays. Brightens dull skin and helps even out tone. Key ingredients: Vitamin C.","image":"","url":""},
     {"id":"nr-102","brand":"Dove","name":"Dove - Beauty Bar Soap (Original, Pink & Shea Butter)","category":"bath-body","price":2650,"salePrice":null,"delivery":250,"badge":"Dry & Dull","description":"Cleanses body skin without stripping natural moisture. Key ingredients: Shea Butter.","image":"assets/products/dove-refreshing-beauty-cream-bar-cucumber-green-tea-scent-pink-rosa-beauty-.jpeg","url":""},
-    {"id":"nr-103","brand":"Dove","name":"Dove - Body Love Body Lotion - Care+Radiant Glow (Pink) (400 ml)","category":"bath-body","price":2650,"salePrice":null,"delivery":250,"badge":"Dry & Dull","description":"Locks in all-day body moisture. Hydrates deeply and restores soft, smooth texture. Key ingredients: Glycerin, Skin Softeners.","image":"","url":""},
-    {"id":"nr-104","brand":"Dove","name":"Dove - Body Love Body Lotion - Essential Care (Blue) (400 ml)","category":"bath-body","price":2650,"salePrice":null,"delivery":250,"badge":"Dry & Dull","description":"Locks in all-day body moisture. Hydrates deeply and restores soft, smooth texture. Key ingredients: Glycerin, Skin Softeners.","image":"","url":""},
-    {"id":"nr-105","brand":"Dove","name":"Dove - Body Love Body Lotion - Glowing Care Lotus (Purple) (4","category":"bath-body","price":2650,"salePrice":null,"delivery":250,"badge":"Dry & Dull","description":"Locks in all-day body moisture. Hydrates deeply and restores soft, smooth texture. Key ingredients: Glycerin, Skin Softeners.","image":"","url":""},
+    {"id":"nr-103","brand":"Dove","name":"Dove - Body Love Body Lotion - Care+Radiant Glow (Pink) (400 ml)","category":"bath-body","price":2650,"salePrice":null,"delivery":250,"badge":"Dry & Dull","description":"Locks in all-day body moisture. Hydrates deeply and restores soft, smooth texture. Key ingredients: Glycerin, Skin Softeners.","image":"assets/products/dove-body-love-care-radiant-glow-body-lotion.png","url":""},
+    {"id":"nr-104","brand":"Dove","name":"Dove - Body Love Body Lotion - Essential Care (Blue) (400 ml)","category":"bath-body","price":2650,"salePrice":null,"delivery":250,"badge":"Dry & Dull","description":"Locks in all-day body moisture. Hydrates deeply and restores soft, smooth texture. Key ingredients: Glycerin, Skin Softeners.","image":"assets/products/dove-body-love-essential-care-body-lotion.png","url":""},
+    {"id":"nr-105","brand":"Dove","name":"Dove - Body Love Body Lotion - Glowing Care Lotus (Purple) (4","category":"bath-body","price":2650,"salePrice":null,"delivery":250,"badge":"Dry & Dull","description":"Locks in all-day body moisture. Hydrates deeply and restores soft, smooth texture. Key ingredients: Glycerin, Skin Softeners.","image":"assets/products/dove-body-love-glowing-care-lotion.png","url":""},
     {"id":"nr-106","brand":"Dove","name":"Dove - Body Love Body Lotion - Invigorating Care Avocado (Gre","category":"bath-body","price":2650,"salePrice":null,"delivery":250,"badge":"Dry & Dull","description":"Locks in all-day body moisture. Hydrates deeply and restores soft, smooth texture. Key ingredients: Avocado Oil.","image":"","url":""},
-    {"id":"nr-107","brand":"Dove","name":"Dove - Body Love Body Lotion - Restoring Care Coconut (Brown)","category":"bath-body","price":2650,"salePrice":null,"delivery":250,"badge":"Dry & Dull","description":"Locks in all-day body moisture. Hydrates deeply and restores soft, smooth texture. Key ingredients: Coconut Oil.","image":"","url":""},
-    {"id":"nr-108","brand":"Dove","name":"Dove - Body Wash (Deep Moisture, Gentle Exfoliate, Sensitive,","category":"bath-body","price":2650,"salePrice":null,"delivery":250,"badge":"Dry & Dull","description":"Cleanses body skin without stripping natural moisture. Key ingredients: Glycerin, Skin Softeners.","image":"","url":""},
+    {"id":"nr-107","brand":"Dove","name":"Dove - Body Love Body Lotion - Restoring Care Coconut (Brown)","category":"bath-body","price":2650,"salePrice":null,"delivery":250,"badge":"Dry & Dull","description":"Locks in all-day body moisture. Hydrates deeply and restores soft, smooth texture. Key ingredients: Coconut Oil.","image":"assets/products/dove-body-love-restoring-care-lotion.png","url":""},
+    {"id":"nr-108","brand":"Dove","name":"Dove - Body Wash (Deep Moisture, Gentle Exfoliate, Sensitive,","category":"bath-body","price":2650,"salePrice":null,"delivery":250,"badge":"Dry & Dull","description":"Cleanses body skin without stripping natural moisture. Key ingredients: Glycerin, Skin Softeners.","image":"assets/products/dove-invigorate-body-wash.png","url":""},
     {"id":"nr-109","brand":"Dove","name":"Dove - Refreshing Beauty Cream Bar (Cucumber/Green Tea) (135 g)","category":"bath-body","price":2650,"salePrice":null,"delivery":250,"badge":"Dry & Dull","description":"Cleanses body skin without stripping natural moisture. Key ingredients: Green Tea Extract, Cucumber Extract.","image":"assets/products/dove-refreshing-beauty-cream-bar-cucumber-green-tea-scent-pink-rosa-beauty-.jpeg","url":""},
     {"id":"nr-110","brand":"Dr. Rashel","name":"Dr. Rashel - 24K Gold Anti-Aging Face Wash (100 g)","category":"face-wash","price":1850,"salePrice":null,"delivery":250,"badge":"Fine Lines","description":"Smooths fine lines and supports firmer-looking skin. Key ingredients: 24K Gold.","image":"","url":""},
     {"id":"nr-111","brand":"Dr. Rashel","name":"Dr. Rashel - Aloe Vera Pore Refining Face Wash (100 g)","category":"face-wash","price":1850,"salePrice":null,"delivery":250,"badge":"Open Pores","description":"Refines pore appearance and smooths rough texture. Key ingredients: Aloe Vera.","image":"","url":""},
@@ -2620,9 +2571,9 @@ window.SITE = {
     {"id":"nr-142","brand":"Mamaearth","name":"Mamaearth - Rice Dewy Bright Face Wash (100 ml)","category":"face-wash","price":2100,"salePrice":null,"delivery":250,"badge":"Uneven Tone","description":"Brightens dull skin and helps even out tone. Key ingredients: Rice Extract.","image":"assets/products/mamaearth-rice-dewy-bright-face-wash-with-rice-water-niacinamide.jpeg","url":""},
     {"id":"nr-143","brand":"Mamaearth","name":"Mamaearth - Rosemary Hair Growth Oil Rosemary/Methi Dana (150","category":"hair","price":3000,"salePrice":null,"delivery":250,"badge":"Hair Care","description":"Nourishes scalp and lengths. Strengthens strands from the root to reduce breakage. Key ingredients: Rosemary Extract, Fenugreek (Methi Dana), Rose Water.","image":"","url":""},
     {"id":"nr-144","brand":"Minimalist","name":"Minimalist - Aquaporin Booster 05% Cleanser (100 ml)","category":"cleanser","price":2550,"salePrice":null,"delivery":250,"badge":"Dry & Dull","description":"Hydrates deeply and restores soft, smooth texture. Key ingredients: Glyceryl Glucoside (Aquaporin Booster).","image":"assets/Minimalist%20brand%20products%20for%20webpage/Minimalist%20Aquaporin%20Booster%2005%25%20Cleanser.png","url":""},
-    {"id":"nr-145","brand":"Himalaya","name":"Himalaya Face Cream","category":"moisturiser","price":2650,"salePrice":null,"delivery":250,"badge":"Dry & Dull","description":"Hydrates deeply and restores soft, smooth texture. Key ingredients: Glycerin, Emollients.","image":"assets/Minimalist%20brand%20products%20for%20webpage/my%20Web%20finel%20images%20(6).png","url":""},
+    {"id":"nr-145","brand":"Himalaya","name":"Himalaya Face Cream","category":"moisturiser","price":2650,"salePrice":null,"delivery":250,"badge":"Dry & Dull","description":"Hydrates deeply and restores soft, smooth texture. Key ingredients: Glycerin, Emollients.","image":"assets/products/himalaya-natural-glow-kesar-face-cream-natural-glow-kesar-face-wash.jpeg","url":""},
     {"id":"nr-146","brand":"Minimalist","name":"Minimalist - Retinol 0.3% Face Serum (30 ml)","category":"serum","price":3800,"salePrice":null,"delivery":450,"badge":"Fine Lines","description":"Smooths fine lines and supports firmer-looking skin. Key ingredients: Retinol.","image":"assets/Minimalist%20brand%20products%20for%20webpage/my%20Web%20finel%20images.png","url":""},
-    {"id":"nr-147","brand":"Nivea","name":"Nivea - Express Hydration Body Lotion (Light Blue) (400 ml)","category":"bath-body","price":3500,"salePrice":null,"delivery":450,"badge":"Dry & Dull","description":"Locks in all-day body moisture. Hydrates deeply and restores soft, smooth texture. Key ingredients: Glycerin, Skin Softeners.","image":"","url":""},
+    {"id":"nr-147","brand":"Nivea","name":"Nivea - Express Hydration Body Lotion (Light Blue) (400 ml)","category":"bath-body","price":3500,"salePrice":null,"delivery":450,"badge":"Dry & Dull","description":"Locks in all-day body moisture. Hydrates deeply and restores soft, smooth texture. Key ingredients: Glycerin, Skin Softeners.","image":"assets/products/nivea-express-hydration-body-lotion.png","url":""},
     {"id":"nr-148","brand":"Nivea","name":"Nivea - Q10 Firming Body Lotion (400 ml)","category":"bath-body","price":3500,"salePrice":null,"delivery":450,"badge":"Fine Lines","description":"Locks in all-day body moisture. Smooths fine lines and supports firmer-looking skin. Key ingredients: Coenzyme Q10.","image":"assets/products/nivea-body-milk-straffend-q10-vitamin-c-kollagen-boost-komplex.jpeg","url":""},
     {"id":"nr-149","brand":"Plix","name":"Plix - Neem Anti-Dandruff Advanced Hair Oil (100 ml)","category":"hair","price":2900,"salePrice":null,"delivery":250,"badge":"Anti-Dandruff","description":"Nourishes scalp and lengths. Lifts flakes and soothes an itchy scalp. Key ingredients: Neem Extract.","image":"assets/products/plix-neem-anti-dandruff-advanced-hair-serum.jpeg","url":""},
     {"id":"nr-150","brand":"Plix","name":"Plix - Rosemary Hair Growth Advanced Hair Spray (100 ml)","category":"hair","price":2150,"salePrice":null,"delivery":250,"badge":"Hair Care","description":"Nourishes scalp and lengths. Strengthens strands from the root to reduce breakage. Key ingredients: Rosemary Extract, Rose Water.","image":"","url":""},
@@ -2719,7 +2670,7 @@ window.SITE = {
     {"id":"nr-245","brand":"The Ordinary","name":"The Ordinary Hyaluronic Acid 2% + B5 30ml","category":"serum","price":null,"salePrice":null,"delivery":250,"badge":"","description":"The Ordinary Hyaluronic Acid 2% + B5 30ml. Message us on WhatsApp for pricing and availability.","image":"assets/The%20ordinary/The%20Ordinary%20Hyaluronic%20Acid%202%25%20%2B%20B5%2030ml.png","url":"","pending":true},
     {"id":"nr-246","brand":"Minimalist","name":"Minimalist Aloe Shampoo Advertisement","category":"hair","price":null,"salePrice":null,"delivery":250,"badge":"","description":"Minimalist Aloe Shampoo Advertisement. Message us on WhatsApp for pricing and availability.","image":"assets/other%20products/Minimalist%20Aloe%20Shampoo%20Advertisement.png","url":"","pending":true},
     {"id":"nr-288","brand":"Mamaearth","name":"Mamaearth - Rosemary Anti-Hair Fall Shampoo (250 ml)","category":"hair","price":null,"salePrice":null,"delivery":250,"badge":"","description":"Mamaearth - Rosemary Anti-Hair Fall Shampoo (250 ml). Message us on WhatsApp for pricing and availability.","image":"assets/products/mamaearth-rosemary-anti-hair-fall-shampoo-with-rosemary-methi-dana.jpeg","url":"","pending":true},
-    {"id":"nr-289","brand":"Aveeno","name":"Aveeno - Baby Daily Moisture Lotion / Wash & Shampoo","category":"bath-body","price":null,"salePrice":null,"delivery":250,"badge":"","description":"Cleanses body skin without stripping natural moisture. Key ingredients: Colloidal Oatmeal. (Price pending — update price and remove pending: true to publish.)","image":"","url":"","pending":true},
+    {"id":"nr-289","brand":"Aveeno","name":"Aveeno - Baby Daily Moisture Lotion / Wash & Shampoo","category":"bath-body","price":null,"salePrice":null,"delivery":250,"badge":"","description":"Cleanses body skin without stripping natural moisture. Key ingredients: Colloidal Oatmeal. (Price pending — update price and remove pending: true to publish.)","image":"assets/products/aveeno-baby-daily-moisture-lotion-354ml.jpeg","url":"","pending":true},
     {"id":"nr-290","brand":"Banana Boat","name":"Banana Boat - Sport Ultra / Kids Sunscreen Lotion & Spray","category":"sunscreen","price":null,"salePrice":null,"delivery":250,"badge":"","description":"Protects against UVA/UVB rays. Brightens dull skin and helps even out tone. Key ingredients: Banana Extract, Colloidal Oatmeal. (Price pending — update price and remove pending: true to publish.)","image":"","url":"","pending":true},
     {"id":"nr-291","brand":"Cantu","name":"Cantu - Shea Butter Leave-In Cond. Repair Cream / Curl Activator","category":"hair","price":null,"salePrice":null,"delivery":250,"badge":"","description":"Cleanses scalp gently. Hydrates deeply and restores soft, smooth texture. Key ingredients: Shea Butter. (Price pending — update price and remove pending: true to publish.)","image":"","url":"","pending":true},
     {"id":"nr-247","brand":"Caress","name":"Caress - Daily Silk / Evenly Gorgeous Body Wash","category":"bath-body","price":null,"salePrice":null,"delivery":250,"badge":"","description":"Cleanses body skin without stripping natural moisture. Key ingredients: Glycerin, Skin Softeners. (Price pending — update price and remove pending: true to publish.)","image":"","url":"","pending":true},
@@ -2730,17 +2681,17 @@ window.SITE = {
     {"id":"nr-252","brand":"Cetaphil","name":"Cetaphil - DAM Daily Advance Ultra Hydrating Lotion","category":"moisturiser","price":null,"salePrice":null,"delivery":250,"badge":"","description":"Hydrates deeply and restores soft, smooth texture. Key ingredients: Glycerin, Niacinamide, Panthenol. (Price pending — update price and remove pending: true to publish.)","image":"","url":"","pending":true},
     {"id":"nr-253","brand":"Conscious Chemist","name":"Conscious Chemist - Gel Sunscreen SPF 50 PA++++ (50 g)","category":"sunscreen","price":null,"salePrice":null,"delivery":250,"badge":"","description":"Protects against UVA/UVB rays. Brightens dull skin and helps even out tone. Key ingredients: Broad-Spectrum UV Filters, Glycerin. (Price pending — update price and remove pending: true to publish.)","image":"","url":"","pending":true},
     {"id":"nr-254","brand":"Cetaphil","name":"Cetaphil Moisturising Cream","category":"moisturiser","price":null,"salePrice":null,"delivery":250,"badge":"","description":"Hydrates deeply and restores soft, smooth texture. Key ingredients: Glycerin, Niacinamide, Panthenol. (Price pending — update price and remove pending: true to publish.)","image":"","url":"","pending":true},
-    {"id":"nr-255","brand":"The Ordinary","name":"The Ordinary - Amino Acids + B5","category":"serum","price":null,"salePrice":null,"delivery":250,"badge":"","description":"Hydrates deeply and restores soft, smooth texture. Key ingredients: Panthenol (Vitamin B5), Amino Acids. (Price pending — update price and remove pending: true to publish.)","image":"","url":"","pending":true},
-    {"id":"nr-256","brand":"The Ordinary","name":"The Ordinary - Niacinamide 10% + Zinc 1%","category":"serum","price":null,"salePrice":null,"delivery":250,"badge":"","description":"Balances excess sebum and keeps shine in check. Key ingredients: Niacinamide, Zinc PCA. (Price pending — update price and remove pending: true to publish.)","image":"","url":"","pending":true},
-    {"id":"nr-257","brand":"The Ordinary","name":"The Ordinary - Salicylic Acid 2% Solution","category":"serum","price":null,"salePrice":null,"delivery":250,"badge":"","description":"Clears clogged pores and calms active breakouts. Key ingredients: Salicylic Acid. (Price pending — update price and remove pending: true to publish.)","image":"","url":"","pending":true},
-    {"id":"nr-258","brand":"The Ordinary","name":"The Ordinary - AHA 30% + BHA 2% Peeling Solution","category":"serum","price":null,"salePrice":null,"delivery":250,"badge":"","description":"Refines pore appearance and smooths rough texture. Key ingredients: Glycolic Acid (AHA), Salicylic Acid (BHA), AHAs. (Price pending — update price and remove pending: true to publish.)","image":"","url":"","pending":true},
-    {"id":"nr-259","brand":"The Ordinary","name":"The Ordinary - Alpha Arbutin 2% + HA","category":"serum","price":null,"salePrice":null,"delivery":250,"badge":"","description":"Fades dark spots and post-blemish marks gradually. Key ingredients: Gluconolactone (PHA), Alpha Arbutin, Arbutin. (Price pending — update price and remove pending: true to publish.)","image":"","url":"","pending":true},
-    {"id":"nr-260","brand":"The Ordinary","name":"The Ordinary - Retinol 0.2% in Squalane","category":"serum","price":null,"salePrice":null,"delivery":250,"badge":"","description":"Smooths fine lines and supports firmer-looking skin. Key ingredients: Retinol, Squalane. (Price pending — update price and remove pending: true to publish.)","image":"","url":"","pending":true},
-    {"id":"nr-261","brand":"The Ordinary","name":"The Ordinary - Caffeine Solution 5% + EGCG","category":"serum","price":null,"salePrice":null,"delivery":250,"badge":"","description":"Fades dark spots and post-blemish marks gradually. Key ingredients: Caffeine, Green Tea EGCG. (Price pending — update price and remove pending: true to publish.)","image":"","url":"","pending":true},
+    {"id":"nr-255","brand":"The Ordinary","name":"The Ordinary - Amino Acids + B5","category":"serum","price":null,"salePrice":null,"delivery":250,"badge":"","description":"Hydrates deeply and restores soft, smooth texture. Key ingredients: Panthenol (Vitamin B5), Amino Acids. (Price pending — update price and remove pending: true to publish.)","image":"assets/The ordinary/the-ordinary-amino-acids-b5.jpeg","url":"","pending":true},
+    {"id":"nr-256","brand":"The Ordinary","name":"The Ordinary - Niacinamide 10% + Zinc 1%","category":"serum","price":null,"salePrice":null,"delivery":250,"badge":"","description":"Balances excess sebum and keeps shine in check. Key ingredients: Niacinamide, Zinc PCA. (Price pending — update price and remove pending: true to publish.)","image":"assets/The ordinary/the-ordinary-niacinamide-10-zinc-1.jpeg","url":"","pending":true},
+    {"id":"nr-257","brand":"The Ordinary","name":"The Ordinary - Salicylic Acid 2% Solution","category":"serum","price":null,"salePrice":null,"delivery":250,"badge":"","description":"Clears clogged pores and calms active breakouts. Key ingredients: Salicylic Acid. (Price pending — update price and remove pending: true to publish.)","image":"assets/The ordinary/the-ordinary-salicylic-acid-2-solution.jpeg","url":"","pending":true},
+    {"id":"nr-258","brand":"The Ordinary","name":"The Ordinary - AHA 30% + BHA 2% Peeling Solution","category":"serum","price":null,"salePrice":null,"delivery":250,"badge":"","description":"Refines pore appearance and smooths rough texture. Key ingredients: Glycolic Acid (AHA), Salicylic Acid (BHA), AHAs. (Price pending — update price and remove pending: true to publish.)","image":"assets/The ordinary/the-ordinary-aha-30-bha-2-peeling-solution.jpeg","url":"","pending":true},
+    {"id":"nr-259","brand":"The Ordinary","name":"The Ordinary - Alpha Arbutin 2% + HA","category":"serum","price":null,"salePrice":null,"delivery":250,"badge":"","description":"Fades dark spots and post-blemish marks gradually. Key ingredients: Gluconolactone (PHA), Alpha Arbutin, Arbutin. (Price pending — update price and remove pending: true to publish.)","image":"assets/The ordinary/the-ordinary-alpha-arbutin-2-ha.jpeg","url":"","pending":true},
+    {"id":"nr-260","brand":"The Ordinary","name":"The Ordinary - Retinol 0.2% in Squalane","category":"serum","price":null,"salePrice":null,"delivery":250,"badge":"","description":"Smooths fine lines and supports firmer-looking skin. Key ingredients: Retinol, Squalane. (Price pending — update price and remove pending: true to publish.)","image":"assets/The ordinary/the-ordinary-retinol-0-2-in-squalane.jpeg","url":"","pending":true},
+    {"id":"nr-261","brand":"The Ordinary","name":"The Ordinary - Caffeine Solution 5% + EGCG","category":"serum","price":null,"salePrice":null,"delivery":250,"badge":"","description":"Fades dark spots and post-blemish marks gradually. Key ingredients: Caffeine, Green Tea EGCG. (Price pending — update price and remove pending: true to publish.)","image":"assets/The ordinary/the-ordinary-caffeine-solution-5-egcg.jpeg","url":"","pending":true},
     {"id":"nr-262","brand":"YC","name":"YC variants (Milk, Neem Extract, Acne Formula Deep Cleanse, Vit C, Cucumber Extract, Oil Control Charcoal, Pimple Fighting)","category":"face-wash","price":null,"salePrice":null,"delivery":250,"badge":"","description":"Clears clogged pores and calms active breakouts. Key ingredients: Vitamin C, Neem Extract, Activated Charcoal, Cucumber Extract. (Price pending — update price and remove pending: true to publish.)","image":"","url":"","pending":true},
-    {"id":"nr-263","brand":"Cetaphil","name":"Sunscreen — Cetaphil, Nivea, Neutrogena","category":"sunscreen","price":null,"salePrice":null,"delivery":250,"badge":"","description":"Protects against UVA/UVB rays. Brightens dull skin and helps even out tone. Key ingredients: Glycerin, Niacinamide, Panthenol. (Price pending — update price and remove pending: true to publish.)","image":"","url":"","pending":true},
-    {"id":"nr-264","brand":"Facewash","name":"Facewash — Simple Purifying Gel Wash, Refreshing Facial Wash, Micellar Gel Wash","category":"face-wash","price":null,"salePrice":null,"delivery":250,"badge":"","description":"Balances excess sebum and keeps shine in check. Key ingredients: Gentle Cleansing Agents, Glycerin. (Price pending — update price and remove pending: true to publish.)","image":"","url":"","pending":true},
-    {"id":"nr-265","brand":"Dove","name":"Dove — Deeply Nourishing, Caring Bath","category":"bath-body","price":null,"salePrice":null,"delivery":250,"badge":"","description":"Cleanses body skin without stripping natural moisture. Key ingredients: Glycerin, Skin Softeners. (Price pending — update price and remove pending: true to publish.)","image":"","url":"","pending":true},
+    {"id":"nr-263","brand":"Cetaphil","name":"Sunscreen — Cetaphil, Nivea, Neutrogena","category":"sunscreen","price":null,"salePrice":null,"delivery":250,"badge":"","description":"Protects against UVA/UVB rays. Brightens dull skin and helps even out tone. Key ingredients: Glycerin, Niacinamide, Panthenol. (Price pending — update price and remove pending: true to publish.)","image":"assets/products/cetaphil-sun-spf50-light-gel-50ml.jpeg","url":"","pending":true},
+    {"id":"nr-264","brand":"Facewash","name":"Facewash — Simple Purifying Gel Wash, Refreshing Facial Wash, Micellar Gel Wash","category":"face-wash","price":null,"salePrice":null,"delivery":250,"badge":"","description":"Balances excess sebum and keeps shine in check. Key ingredients: Gentle Cleansing Agents, Glycerin. (Price pending — update price and remove pending: true to publish.)","image":"assets/products/simple-refreshing-facial-wash-150ml.jpeg","url":"","pending":true},
+    {"id":"nr-265","brand":"Dove","name":"Dove — Deeply Nourishing, Caring Bath","category":"bath-body","price":null,"salePrice":null,"delivery":250,"badge":"","description":"Cleanses body skin without stripping natural moisture. Key ingredients: Glycerin, Skin Softeners. (Price pending — update price and remove pending: true to publish.)","image":"assets/products/dove-caring-bath-fine-silk.jpeg","url":"","pending":true},
     {"id":"nr-266","brand":"Dr. Rashel","name":"Dr. Rashel - Anti-Aging Sun Cream SPF 100 PA+++","category":"sunscreen","price":null,"salePrice":null,"delivery":250,"badge":"","description":"Protects against UVA/UVB rays. Smooths fine lines and supports firmer-looking skin. Key ingredients: Broad-Spectrum UV Filters, Glycerin. (Price pending — update price and remove pending: true to publish.)","image":"","url":"","pending":true},
     {"id":"nr-267","brand":"Dr. Rashel","name":"Dr. Rashel - Sun Cream Hydrate / Whitening SPF 50","category":"sunscreen","price":null,"salePrice":null,"delivery":250,"badge":"","description":"Protects against UVA/UVB rays. Brightens dull skin and helps even out tone. Key ingredients: Broad-Spectrum UV Filters, Glycerin. (Price pending — update price and remove pending: true to publish.)","image":"","url":"","pending":true},
     {"id":"nr-268","brand":"Garnier Body","name":"Garnier Body - Sakura Glow Hyaluron Body Serum-Lotion (400 ml)","category":"bath-body","price":null,"salePrice":null,"delivery":250,"badge":"","description":"Locks in all-day body moisture. Hydrates deeply and restores soft, smooth texture. Key ingredients: Hyaluronic Acid, Sakura Extract. (Price pending — update price and remove pending: true to publish.)","image":"","url":"","pending":true},
@@ -2753,11 +2704,11 @@ window.SITE = {
     {"id":"nr-275","brand":"Nature's Secrets","name":"Nature's Secrets - Vitamin C Glow Offer Pack (2x Serums+Facia","category":"serum","price":null,"salePrice":null,"delivery":250,"badge":"","description":"Brightens dull skin and helps even out tone. Key ingredients: Vitamin C. (Price pending — update price and remove pending: true to publish.)","image":"","url":"","pending":true},
     {"id":"nr-276","brand":"Neutrogena","name":"Neutrogena - Hydro Boost Cleanser / Gel Cream","category":"cleanser","price":null,"salePrice":null,"delivery":250,"badge":"","description":"Hydrates deeply and restores soft, smooth texture. Key ingredients: Mild Surfactants, Glycerin. (Price pending — update price and remove pending: true to publish.)","image":"","url":"","pending":true},
     {"id":"nr-277","brand":"Neutrogena","name":"Neutrogena - Oil Balancing / Deep Clean Facial Wash","category":"face-wash","price":null,"salePrice":null,"delivery":250,"badge":"","description":"Balances excess sebum and keeps shine in check. Key ingredients: Gentle Cleansing Agents, Glycerin. (Price pending — update price and remove pending: true to publish.)","image":"","url":"","pending":true},
-    {"id":"nr-278","brand":"Neutrogena","name":"Neutrogena - Ultra Sheer Dry-Touch Sunscreen","category":"sunscreen","price":null,"salePrice":null,"delivery":250,"badge":"","description":"Protects against UVA/UVB rays. Balances excess sebum and keeps shine in check. Key ingredients: Broad-Spectrum UV Filters, Glycerin. (Price pending — update price and remove pending: true to publish.)","image":"","url":"","pending":true},
-    {"id":"nr-279","brand":"Nivea","name":"Nivea - Nivea Creme (Blue Tin / Jar)","category":"moisturiser","price":null,"salePrice":null,"delivery":250,"badge":"","description":"Hydrates deeply and restores soft, smooth texture. Key ingredients: Glycerin, Emollients. (Price pending — update price and remove pending: true to publish.)","image":"","url":"","pending":true},
+    {"id":"nr-278","brand":"Neutrogena","name":"Neutrogena - Ultra Sheer Dry-Touch Sunscreen","category":"sunscreen","price":null,"salePrice":null,"delivery":250,"badge":"","description":"Protects against UVA/UVB rays. Balances excess sebum and keeps shine in check. Key ingredients: Broad-Spectrum UV Filters, Glycerin. (Price pending — update price and remove pending: true to publish.)","image":"assets/products/neutrogena-ultra-sheer-dry-touch-sunblock-spf50.jpeg","url":"","pending":true},
+    {"id":"nr-279","brand":"Nivea","name":"Nivea - Nivea Creme (Blue Tin / Jar)","category":"moisturiser","price":null,"salePrice":null,"delivery":250,"badge":"","description":"Hydrates deeply and restores soft, smooth texture. Key ingredients: Glycerin, Emollients. (Price pending — update price and remove pending: true to publish.)","image":"assets/products/nivea-creme.jpeg","url":"","pending":true},
     {"id":"nr-280","brand":"Nivea","name":"Nivea - Nourishing Body Milk (Dark Blue) (400 ml)","category":"bath-body","price":null,"salePrice":null,"delivery":250,"badge":"","description":"Locks in all-day body moisture. Hydrates deeply and restores soft, smooth texture. Key ingredients: Milk Proteins. (Price pending — update price and remove pending: true to publish.)","image":"","url":"","pending":true},
-    {"id":"nr-281","brand":"Nivea","name":"Nivea - Refreshing / Purifying Face Wash (150 ml)","category":"face-wash","price":null,"salePrice":null,"delivery":250,"badge":"","description":"Balances excess sebum and keeps shine in check. Key ingredients: Gentle Cleansing Agents, Glycerin. (Price pending — update price and remove pending: true to publish.)","image":"","url":"","pending":true},
-    {"id":"nr-282","brand":"Nivea Sun","name":"Nivea Sun - Kids Protect/Care 5-in-1 UV Protection Spray SPF","category":"sunscreen","price":null,"salePrice":null,"delivery":250,"badge":"","description":"Protects against UVA/UVB rays. Brightens dull skin and helps even out tone. Key ingredients: Broad-Spectrum UV Filters, Glycerin. (Price pending — update price and remove pending: true to publish.)","image":"","url":"","pending":true},
+    {"id":"nr-281","brand":"Nivea","name":"Nivea - Refreshing / Purifying Face Wash (150 ml)","category":"face-wash","price":null,"salePrice":null,"delivery":250,"badge":"","description":"Balances excess sebum and keeps shine in check. Key ingredients: Gentle Cleansing Agents, Glycerin. (Price pending — update price and remove pending: true to publish.)","image":"assets/products/nivea-purifying-face-wash-ocean-algae-mixed-to-oily-skin.jpeg","url":"","pending":true},
+    {"id":"nr-282","brand":"Nivea Sun","name":"Nivea Sun - Kids Protect/Care 5-in-1 UV Protection Spray SPF","category":"sunscreen","price":null,"salePrice":null,"delivery":250,"badge":"","description":"Protects against UVA/UVB rays. Brightens dull skin and helps even out tone. Key ingredients: Broad-Spectrum UV Filters, Glycerin. (Price pending — update price and remove pending: true to publish.)","image":"assets/products/nivea-sun-protect-moisture-spf50-200ml.jpeg","url":"","pending":true},
     {"id":"nr-283","brand":"OGX","name":"OGX - Renewing + Argan Oil of Morocco Shampoo/Cond. (385 ml)","category":"hair","price":null,"salePrice":null,"delivery":250,"badge":"","description":"Nourishes scalp and lengths. Hydrates deeply and restores soft, smooth texture. Key ingredients: Argan Oil. (Price pending — update price and remove pending: true to publish.)","image":"","url":"","pending":true},
     {"id":"nr-284","brand":"Reginald Men","name":"Reginald Men - Helios Moisturising Sunscreen SPF 50+ PA++++ (","category":"sunscreen","price":null,"salePrice":null,"delivery":250,"badge":"","description":"Protects against UVA/UVB rays. Hydrates deeply and restores soft, smooth texture. Key ingredients: Broad-Spectrum UV Filters, Glycerin. (Price pending — update price and remove pending: true to publish.)","image":"","url":"","pending":true},
     {"id":"nr-285","brand":"Sunsilk","name":"Sunsilk - Activ-Infusion Anti-Dandruff Healthy Strong Shampoo","category":"hair","price":null,"salePrice":null,"delivery":250,"badge":"","description":"Cleanses scalp gently. Lifts flakes and soothes an itchy scalp. Key ingredients: Conditioning Agents, Botanical Oils. (Price pending — update price and remove pending: true to publish.)","image":"","url":"","pending":true},
@@ -2813,17 +2764,19 @@ window.ICONS = {
 (() => {
   const S = window.SITE, IC = window.ICONS || {}, $ = (id) => document.getElementById(id);
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const safeUrl = (u) => { const s = String(u || "").trim(); return /^(https?:\/\/|#|assets\/|images\/)/.test(s) ? s : ""; };
   const money = (n) => `${S.currency} ${Number(n).toLocaleString("en-US")}`;
   const icon = (n) => (IC[n] ? `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>` : '<span class="icon-slot" aria-hidden="true"></span>');
   const isPriced = (p) => Number(p.salePrice ?? p.price) > 0;
   const inBudget = (p, id) => { const b = S.budgets.find((x) => x.id === id); const v = p.salePrice ?? p.price; return isPriced(p) && (!b || (v >= b.min && v <= b.max)); };
   window.SITE_UI = {
-    money, icon, esc, inBudget, isPriced,
+    money, icon, esc, safeUrl, inBudget, isPriced,
     catName: (id) => (S.categories.find((c) => c.id === id) || { name: id }).name,
-    url: (p) => p.url || `#p-${p.id}`,
+    url: (p) => safeUrl(p.url) || `#p-${p.id}`,
     qtyHtml: () => `<div class="qty"><button type="button" data-q="-1" aria-label="Decrease quantity">−</button><input type="number" inputmode="numeric" min="1" max="${S.discount.maxQuantity}" value="1" aria-label="Quantity"><button type="button" data-q="1" aria-label="Increase quantity">+</button></div>`,
     freeNote: (count, short) => { const F = S.freeDelivery, left = F.minItems - count; return count >= F.minItems ? (short ? `FREE (${F.minItems}+ items)` : "🎉 " + F.unlockedText) : (short ? F.standardText + ", confirmed on WhatsApp" : `Add ${left} more item${left > 1 ? "s" : ""} for FREE delivery`); },
     discountEligible: (p) => inBudget(p, S.discount.budgetId),
+    offer: (lowQty, totalQty) => (totalQty >= S.freeDelivery.minItems ? 0 : S.discount.tiers.reduce((off, t) => (lowQty >= t.qty ? Math.max(off, t.off) : off), 0)),
     priceHtml: (p) => (!isPriced(p) ? `<span class="price-pending">Pending</span>` : p.salePrice != null ? `<s class="price-old">${money(p.price)}</s> <span class="price-now">${money(p.salePrice)}</span>` : money(p.price))
   };
   const cats = S.categories, all = window.PRODUCTS;
@@ -3092,6 +3045,13 @@ window.ICONS = {
     saveCart();
   };
 
+  // Exclusive Offer for the whole bag (only Low Budget items count towards it)
+  const bagOffer = () => {
+    const count = (list) => list.reduce((s, i) => s + i.qty, 0);
+    const low = state.cart.filter((i) => { const p = products.find((x) => x.id === i.id); return p && SITE_UI.discountEligible(p); });
+    return SITE_UI.offer(count(low), count(state.cart));
+  };
+
   // Render cart
   const renderCart = () => {
     const totalCount = state.cart.reduce((sum, item) => sum + item.qty, 0);
@@ -3099,8 +3059,9 @@ window.ICONS = {
 
     cartCountEl.textContent = totalCount;
     cartSubtotalEl.textContent = formatPrice(subtotal);
+    const off = bagOffer();
     const fn = document.getElementById("cartFreeNote");
-    if (fn) fn.textContent = SITE_UI.freeNote(totalCount);
+    if (fn) fn.textContent = (off ? `${window.SITE.discount.label}: − ${formatPrice(off)} (pay ${formatPrice(subtotal - off)} + delivery). ` : "") + SITE_UI.freeNote(totalCount);
 
     if (!state.cart.length) {
       cartItemsContainer.innerHTML = `<p style="color: var(--muted); text-align:center; margin-top: 2rem;">Your shopping bag is empty.</p>`;
@@ -3241,7 +3202,8 @@ window.ICONS = {
       "",
       ...lines,
       "",
-      `Total: ${formatPrice(total)}`,
+      ...(bagOffer() ? [`${window.SITE.discount.label}: − ${formatPrice(bagOffer())}`] : []),
+      `Total: ${formatPrice(total - bagOffer())}`,
       `Delivery charge: ${SITE_UI.freeNote(state.cart.reduce((s, i) => s + i.qty, 0), true)}`,
       `Name: ${name}`,
       `Delivery: ${address}`
@@ -3666,9 +3628,12 @@ function typed(){const x=$('o').value.trim();if(!x)return;c=match(x);if(/pregnan
     if (d.startsWith("0")) d = "94" + d.slice(1); else if (d.length === 9 && d[0] === "7") d = "94" + d;
     return /^[1-9]\d{7,14}$/.test(d) && (!d.startsWith("94") || /^947\d{8}$/.test(d)) ? d : "";
   };
+  let lastLeadTs = 0;
   const saveLead = async (row) => {
     const D = S0.database || {};
     if (!D.saveLeads || !C.supabaseUrl) return true;
+    if (Date.now() - lastLeadTs < 3000) return false;
+    lastLeadTs = Date.now();
     try {
       const res = await fetch(`${C.supabaseUrl.replace(/\/$/, "")}/rest/v1/${D.leadsTable || "quiz_leads"}`, { method: "POST", headers: { ...NR.supabaseHeaders(true), Prefer: "return=minimal" }, body: JSON.stringify(row) });
       return res.ok;
@@ -3701,7 +3666,7 @@ function renderAbout() {
   const fg = id('founderGrid'); fg.textContent = '';
   (A.founders || []).forEach((f) => {
     const d = el('div', '', fg); d.className = 'founder' + (f.name ? '' : ' ph');
-    if (f.photo) { const im = document.createElement('img'); im.src = f.photo; im.alt = f.name || ''; d.appendChild(im); }
+    if (f.photo && /^(https?:\/\/|assets\/|images\/)/.test(String(f.photo))) { const im = document.createElement('img'); im.src = f.photo; im.alt = f.name || ''; d.appendChild(im); }
     el('h3', f.name || 'Name', d); el('span', (f.role && (f.role[lg] || f.role.en)) || '', d);
     md(el('p', '', d), (f.bio && (f.bio[lg] || f.bio.en)) || 'Short bio goes here.');
   });
@@ -3709,6 +3674,7 @@ function renderAbout() {
 function show() {
   const u = L[lg], P = (k) => PR.find((p) => p.id === k);
   renderAbout();
+  if (!$('l')) return;
   chips($('l'), NAMES, LG.indexOf(lg), (i) => (lg = LG[i]));
   $('h1').textContent = u.a; $('h2').textContent = u.b; $('pl').textContent = u.pl; $('d').textContent = u.d;
   $('dm').textContent = u.dm; $('dm').href = wa('Hello NaturaChem! I’d like help choosing a routine.');
@@ -3773,8 +3739,10 @@ function tiles() {
     b.onclick = () => { NR.handleSearchInput(n); NR.setCategory('all'); id('shop').scrollIntoView({ behavior: 'smooth' }); };
   });
 }
-$('pg').onchange = show; $('ob').onclick = typed; $('o').onkeydown = (e) => { if (e.key === 'Enter') typed(); };
-window.NRGuide = { setConcern: (k) => { c = k; show(); } };
+const frame = id('skinGuide');
+window.NRGuide = { setConcern: (k) => frame.contentWindow.postMessage({ concern: k }, '*') };
+window.addEventListener('message', (e) => { if (e.source === frame.contentWindow && e.data.height) frame.style.height = e.data.height + 'px'; });
+frame.addEventListener('load', () => frame.contentWindow.postMessage({ ready: true }, '*'));
 show();
 })();
 </script>
@@ -3795,14 +3763,14 @@ show();
     <button type="button" class="order-close" aria-label="Close">&times;</button>
     <div class="ord-head"><div class="ord-img" id="ordImg"></div><div class="ord-meta"><span class="ord-brand" id="ordBrand"></span><h3 id="ordTitle"></h3><div class="ord-price" id="ordPrice"></div></div></div>
     <p class="guest-note">✓ Guest checkout · no account or login needed</p>
-    <div class="ord-row"><span>Quantity <small lang="ta">${T.quantity}</small></span><div class="qty"><button type="button" data-oq="-1" aria-label="Decrease quantity">−</button><input id="ordQty" type="number" inputmode="numeric" min="1" max="${S.discount.maxQuantity}" value="1" aria-label="Quantity"><button type="button" data-oq="1" aria-label="Increase quantity">+</button></div></div>
+    <div class="ord-row"><span>Quantity</span><div class="qty"><button type="button" data-oq="-1" aria-label="Decrease quantity">−</button><input id="ordQty" type="number" inputmode="numeric" min="1" max="${S.discount.maxQuantity}" value="1" aria-label="Quantity"><button type="button" data-oq="1" aria-label="Increase quantity">+</button></div></div>
     <div class="ord-tiers" id="ordTiers"></div>
     <div class="ord-progress"><div class="ord-bar"><i id="ordFill"></i></div><p id="ordProg"></p></div>
     <div class="ord-summary" aria-live="polite">
       <div><span>Subtotal</span><b id="ordSub"></b></div>
-      <div id="ordDiscRow"><span>Discount <small lang="ta">${T.discount}</small></span><b id="ordDisc" class="ord-green"></b></div>
-      <div><span>Delivery <small lang="ta">${T.delivery}</small></span><b id="ordDel"></b></div>
-      <div class="ord-total"><span>Total <small lang="ta">${T.total}</small></span><b id="ordTotal"></b></div>
+      <div id="ordDiscRow"><span>${esc(S.discount.label)}</span><b id="ordDisc" class="ord-green"></b></div>
+      <div><span>Delivery</span><b id="ordDel"></b></div>
+      <div class="ord-total"><span>Total</span><b id="ordTotal"></b></div>
       <p class="ord-save" id="ordSave" hidden></p>
     </div>
     <div class="ord-fields">
@@ -3818,10 +3786,9 @@ show();
   const g = (i) => dlg.querySelector("#" + i);
   let cur = null;
   const calc = (p, q) => {
-    const unit = p.salePrice ?? p.price, sub = unit * q; let pct = 0;
-    if (U.discountEligible(p)) tiers.forEach((t) => { if (q >= t.qty) pct = t.percent; });
-    const disc = Math.round((sub * pct) / 100), del = free(q) ? 0 : p.delivery;
-    return { unit, sub, pct, disc, del, total: sub - disc + del, saved: disc + (free(q) ? p.delivery : 0) };
+    const unit = p.salePrice ?? p.price, sub = unit * q;
+    const disc = U.offer(U.discountEligible(p) ? q : 0, q), del = free(q) ? 0 : p.delivery;
+    return { unit, sub, disc, del, total: sub - disc + del, saved: disc + (free(q) ? p.delivery : 0) };
   };
   const qtyVal = () => Math.min(S.discount.maxQuantity, Math.max(1, Math.round(Number(g("ordQty").value)) || 1));
   const refresh = () => {
@@ -3829,13 +3796,13 @@ show();
     g("ordQty").value = q;
     g("ordPrice").innerHTML = U.priceHtml(cur) + " <small>each</small>";
     g("ordSub").textContent = money(c.sub);
-    g("ordDiscRow").hidden = !elig; g("ordDisc").textContent = c.pct ? `− ${money(c.disc)} (${c.pct}%)` : "—";
+    g("ordDiscRow").hidden = !elig; g("ordDisc").textContent = c.disc ? `− ${money(c.disc)}` : "—";
     g("ordDel").innerHTML = c.del ? money(c.del) : `<s>${money(cur.delivery)}</s> FREE`;
     const tot = g("ordTotal"), tx = money(c.total);
     if (tot.textContent !== tx) { tot.textContent = tx; tot.classList.remove("bump"); void tot.offsetWidth; tot.classList.add("bump"); }
     g("ordSave").hidden = !c.saved; g("ordSave").textContent = `🎉 You save ${money(c.saved)} on this order`;
-    const chips = elig ? tiers.filter((t, i) => i === 0 || t.percent !== tiers[i - 1].percent) : [];
-    g("ordTiers").innerHTML = chips.map((t) => `<span class="${q >= t.qty ? "on" : ""}">Buy ${t.qty}+: ${t.percent}% off</span>`).join("") + `<span class="${free(q) ? "on" : ""}">Buy ${F0.minItems}+: FREE delivery</span>`;
+    const chips = elig ? tiers : [];
+    g("ordTiers").innerHTML = chips.map((t) => `<span class="${q >= t.qty ? "on" : ""}">Buy ${t.qty}: ${money(t.off)} off</span>`).join("") + `<span class="${free(q) ? "on" : ""}">Buy ${F0.minItems}+: FREE delivery</span>`;
     g("ordFill").style.width = Math.min(100, (q / F0.minItems) * 100) + "%";
     g("ordProg").textContent = free(q) ? "🎉 " + F0.unlockedText : `Add ${F0.minItems - q} more for FREE delivery`;
     return { q, c };
@@ -3864,7 +3831,7 @@ show();
     if (!name || !addr) { err.textContent = "Please enter your name and delivery address / city."; err.hidden = false; (name ? g("ordAddr") : g("ordName")).focus(); return; }
     try { if (g("ordRemember").checked) localStorage.setItem("nr_checkout", JSON.stringify({ name, phone, addr })); else localStorage.removeItem("nr_checkout"); } catch (e) { /* ignore */ }
     const { q, c } = refresh();
-    const msg = ["Hello NaturaChem! I’d like to order:", `Product: ${cur.name}`, `Quantity: ${q}`, `Price each: ${money(c.unit)}`, `Subtotal: ${money(c.sub)}`, ...(c.pct ? [`Discount: ${c.pct}% (− ${money(c.disc)})`] : []), `Delivery: ${c.del ? money(c.del) : "FREE"}`, `Total: ${money(c.total)}`, "", `Name: ${name}`, ...(phone ? [`Phone: ${phone}`] : []), `Delivery address: ${addr}`].join("\n");
+    const msg = ["Hello NaturaChem! I’d like to order:", `Product: ${cur.name}`, `Quantity: ${q}`, `Price each: ${money(c.unit)}`, `Subtotal: ${money(c.sub)}`, ...(c.disc ? [`${S.discount.label}: − ${money(c.disc)}`] : []), `Delivery: ${c.del ? money(c.del) : "FREE"}`, `Total: ${money(c.total)}`, "", `Name: ${name}`, ...(phone ? [`Phone: ${phone}`] : []), `Delivery address: ${addr}`].join("\n");
     window.open(wa(msg), "_blank", "noopener");
   };
   dlg.addEventListener("keydown", (e) => {   // keep Tab inside the pop-up
@@ -3883,10 +3850,10 @@ show();
     page.innerHTML = `<div class="container product-view"><a class="back-link" href="#shop">← Back to shop</a><div class="pv-grid"><div class="pv-media">${img}</div><div class="pv-info">
       <span class="eyebrow">${esc(p.brand)} · ${esc(U.catName(p.category))}</span><h1>${esc(p.name)}</h1>
       <p class="pv-price">${U.priceHtml(p)}</p>${priced ? `<p class="pv-delivery">Delivery: ${money(p.delivery)}</p>` : ""}
-      ${priced && U.discountEligible(p) ? `<p class="pv-save">${esc(tiers.map((t) => `Buy ${t.qty}+: ${t.percent}% off`).join(" · "))}</p>` : ""}
-      ${priced ? `${U.qtyHtml()}<div class="pv-actions"><button type="button" class="btn btn-primary" data-buy-id="${esc(p.id)}">Buy Now <span lang="ta">· ${T.buyNow}</span></button><button type="button" class="btn btn-secondary" id="pvAdd">Add to Bag <span lang="ta">· ${T.addToBag}</span></button></div>` : ""}
+      ${priced && U.discountEligible(p) ? `<p class="pv-save">${esc(S.discount.label)}: ${esc(tiers.map((t) => `Buy ${t.qty}: ${money(t.off)} off`).concat(`Buy ${S.freeDelivery.minItems}+: FREE delivery`).join(" · "))}</p>` : ""}
+      ${priced ? `${U.qtyHtml()}<div class="pv-actions"><button type="button" class="btn btn-primary" data-buy-id="${esc(p.id)}">Buy Now</button><button type="button" class="btn btn-secondary" id="pvAdd">Add to Bag</button></div>` : ""}
       <a class="btn btn-whatsapp btn-full pv-chat" target="_blank" rel="noopener" href="${esc(wa(priced ? `Hello NaturaChem! I have a question about ${p.name}.` : `Hello NaturaChem! Please share the price for ${p.name}.`))}">${U.icon("whatsapp")} ${priced ? "Chat on WhatsApp about this product" : "Ask Price on WhatsApp"}</a>
-      <h2 class="pv-h">Description <span lang="ta">· ${T.description}</span></h2><p>${esc(p.description)}</p></div></div></div>`;
+      <h2 class="pv-h">Description</h2><p>${esc(p.description)}</p></div></div></div>`;
     if (priced && $("pvAdd")) $("pvAdd").onclick = () => { NR.addToCart(p.id, Number(page.querySelector(".qty input").value) || 1); NR.setCartOpen(true); };
   };
   const route = () => {
@@ -3983,30 +3950,6 @@ show();
   if (fb) { const t = `<span>${window.SITE_UI.icon("truck")}${window.SITE_UI.esc(S.freeDelivery.barText)}</span>`; fb.innerHTML = `<div class="free-track">${t.repeat(8)}</div>`; }
 
   // Subtle December floating Santa sleigh + falling snow (auto-active Dec 1 - Dec 31)
-  if (new Date().getMonth() === 11 && !reduce && !document.querySelector(".xmas-santa-wrap")) {
-    const sw = document.createElement("div");
-    sw.className = "xmas-santa-wrap";
-    sw.setAttribute("aria-hidden", "true");
-    sw.innerHTML = `<div class="xmas-santa"><svg viewBox="0 0 220 56" fill="currentColor" aria-hidden="true">
-      <!-- Reindeer 2 (lead) -->
-      <path d="M188 26c4-3 8-2 11 1l5-3c1-1 3 0 2 2l-3 4 4 2c1 1 0 3-2 3h-4l-3 7c-1 2-3 1-3-1l2-6-6 1-2 6c-1 2-3 1-3-1l2-7c-3-2-3-6 0-8zm13-6l-2-5m2 5l4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-      <!-- Reindeer 1 -->
-      <path d="M142 29c4-3 8-2 11 1l5-3c1-1 3 0 2 2l-3 4 4 2c1 1 0 3-2 3h-4l-3 7c-1 2-3 1-3-1l2-6-6 1-2 6c-1 2-3 1-3-1l2-7c-3-2-3-6 0-8zm13-6l-2-5m2 5l4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-      <!-- Reins -->
-      <path d="M96 34 Q138 30 186 29" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.85"/>
-      <!-- Sleigh & Santa -->
-      <path d="M22 42c16 4 46 4 64 0 5-1 9-4 11-8l-4-1c-2 3-5 5-9 6H30l-4-6-4 2 4 7z"/>
-      <path d="M30 36h48c3 0 6-2 7-5l3-6H66l-4 5H34l-4-8H22l8 14z" fill="#ff6b6b"/>
-      <!-- Santa silhouette & red hat -->
-      <circle cx="52" cy="20" r="5" fill="#fffdf5"/>
-      <path d="M44 26c2-3 14-3 16 0l2 6H42l2-6z" fill="#ff6b6b"/>
-      <path d="M47 16l5-6 6 5-11 1z" fill="#ff6b6b"/>
-      <circle cx="52" cy="9" r="2.2" fill="#fffdf5"/>
-      <!-- Sack of gifts -->
-      <ellipse cx="36" cy="25" rx="7" ry="6" fill="#3ecf72"/>
-    </svg></div>`;
-    document.body.appendChild(sw);
-  }
   if (new Date().getMonth() === 11 && !reduce) {
     const cv = document.createElement("canvas");
     cv.setAttribute("aria-hidden", "true");

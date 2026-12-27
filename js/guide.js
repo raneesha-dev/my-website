@@ -47,9 +47,12 @@ function typed(){const x=$('o').value.trim();if(!x)return;c=match(x);if(/pregnan
     if (d.startsWith("0")) d = "94" + d.slice(1); else if (d.length === 9 && d[0] === "7") d = "94" + d;
     return /^[1-9]\d{7,14}$/.test(d) && (!d.startsWith("94") || /^947\d{8}$/.test(d)) ? d : "";
   };
+  let lastLeadTs = 0;
   const saveLead = async (row) => {
     const D = S0.database || {};
     if (!D.saveLeads || !C.supabaseUrl) return true;
+    if (Date.now() - lastLeadTs < 3000) return false;
+    lastLeadTs = Date.now();
     try {
       const res = await fetch(`${C.supabaseUrl.replace(/\/$/, "")}/rest/v1/${D.leadsTable || "quiz_leads"}`, { method: "POST", headers: { ...NR.supabaseHeaders(true), Prefer: "return=minimal" }, body: JSON.stringify(row) });
       return res.ok;
@@ -82,7 +85,7 @@ function renderAbout() {
   const fg = id('founderGrid'); fg.textContent = '';
   (A.founders || []).forEach((f) => {
     const d = el('div', '', fg); d.className = 'founder' + (f.name ? '' : ' ph');
-    if (f.photo) { const im = document.createElement('img'); im.src = f.photo; im.alt = f.name || ''; d.appendChild(im); }
+    if (f.photo && /^(https?:\/\/|assets\/|images\/)/.test(String(f.photo))) { const im = document.createElement('img'); im.src = f.photo; im.alt = f.name || ''; d.appendChild(im); }
     el('h3', f.name || 'Name', d); el('span', (f.role && (f.role[lg] || f.role.en)) || '', d);
     md(el('p', '', d), (f.bio && (f.bio[lg] || f.bio.en)) || 'Short bio goes here.');
   });
@@ -90,6 +93,7 @@ function renderAbout() {
 function show() {
   const u = L[lg], P = (k) => PR.find((p) => p.id === k);
   renderAbout();
+  if (!$('l')) return;
   chips($('l'), NAMES, LG.indexOf(lg), (i) => (lg = LG[i]));
   $('h1').textContent = u.a; $('h2').textContent = u.b; $('pl').textContent = u.pl; $('d').textContent = u.d;
   $('dm').textContent = u.dm; $('dm').href = wa('Hello NaturaChem! I’d like help choosing a routine.');
@@ -154,7 +158,9 @@ function tiles() {
     b.onclick = () => { NR.handleSearchInput(n); NR.setCategory('all'); id('shop').scrollIntoView({ behavior: 'smooth' }); };
   });
 }
-$('pg').onchange = show; $('ob').onclick = typed; $('o').onkeydown = (e) => { if (e.key === 'Enter') typed(); };
-window.NRGuide = { setConcern: (k) => { c = k; show(); } };
+const frame = id('skinGuide');
+window.NRGuide = { setConcern: (k) => frame.contentWindow.postMessage({ concern: k }, '*') };
+window.addEventListener('message', (e) => { if (e.source === frame.contentWindow && e.data.height) frame.style.height = e.data.height + 'px'; });
+frame.addEventListener('load', () => frame.contentWindow.postMessage({ ready: true }, '*'));
 show();
 })();
