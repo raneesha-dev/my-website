@@ -160,7 +160,15 @@ function tiles() {
 }
 const frame = id('skinGuide');
 window.NRGuide = { setConcern: (k) => frame.contentWindow.postMessage({ concern: k }, '*') };
-window.addEventListener('message', (e) => { if (e.source === frame.contentWindow && e.data.height) frame.style.height = e.data.height + 'px'; });
+window.addEventListener('message', (e) => {
+  if (e.source !== frame.contentWindow || !e.data) return;
+  if (e.data.height) frame.style.height = e.data.height + 'px';
+  if (e.data.openProduct) location.hash = '#p-' + encodeURIComponent(e.data.openProduct);
+  if (Array.isArray(e.data.addRoutine)) {
+    e.data.addRoutine.forEach((pid) => NR.addToCart(pid));
+    NR.setCartOpen(true);
+  }
+});
 frame.addEventListener('load', () => frame.contentWindow.postMessage({ ready: true }, '*'));
 show();
 })();

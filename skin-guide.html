@@ -12,7 +12,7 @@ button{font:inherit;margin:4px 4px 0 0;padding:9px 14px;border:1px solid var(--a
 button[aria-pressed=true]{background:var(--acc);color:var(--on)}
 .p{border-top:1px solid var(--line);padding:10px 0}
 p{margin:6px 0;white-space:pre-line}small{color:var(--mut)}
-a{color:var(--acc)}label{display:block;margin:6px 0}input[type=text]{width:100%;box-sizing:border-box;padding:10px;font:inherit}:root{--bg:#F6F1E7;--card:#fffdf8;--ink:#1c2a20;--mut:#566357;--acc:#1F4D2E;--on:#F6F1E7;--line:#ded5c1}h1,h2{color:var(--acc)}li p{margin:2px 0}#d,#credit{display:block}#credit{margin-top:6px}#credit p{margin:0}#tabs{display:flex;gap:6px;margin:8px 0}#tabs button{flex:1;margin:0}:root{box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}#home{display:none}:root[data-theme="light"]{--bg:#F6F1E7;--card:#fffdf8;--ink:#1c2a20;--mut:#566357;--acc:#1F4D2E;--on:#F6F1E7;--line:#ded5c1;color-scheme:light}:root[data-theme="dark"]{--bg:#121b15;--card:#1a261e;--ink:#F6F1E7;--mut:#b7bfae;--acc:#9bcca8;--on:#121b15;--line:#304236;color-scheme:dark}</style></head><body><main>
+a{color:var(--acc)}label{display:block;margin:6px 0}input[type=text]{width:100%;box-sizing:border-box;padding:10px;font:inherit}:root{--bg:#F6F1E7;--card:#fffdf8;--ink:#1c2a20;--mut:#566357;--acc:#1F4D2E;--on:#F6F1E7;--line:#ded5c1}h1,h2{color:var(--acc)}li p{margin:2px 0}#d,#credit{display:block}#credit{margin-top:6px}#credit p{margin:0}#tabs{display:flex;gap:6px;margin:8px 0}#tabs button{flex:1;margin:0}.prod-link{font-weight:600;text-decoration:underline;text-underline-offset:3px}.routine-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.btn-routine{background:var(--acc);color:var(--on);border-color:var(--acc);font-weight:600;margin:0}.btn-wa{display:inline-block;padding:9px 14px;border:1px solid var(--acc);border-radius:10px;text-decoration:none;font-weight:600}:root{box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}#home{display:none}:root[data-theme="light"]{--bg:#F6F1E7;--card:#fffdf8;--ink:#1c2a20;--mut:#566357;--acc:#1F4D2E;--on:#F6F1E7;--line:#ded5c1;color-scheme:light}:root[data-theme="dark"]{--bg:#121b15;--card:#1a261e;--ink:#F6F1E7;--mut:#b7bfae;--acc:#9bcca8;--on:#121b15;--line:#304236;color-scheme:dark}</style></head><body><main>
 <a id="home" href="/"></a><h1>NaturaChem Skin Guide</h1><p id="tag"></p><div id="l"></div><br>
 <div class="card" id="skincard"><h2 id="a"></h2><div id="s"></div></div>
 <div class="card"><h2 id="b"></h2><div id="c"></div><p id="ol"></p><input type="text" id="o" maxlength="200" aria-labelledby="ol"><button type="button" id="ob"></button>
@@ -834,10 +834,22 @@ function show(){
     mid=r.children.length;
     add('h2',u.guide,r);
     const has=out.steps.some(s=>s.role==='tr'&&s.product),ex=out.exfoliant&&has;
-    const list=(title,roles)=>{add('h2',title,r);const ol=add('ol','',r);roles.forEach(role=>{const st=out.steps.find(s=>s.role===role);if(!st||(role==='tr'&&!st.product))return;const li=add('li','',ol);add('strong',u[role],li);if(st.product){add('p',st.product.name+(st.product.price?' · Rs '+st.product.price.toLocaleString('en-US'):''),li);if(st.product.why?.[lg])add('p',st.product.why[lg],li)}add('p',u.how[role],li)})};
+    const list=(title,roles)=>{add('h2',title,r);const ol=add('ol','',r);roles.forEach(role=>{const st=out.steps.find(s=>s.role===role);if(!st||(role==='tr'&&!st.product))return;const li=add('li','',ol);add('strong',u[role],li);if(st.product){const p=add('p','',li);const ln=document.createElement('a');ln.className='prod-link';ln.href='index.html#p-'+encodeURIComponent(st.product.id);ln.target='_top';ln.textContent=st.product.name;ln.onclick=(e)=>{if(window.parent!==window){e.preventDefault();parent.postMessage({openProduct:st.product.id},'*');}};p.appendChild(ln);if(st.product.price)p.appendChild(document.createTextNode(' · Rs '+st.product.price.toLocaleString('en-US')));if(st.product.why?.[lg])add('p',st.product.why[lg],li)}add('p',u.how[role],li)})};
     list('☀️ '+u.am,ex?['cl','mo','su']:['cl','tr','mo','su']);
     list('🌙 '+u.pm,ex?['cl','mo']:['cl','tr','mo']);
     if(ex)list(u.n2,['cl','tr','mo']);
+    const rProds=out.steps.map(s=>s.product).filter(Boolean);
+    if(rProds.length){
+      const act=document.createElement('div');act.className='routine-actions';
+      const btn=add('button',lg==='si'?'සම්පූර්ණ රූටීනය ලබාගන්න':lg==='ta'?'முழு பராமரிப்பு முறையைப் பெறுங்கள்':'Get Full Routine',act);
+      btn.type='button';btn.className='btn-routine';
+      btn.onclick=()=>{if(window.parent!==window){parent.postMessage({addRoutine:rProds.map(p=>p.id)},'*');}else{location.href='index.html#p-'+encodeURIComponent(rProds[0].id);}};
+      const wa=document.createElement('a');wa.className='btn-wa';wa.target='_blank';wa.rel='noopener';
+      wa.textContent=lg==='si'?'WhatsApp හරහා ඇණවුම් කරන්න':lg==='ta'?'WhatsApp மூலம் ஆர்டர் செய்யுங்கள்':'Order Routine on WhatsApp';
+      const msg='Hello NaturaChem! I’d like this full routine:\n'+rProds.map((p,i)=>`${i+1}. ${p.name}${p.price?' — Rs '+p.price.toLocaleString('en-US'):''}`).join('\n');
+      wa.href='https://wa.me/94761823386?text='+encodeURIComponent(msg);
+      act.appendChild(wa);r.appendChild(act);
+    }
   }
   if(scalp){mid=r.children.length;add('h2',u.guide,r);add('p',u.scalp,r)}
   const kids=[...r.children],end=kids.length;
