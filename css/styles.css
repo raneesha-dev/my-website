@@ -1445,7 +1445,12 @@ a.social-icon:hover{background:var(--forest);color:#fff}
 .hb-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:.5s}.hb-slide.on{opacity:1;visibility:visible}
 .hb-slide video,.hb-slide img.hb-media{width:100%;height:100%;object-fit:contain;display:block}.hb-slide>a{display:block;height:100%}
 .hb-intro{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;text-align:center;padding:12px}
-.hb-intro h1{font:500 1.6rem/1.3 var(--font-serif);color:var(--forest);margin:0}
+.seo-hero-h1{font:600 clamp(1.15rem,2.4vw,1.55rem)/1.25 var(--font-serif);color:var(--forest);text-align:center;margin:0 0 .65rem;letter-spacing:.01em}
+.guide-open-link{text-align:center;margin:.6rem 0 0;font-size:.9rem}
+.guide-open-link a{color:var(--forest);font-weight:600;text-underline-offset:3px}
+.ethos-seo{margin-top:.75rem;color:var(--muted);font-size:.95rem;line-height:1.6}
+.ethos-seo a{color:var(--forest);font-weight:600;text-underline-offset:3px}
+.hb-intro h1,.hb-intro h2{font:500 1.6rem/1.3 var(--font-serif);color:var(--forest);margin:0}
 .hb-logo{width:60%;max-width:300px;height:auto;mix-blend-mode:multiply}
 .hb-arrow{padding:.55rem 1.1rem;border-radius:30px;background:#E6EEE3;border:1px solid #9DB59A;color:var(--forest);font:inherit;cursor:pointer}
 .hb-arrow[aria-expanded=true] span{display:inline-block;transform:rotate(180deg)}
@@ -1491,7 +1496,7 @@ a.social-icon:hover{background:var(--forest);color:#fff}
 .hero-banner-wrap>.container{max-width:none;padding:0}
 #hbBars{max-width:none;border-radius:0;max-height:85vh;background:#fff}
 .hb-slide video{object-fit:cover}
-@media(min-width:900px){#hbBars:not(.open){aspect-ratio:16/9!important}.hb-intro h1{font-size:2.4rem}.hb-logo{max-width:340px}}
+@media(min-width:900px){#hbBars:not(.open){aspect-ratio:16/9!important}.hb-intro h1,.hb-intro h2{font-size:2.4rem}.hb-logo{max-width:340px}}
 .hero-ctas-center{padding:0 1rem}
 .free-bar{margin-top:1rem;border-radius:0}
 
@@ -1540,7 +1545,7 @@ body.no-scroll{overflow:hidden}
 #hbBars{container-type:inline-size}
 #hbBars:not(.open){aspect-ratio:16/9!important}
 .hb-intro{display:grid;grid-template-columns:1.3fr 1fr;grid-template-areas:"t l" "b l" "k l" "m m";align-content:center;align-items:center;justify-items:start;gap:.5rem 1rem;padding:3% 6%;text-align:left}
-.hb-intro h1{grid-area:t;font-size:clamp(1.05rem,4.4cqw,2.8rem)}
+.hb-intro h1,.hb-intro h2{grid-area:t;font-size:clamp(1.05rem,4.4cqw,2.8rem)}
 .hb-logo{grid-area:l;justify-self:center;width:100%;max-width:340px}
 .hb-btnwrap{grid-area:b}
 .hb-arrow{min-height:36px;padding:.4rem .9rem;font-size:clamp(.72rem,2.2cqw,1rem)}
