@@ -28,8 +28,7 @@ window.SITE = {
   /* 2. WHATSAPP — numbers are digits only, country code first (94 = Sri Lanka, no +) */
   whatsapp: {
     orderNumbers: [
-      { label: "WhatsApp 1 (+94 78 152 6479)", number: "94781526479" },  // first number = used by Buy Now
-      { label: "WhatsApp 2 (+94 71 211 4883)", number: "94712114883" }
+      { label: "WhatsApp (+94 76 182 3386)", number: "94761823386" }  // used by Buy Now & Order on WhatsApp
     ],
     groupUrl: "https://chat.whatsapp.com/I3kVFzYcOfK53YrMUdc1Sy",
     chatMessage: "Hello NaturaChem! I’d like some help choosing products.",   // first message when someone taps a Chat on WhatsApp button
