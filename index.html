@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
+  <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <title>NaturaChem Sri Lanka — Science-Based Skincare &amp; Cosmetics</title>
+  <title>NaturaChem Sri Lanka — Cosmetics &amp; Skincare</title>
   <link rel="canonical" href="https://naturachem.lk/" />
   <meta name="robots" content="index, follow" />
   <meta property="og:title" content="NaturaChem Sri Lanka — Science-Based Skincare, Inspired by Chemistry" />
@@ -34,17 +34,19 @@
   <link rel="icon" type="image/jpeg" href="assets/favicon.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="css/styles.css?v=20261229d" />
-
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Noto+Sans+Sinhala:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=20261231b" />
 </head>
 <body>
-<!-- Announcement Bar -->
-  <div class="announcement-bar promo-bar" id="promoBar"></div>
+  <!-- Top Announcement Bar -->
+  <div class="nc-top announcement-bar" id="ncTopBar">
+    <span>Free delivery when you buy 4 items</span>
+  </div>
+  <div class="announcement-bar promo-bar" id="promoBar" hidden></div>
 
   <!-- Sticky Header -->
-  <header class="site-header" id="siteHeader">
-    <div class="container header-inner">
+  <header class="site-header nc-header" id="siteHeader">
+    <div class="nc-header-inner">
       <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
           <line x1="3" y1="7" x2="21" y2="7" />
@@ -53,23 +55,26 @@
         </svg>
       </button>
 
-      <a href="#top" class="brand-logo">
-        <img src="assets/logo.jpg" alt="NaturaChem Logo" class="brand-logo-img" width="44" height="44" />
-        <div class="brand-text">
+      <a href="#top" class="brand-logo nc-brand">
+        <img src="assets/logo.jpg" alt="NaturaChem Logo" class="brand-logo-img nc-logo-img" width="56" height="56" />
+        <div class="brand-text nc-brandname">
           <span class="brand-name">NaturaChem.</span>
-          <span class="brand-sub">Cosmetics &amp; Skincare</span>
+          <small class="brand-sub">COSMETICS &amp; SKINCARE</small>
         </div>
       </a>
 
-      <nav class="desktop-nav" aria-label="Main navigation">
+      <nav class="desktop-nav nc-nav" aria-label="Main navigation">
         <a href="#shop" data-filter="all">Shop All</a>
         <a href="#categories">Categories</a>
-        <a href="#guide">Skin Guide</a>
+        <a href="#guide-promo">Skin Guide</a>
         <a href="#about">About</a>
       </nav>
 
-      <div class="header-actions">
-        <button class="icon-btn" id="searchToggleBtn" aria-label="Search products">
+      <div class="header-actions nc-actions">
+        <div class="nc-search-wrap">
+          <input type="search" id="headerSearchInput" class="nc-search-input" placeholder="Search products" aria-label="Search products" />
+        </div>
+        <button class="icon-btn nc-mobile-search-trigger" id="searchToggleBtn" aria-label="Search products" hidden>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
             <circle cx="11" cy="11" r="7" />
             <line x1="16.5" y1="16.5" x2="21" y2="21" />
@@ -83,20 +88,17 @@
           </svg>
         </button>
 
-        <button class="cart-btn" id="cartOpenBtn" aria-label="Open shopping bag">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-            <path d="M6 7h12l1 13H5L6 7z" />
-            <path d="M9 7V5a3 3 0 0 1 6 0v2" />
-          </svg>
+        <button class="cart-btn nc-bag-btn" id="cartOpenBtn" aria-label="Open shopping bag">
+          <span>Bag</span>
           <span class="cart-count" id="cartCount">0</span>
         </button>
       </div>
     </div>
 
-    <!-- Expandable Search Bar -->
+    <!-- Expandable Mobile Search Bar (kept for app.js compatibility) -->
     <div class="header-search-bar" id="headerSearchBar" hidden>
       <div class="container header-search-inner">
-        <input type="search" id="headerSearchInput" placeholder="Search serums, cleansers, Plum, hair care..." aria-label="Search products" />
+        <input type="search" id="headerSearchInputFallback" placeholder="Search products" aria-label="Search products" />
         <button class="text-btn" id="closeSearchBtn">Close</button>
       </div>
     </div>
@@ -107,7 +109,7 @@
     <div class="mobile-nav-panel">
       <div class="mobile-nav-top">
         <div class="brand-logo">
-          <img src="assets/logo.jpg" alt="NaturaChem Logo" class="brand-logo-img" width="38" height="38" />
+          <img src="assets/logo.jpg" alt="NaturaChem Logo" class="brand-logo-img" width="40" height="40" />
           <span class="brand-name">NaturaChem.</span>
         </div>
         <button class="icon-btn" id="closeMobileMenuBtn" aria-label="Close menu">&times;</button>
@@ -115,7 +117,8 @@
       <nav class="mobile-nav-links">
         <a href="#shop" data-filter="all">Shop All</a>
         <span data-render="category-links" style="display:contents"></span>
-        <a href="#guide">Skin Guide</a>
+        <a href="#guide-promo">Skin Guide</a>
+        <a href="#our-commitment">Safety &amp; Trust</a>
         <a href="#about">Our Story</a>
         <a href="#connect">Connect With Us</a>
       </nav>
@@ -124,79 +127,140 @@
 
   <main id="top">
     <section class="product-page" id="productPage" hidden></section>
-    <!-- Hero Section -->
-    <section class="hero hero-banner-wrap">
-      <div class="container">
+
+    <!-- 1. Hero Banner Carousel -->
+    <section class="hero hero-banner-wrap nc-hero">
+      <div class="nc-hero-inner">
         <h1 class="seo-hero-h1">NaturaChem Sri Lanka — Science-Based Skincare &amp; Cosmetics</h1>
         <div id="hbBars" aria-roledescription="carousel" aria-label="Featured"></div>
         <div id="hbDots"></div>
-        <div class="hero-ctas hero-ctas-center">
-          <a href="#shop" class="btn btn-primary">Explore Collection</a>
-          <a href="#" class="btn btn-whatsapp" data-wa-chat target="_blank" rel="noopener">Chat on WhatsApp</a>
-          <a href="https://chat.whatsapp.com/I3kVFzYcOfK53YrMUdc1Sy" target="_blank" rel="noopener" class="btn btn-secondary">Join WhatsApp Group</a>
-        </div>
-        <div class="free-bar" id="freeBar" role="note"></div>
       </div>
     </section>
 
-    <!-- Category Highlight Blocks -->
-    <section class="categories-section" id="categories">
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">Curated Routines</span>
-          <h2>Shop by Category</h2>
-        </div>
-        <div class="category-grid" id="categoryGrid"></div>
-      </div>
-    </section>
-
-    <section class="concern-section" id="concerns"><div class="container">
-      <div class="section-header"><span class="eyebrow">Find What Fits</span><h2>Shop by <strong>Concern</strong></h2></div>
-      <div class="tile-row" id="concernTiles"></div>
-    </div></section>
-
-    <section class="brand-section" id="brands"><div class="container">
-      <div class="section-header"><span class="eyebrow">Authentic Brands</span><h2>Shop by <strong>Brand</strong></h2></div>
-      <div class="tile-row" id="brandTiles"></div>
-      <p class="brand-note">Independent retailer. Brand names belong to their owners.</p>
-    </div></section>
-
-    <section class="brand-section" id="affordable"><div class="container">
-      <div class="section-header"><span class="eyebrow">Budget-Friendly</span><h2>Affordable <strong>Picks</strong></h2></div>
-      <div class="tile-row" id="affordableTiles"></div>
-    </div></section>
-
-    <section class="guide-section" id="guide"><div class="container">
-      <iframe id="skinGuide" src="skin-guide?v=20261229b" title="NaturaChem Skin Guide" style="width:100%;height:900px;border:0;display:block"></iframe>
-      <p class="guide-open-link"><a href="/skin-guide">Open Full Skin Guide</a></p>
-    </div></section>
-
-    <!-- Shop Catalog Section -->
-    <section class="shop-section" id="shop">
-      <div class="container">
-        <div class="shop-toolbar">
-          <div>
-            <span class="eyebrow">The Collection</span>
-            <h2>Everyday Essentials</h2>
-          </div>
-
-          <div class="toolbar-controls">
-            <div class="search-wrap">
-              <input type="search" id="catalogSearch" placeholder="Search products..." aria-label="Filter products by name" />
+    <!-- 2. NaturaChem Skin Guide Promo Card -->
+    <section class="nc-section nc-guide-promo-wrap" id="guide-promo">
+      <div class="nc-wrap">
+        <div class="nc-guide-card">
+          <div class="nc-guide-copy">
+            <span class="nc-kicker">NaturaChem Skin Guide</span>
+            <h2 class="nc-guide-title">Your Skin. Your Needs. Your Perfect Care.</h2>
+            <p class="nc-guide-desc">Discover your skin type, understand your skin concerns and find skincare recommendations tailored to your needs.</p>
+            <div class="nc-lang-pills" role="group" aria-label="Skin guide languages">
+              <a href="/skin-guide" class="nc-lang-pill">English</a>
+              <a href="/skin-guide" class="nc-lang-pill">සිංහල</a>
+              <a href="/skin-guide" class="nc-lang-pill">தமிழ்</a>
             </div>
-            <select id="sortSelect" aria-label="Sort products">
+            <a href="#guide" class="nc-cta-pill">EXPLORE YOUR SKIN GUIDE <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="nc-guide-visual" aria-hidden="true">
+            <img src="assets/botanical-dew-bg.jpg" alt="" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. The NaturaChem Safety & Trust Circle Card -->
+    <section class="nc-section" id="our-commitment">
+      <div class="nc-wrap">
+        <div class="nc-trust-card" role="button" tabindex="0" id="openCommitmentBtn" aria-label="Explore the NaturaChem Safety and Trust Circle">
+          <div class="nc-orbit" aria-hidden="true">
+            <div class="nc-orbit-ring"></div>
+            <div class="nc-orbit-center">
+              <img src="assets/logo.jpg" alt="" width="118" height="118" loading="lazy" />
+            </div>
+            <span class="nc-orbit-pill nc-op-1">Product Authenticity</span>
+            <span class="nc-orbit-pill nc-op-2">Scientific Understanding</span>
+            <span class="nc-orbit-pill nc-op-3">Responsible Product Selection</span>
+            <span class="nc-orbit-pill nc-op-4">Transparency &amp; Trust</span>
+          </div>
+          <div class="nc-trust-copy">
+            <span class="nc-kicker">The NaturaChem Safety &amp; Trust Circle</span>
+            <h2 class="nc-trust-title">A commitment to responsible skincare.</h2>
+            <p class="nc-trust-desc">We curate authentic products with clear ingredient lists, honest claims, and guidance rooted in chemistry.</p>
+            <span class="nc-cta-pill nc-cta-outline">EXPLORE OUR COMMITMENT <span aria-hidden="true">→</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Public Health & Dermatology Resource Strip -->
+    <section class="nc-section nc-res-section">
+      <div class="nc-wrap">
+        <div class="nc-res-grid">
+          <a class="nc-res-card" href="https://nmra.gov.lk/" target="_blank" rel="noopener noreferrer">
+            <strong>NMRA &ndash; Sri Lanka <span aria-hidden="true">↗</span></strong>
+            <small>National Medicines Regulatory Authority</small>
+          </a>
+          <a class="nc-res-card" href="https://www.who.int/" target="_blank" rel="noopener noreferrer">
+            <strong>WHO &ndash; World Health Organization <span aria-hidden="true">↗</span></strong>
+            <small>International public health information and guidance</small>
+          </a>
+          <a class="nc-res-card" href="https://www.health.gov.lk/" target="_blank" rel="noopener noreferrer">
+            <strong>Ministry of Health &ndash; Sri Lanka <span aria-hidden="true">↗</span></strong>
+            <small>National public health information</small>
+          </a>
+          <a class="nc-res-card" href="https://slcd.lk/" target="_blank" rel="noopener noreferrer">
+            <strong>Sri Lanka College of Dermatology and Aesthetic Medicine <span aria-hidden="true">↗</span></strong>
+            <small>Professional dermatology and skin health resources</small>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Shop by Category -->
+    <section class="nc-section categories-section" id="categories">
+      <div class="nc-wrap">
+        <h2 class="nc-heading">Shop by Category</h2>
+        <div class="category-grid nc-tile-grid" id="categoryGrid"></div>
+      </div>
+    </section>
+
+    <!-- 6. Shop by Concern -->
+    <section class="nc-section concern-section" id="concerns">
+      <div class="nc-wrap">
+        <h2 class="nc-heading">Shop by Concern</h2>
+        <div class="tile-row nc-tile-grid" id="concernTiles"></div>
+      </div>
+    </section>
+
+    <!-- 7. Shop by Brand -->
+    <section class="nc-section brand-section" id="brands">
+      <div class="nc-wrap">
+        <h2 class="nc-heading">Shop by Brand</h2>
+        <div class="tile-row nc-brand-grid" id="brandTiles"></div>
+        <p class="nc-brand-note brand-note">NaturaChem is an independent retailer. Brand names belong to their owners.</p>
+      </div>
+    </section>
+
+    <!-- 8. Affordable Picks -->
+    <section class="nc-section brand-section" id="affordable">
+      <div class="nc-wrap">
+        <h2 class="nc-heading">Affordable Picks</h2>
+        <div class="tile-row nc-picks-grid" id="affordableTiles"></div>
+      </div>
+    </section>
+
+    <!-- 9. All Products Catalog -->
+    <section class="nc-section shop-section" id="shop">
+      <div class="nc-wrap">
+        <div class="nc-shop-head">
+          <h2 class="nc-heading" id="shopTitle">All products</h2>
+          <div class="nc-filter-bar">
+            <input type="search" id="catalogSearch" class="nc-pill-control" placeholder="Search products..." aria-label="Filter products by name" />
+            <select id="sortSelect" class="nc-pill-control" aria-label="Sort products">
               <option value="featured">Featured</option>
-              <option value="price-asc">Price: Low to High</option>
-              <option value="price-desc">Price: High to Low</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
               <option value="name-asc">Name: A to Z</option>
             </select>
+            <button type="button" class="nc-pill-control nc-clear-btn" id="clearFiltersQuickBtn">Clear filters</button>
           </div>
         </div>
 
         <div class="filter-pills" role="tablist" aria-label="Product categories" id="filterPills"></div>
         <div class="budget-bar" id="budgetBar"></div>
 
-        <div class="product-grid" id="productGrid">
+        <div class="product-grid nc-product-grid" id="productGrid">
           <!-- Rendered by app.js -->
         </div>
 
@@ -207,75 +271,174 @@
       </div>
     </section>
 
-    <section class="identity" id="brandIdentity"><div class="container" id="identityBox"></div></section>
+    <!-- Embedded Interactive Skin Guide -->
+    <section class="nc-section guide-section" id="guide">
+      <div class="nc-wrap">
+        <div class="nc-guide-embed">
+          <iframe id="skinGuide" src="skin-guide?v=20261229b" title="NaturaChem Skin Guide" style="width:100%;height:900px;border:0;display:block"></iframe>
+        </div>
+        <p class="guide-open-link"><a href="/skin-guide">Open Full Skin Guide ↗</a></p>
+      </div>
+    </section>
 
-    <section class="curated" id="curated"><div class="container">
-      <div class="section-header"><span class="eyebrow">Our Promise</span><h2>Curated <strong>Authenticity</strong></h2></div>
-      <div class="curated-grid" id="curatedGrid"></div>
-    </div></section>
+    <!-- 10. Dark Green Manifesto Banner -->
+    <section class="nc-green-banner" id="about">
+      <div class="nc-green-inner">
+        <svg class="nc-infinity-svg" viewBox="0 0 120 56" fill="none" stroke="#e3c586" stroke-width="2" aria-hidden="true">
+          <path d="M24 44c-11 0-18-7-18-16S13 12 24 12c13 0 22 10 36 16 14 6 23 16 36 16 11 0 18-7 18-16s-7-16-18-16c-13 0-22 10-36 16-14 6-23 16-36 16z" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="88" cy="18" r="2.5" fill="#e3c586" />
+          <circle cx="102" cy="28" r="2.5" fill="#e3c586" />
+          <circle cx="88" cy="38" r="2.5" fill="#e3c586" />
+        </svg>
+        <span class="nc-green-kicker">NATURACHEM</span>
+        <h2 class="nc-green-title">Science-Based Skincare.<br />Inspired by Chemistry.</h2>
+        <p class="nc-green-sub">Nature inspires. Chemistry explains.</p>
+      </div>
+    </section>
 
-    <!-- Brand Ethos Section -->
-    <section class="ethos-section" id="about">
-      <div class="container">
-        <div class="ethos-grid">
-          <div class="ethos-intro">
-            <span class="eyebrow">Our Philosophy</span>
-            <h2><strong>Honest care</strong>, explained by chemistry.</h2>
-            <p>
-              At <strong>NaturaChem</strong>, we bring you authentic skincare from trusted brands, with <strong>clear ingredients and honest claims</strong>, so you can build a routine that works for your skin.
-            </p>
-            <p class="ethos-seo">
-              Based in Sri Lanka with islandwide delivery, NaturaChem curates science-based cleansers, serums, moisturisers, sunscreens, hair care, and body care from authentic global and regional brands including Minimalist, The Derma Co, Plum, CeraVe, Cetaphil, The Ordinary, Deconstruct, Chemist at Play, Lotus, Olay, Bare Anatomy, and Plix — plus our free trilingual <a href="/skin-guide">Skin Routine Guide</a> and direct WhatsApp ordering.
-            </p>
+    <!-- 11. Our Story & Philosophy -->
+    <section class="nc-section nc-story-section" id="our-story">
+      <div class="nc-wrap nc-story-wrap">
+        <h2 class="nc-heading">Our Story</h2>
+        <div class="nc-qa-grid">
+          <div class="nc-qa-card">
+            <h3>Why NaturaChem?</h3>
+            <p>Nature inspires. Chemistry explains. We bring you both.</p>
           </div>
-          <div class="ethos-pillars">
-            <div class="pillar-card">
-              <h3>Curated Authenticity</h3>
-              <p>Every product in our catalog is carefully selected for quality, safety, and real everyday results.</p>
-            </div>
-            <div class="pillar-card">
-              <h3>Accessible Luxury</h3>
-              <p>Aesthetic, effective self-care shouldn&rsquo;t feel out of reach. Transparent pricing with regular bundle offers.</p>
-            </div>
-            <div class="pillar-card">
-              <h3>Personal Guidance</h3>
-              <p>Need help choosing? Message us directly on WhatsApp or Instagram for personalized routine recommendations.</p>
-            </div>
+          <div class="nc-qa-card">
+            <h3>Is 100% natural always safe?</h3>
+            <p>No. Poison ivy is natural too. Safety depends on the ingredient, the dose and your skin.</p>
           </div>
+          <div class="nc-qa-card">
+            <h3>What is a chemical?</h3>
+            <p>Water. Oxygen. Vitamin C. All matter is chemistry, so &ldquo;chemical-free&rdquo; skincare doesn&rsquo;t exist.</p>
+          </div>
+          <div class="nc-qa-card">
+            <h3>Our standard:</h3>
+            <p>Clear ingredients. Honest claims. Patch test first. No miracles.</p>
+          </div>
+        </div>
+
+        <h3 class="nc-sub-heading">Our Vision</h3>
+        <div class="nc-about-grid nc-vision-grid">
+          <div class="nc-acard">
+            <h4>Science-based skincare guidance</h4>
+            <p>Helping you understand actives, concentrations, and safe routines in English, Sinhala, and Tamil.</p>
+          </div>
+          <div class="nc-acard">
+            <h4>Authentic products</h4>
+            <p>Curated essentials sourced responsibly from trusted global and regional skincare brands.</p>
+          </div>
+          <div class="nc-acard">
+            <h4>Affordable prices</h4>
+            <p>Transparent LKR pricing, budget-friendly picks, and free delivery when you buy 4 items.</p>
+          </div>
+        </div>
+
+        <div class="nc-infinity-pills" aria-label="Meaning of the NaturaChem infinity symbol">
+          <span>∞ Infinity of chemistry</span>
+          <span>∞ Infinity of molecules</span>
+          <span>∞ Infinity of nature</span>
+          <span>∞ Infinity of life</span>
+          <span>∞ Infinity of sustainability</span>
+          <span>∞ Infinity of beauty through chemistry</span>
+        </div>
+
+        <div class="nc-independent">
+          NaturaChem is an independent retailer. Brand names belong to their owners.
         </div>
       </div>
     </section>
 
+    <!-- Hidden legacy hooks so existing shop-ui.js doesn't error -->
+    <div id="identityBox" hidden></div>
+    <div id="curatedGrid" hidden></div>
+
     <!-- Community & Socials Section -->
-    <section class="connect-section" id="connect">
-      <div class="container connect-card">
-        <div>
-          <span class="eyebrow">Stay Connected</span>
-          <h2>Follow NaturaChem</h2>
-          <p>Join our growing community for skincare tips, restock alerts, and exclusive follower updates.</p>
+    <section class="nc-section connect-section" id="connect">
+      <div class="nc-wrap">
+        <div class="nc-connect-card">
+          <div>
+            <span class="nc-kicker">Stay Connected</span>
+            <h2 class="nc-heading" style="margin:6px 0 8px">Follow NaturaChem</h2>
+            <p class="nc-connect-desc">Join our growing community for skincare tips, restock alerts, and exclusive updates.</p>
+          </div>
+          <div class="connect-links social-icons" data-social></div>
         </div>
-        <div class="connect-links social-icons" data-social></div>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-note">
-        Authentic Skincare &amp; Cosmetics &middot; @natu_rachem &middot;
-        Orders: <a href="https://wa.me/94761823386" target="_blank" rel="noopener">+94 76 182 3386</a> /
-        <a href="https://wa.me/94781526479" target="_blank" rel="noopener">+94 78 152 6479</a> /
-        <a href="https://wa.me/94712114883" target="_blank" rel="noopener">+94 71 211 4883</a>
+  <!-- 12. Footer -->
+  <footer class="nc-footer site-footer">
+    <div class="nc-wrap nc-footer-inner">
+      <div class="nc-footer-main">
+        <strong>NaturaChem Cosmetics and Skincare</strong>
+        <p>
+          WhatsApp:
+          <a href="https://wa.me/94761823386" target="_blank" rel="noopener">+94 76 182 3386</a> /
+          <a href="https://wa.me/94781526479" target="_blank" rel="noopener">+94 78 152 6479</a> /
+          <a href="https://wa.me/94712114883" target="_blank" rel="noopener">+94 71 211 4883</a>
+        </p>
+        <p>
+          <a href="https://chat.whatsapp.com/I3kVFzYcOfK53YrMUdc1Sy" target="_blank" rel="noopener">Join our WhatsApp group ↗</a>
+        </p>
+        <p class="nc-footer-disclaimer">Concern suggestions are general guidance, not medical advice.</p>
       </div>
-      <div class="footer-links">
-        <a href="#shop">Shop</a>
-        <a href="#about">About</a>
+      <div class="nc-footer-right">
+        <div class="nc-footer-links">
+          <a href="#shop">Shop</a>
+          <a href="#guide-promo">Skin Guide</a>
+          <a href="#about">About</a>
+          <button type="button" class="text-btn footer-manage-btn nc-footer-admin" id="openPhotoManagerBtn">Admin Access</button>
+        </div>
         <span class="social-icons" data-social></span>
-        <button type="button" class="text-btn footer-manage-btn" id="openPhotoManagerBtn">Admin Access</button>
       </div>
     </div>
   </footer>
+
+  <!-- Safety & Trust Commitment Modal -->
+  <div class="modal-backdrop" id="commitmentModal" hidden>
+    <div class="modal-card modal-card-wide" role="dialog" aria-modal="true" aria-labelledby="commitmentModalTitle">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow">Safety &amp; Trust Circle</span>
+          <h2 id="commitmentModalTitle" style="font-family:var(--font-serif);color:var(--g)">The NaturaChem Safety &amp; Trust Circle</h2>
+        </div>
+        <button class="icon-btn" id="closeCommitmentModal" aria-label="Close commitment modal">&times;</button>
+      </div>
+      <div class="nc-commit-body">
+        <p><strong>Our commitment to responsible skincare:</strong></p>
+        <ul class="nc-commit-list">
+          <li><strong>Product authenticity</strong> &mdash; Genuine formulations curated from trusted brands.</li>
+          <li><strong>Scientific understanding</strong> &mdash; Ingredient guidance grounded in chemistry, not hype.</li>
+          <li><strong>Responsible product selection</strong> &mdash; Clear actives, honest claims, and patch-test-first advice.</li>
+          <li><strong>Transparency and trust</strong> &mdash; Straightforward pricing and direct support via WhatsApp.</li>
+        </ul>
+        <div class="nc-res-grid" style="margin-top:16px">
+          <a class="nc-res-card" href="https://nmra.gov.lk/" target="_blank" rel="noopener noreferrer">
+            <strong>NMRA &ndash; Sri Lanka ↗</strong>
+            <small>National Medicines Regulatory Authority</small>
+          </a>
+          <a class="nc-res-card" href="https://www.who.int/" target="_blank" rel="noopener noreferrer">
+            <strong>WHO ↗</strong>
+            <small>International public health guidance</small>
+          </a>
+          <a class="nc-res-card" href="https://www.health.gov.lk/" target="_blank" rel="noopener noreferrer">
+            <strong>Ministry of Health &ndash; Sri Lanka ↗</strong>
+            <small>National public health information</small>
+          </a>
+          <a class="nc-res-card" href="https://slcd.lk/" target="_blank" rel="noopener noreferrer">
+            <strong>SLCD ↗</strong>
+            <small>Sri Lanka College of Dermatology</small>
+          </a>
+        </div>
+        <p class="nc-footer-disclaimer" style="color:#5c6b5d;margin-top:14px">
+          Links above are provided for public educational reference only and do not imply affiliation or endorsement.
+        </p>
+      </div>
+    </div>
+  </div>
 
   <!-- Slide-over Shopping Bag (Cart) -->
   <div class="drawer-backdrop" id="cartBackdrop" hidden></div>
@@ -314,7 +477,7 @@
     </div>
   </aside>
 
-  <!-- Account Modal (Inspired by loveandlab.com/account/) -->
+  <!-- Account Modal -->
   <div class="modal-backdrop" id="accountModal" hidden>
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle">
       <div class="modal-header">
@@ -377,7 +540,7 @@
     </div>
   </div>
 
-  <!-- Photo Manager Modal (Store Owner Access) -->
+  <!-- Photo Manager Modal -->
   <div class="modal-backdrop" id="photoManagerModal" hidden>
     <div class="modal-card modal-card-wide" role="dialog" aria-modal="true" aria-labelledby="photoManagerTitle">
       <div class="modal-header">
@@ -393,7 +556,7 @@
       </p>
 
       <div class="manager-toolbar">
-        <input type="search" id="managerSearch" placeholder="Filter 45 products..." aria-label="Filter products in photo manager" />
+        <input type="search" id="managerSearch" placeholder="Filter products..." aria-label="Filter products in photo manager" />
         <button type="button" class="btn btn-primary" id="downloadProductsJsBtn">Download products.js</button>
       </div>
 
@@ -413,5 +576,37 @@
   <script src="js/guide.js?v=20261229"></script>
   <script src="js/shop.js?v=20261227"></script>
   <script src="js/hero.js?v=20261229"></script>
+  <script>
+    (() => {
+      const modal = document.getElementById("commitmentModal");
+      const openBtn = document.getElementById("openCommitmentBtn");
+      const closeBtn = document.getElementById("closeCommitmentModal");
+      if (openBtn && modal) {
+        const open = () => { modal.hidden = false; document.body.style.overflow = "hidden"; };
+        const close = () => { modal.hidden = true; document.body.style.overflow = ""; };
+        openBtn.addEventListener("click", open);
+        openBtn.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+        if (closeBtn) closeBtn.addEventListener("click", close);
+        modal.addEventListener("click", (e) => { if (e.target === modal) close(); });
+        document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.hidden) close(); });
+      }
+      const clearBtn = document.getElementById("clearFiltersQuickBtn");
+      if (clearBtn) {
+        clearBtn.addEventListener("click", () => {
+          const resetBtn = document.getElementById("resetFiltersBtn");
+          if (resetBtn) resetBtn.click();
+          const s1 = document.getElementById("catalogSearch");
+          const s2 = document.getElementById("headerSearchInput");
+          if (s1) s1.value = "";
+          if (s2) s2.value = "";
+          if (window.NR) { window.NR.handleSearchInput(""); window.NR.setCategory("all"); if (window.NR.setBudget) window.NR.setBudget(""); }
+        });
+      }
+      const titleEl = document.getElementById("shopTitle");
+      if (titleEl && window.PRODUCTS && window.PRODUCTS.length) {
+        titleEl.textContent = `All products (${window.PRODUCTS.length})`;
+      }
+    })();
+  </script>
 </body>
 </html>
