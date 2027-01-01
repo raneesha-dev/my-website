@@ -136,6 +136,7 @@ window.SITE = {
         To hide a slide: delete its line or add hidden:true is NOT supported — just remove the line. */
   heroSlides: [
     { type: "intro", ratio: "16/9" },
+    { type: "image", src: "assets/banners/banner-newyear-2027.jpg", alt: "Happy New Year 2027 from NaturaChem — Wishing you a year of healthy, radiant skin", ratio: "16/9", link: "#shop" },
     { type: "video", src: "assets/banners/banner6.mp4", poster: "assets/banners/banner6-poster.jpg", alt: "Skin care selected by science, not by trends. Shop science led brands", ratio: "16/9", link: "#brands" },
     { type: "image", src: "assets/banners/banner3.jpeg", alt: "Clinical-grade skincare: shop serums", ratio: "16/9", filter: "serum" },
     { type: "image", src: "assets/banners/banner2.jpeg", alt: "Welcome to the NaturaChem trust circle: shop daily skin care", ratio: "16/9", filter: "daily" },
